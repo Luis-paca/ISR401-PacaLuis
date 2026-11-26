@@ -1,0 +1,70 @@
+# ==============================================================================
+# .gitignore - Repositorio académico ISR401-PacaLuis
+# Excluye temporales de LaTeX, configuración local de IntelliJ, archivos del
+# sistema operativo y directorios de evidencias privadas / datos personales.
+# NO ignora: *.pdf, *.csv, *.tex, *.bib, *.md, imágenes ni .gitkeep.
+# ==============================================================================
+
+# --- Archivos temporales y auxiliares de LaTeX / BibTeX ---
+*.aux
+*.bbl
+*.blg
+*.bcf
+*.dvi
+*.fdb_latexmk
+*.fls
+*.idx
+*.ilg
+*.ind
+*.lof
+*.log
+*.lot
+*.nav
+*.out
+*.ps
+*.run.xml
+*.snm
+*.synctex.gz
+*.synctex(busy)
+*.toc
+*.vrb
+*.xdv
+*.acn
+*.acr
+*.alg
+*.glg
+*.glo
+*.gls
+*.ist
+*-blx.bib
+
+# --- Configuración local de IntelliJ IDEA / JetBrains ---
+.idea/
+*.iml
+*.ipr
+*.iws
+
+# --- Archivos temporales del sistema operativo y editores ---
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+*.tmp
+*.bak
+*.swp
+*.swo
+*~
+
+# --- Evidencias privadas y datos personales (custodia privada institucional) ---
+evidencias_privadas/
+**/evidencias_privadas/
+datos_personales/
+**/datos_personales/
+consentimientos/
+**/consentimientos/
+privado/
+**/privado/
+TA-IND-02/evidencias/privado/
+TA-IND-02/evidencias/consentimientos/
