@@ -1,105 +1,181 @@
 \documentclass[10pt,a4paper]{article}
 
 % ==============================================================================
-% formato_votacion.tex - Plantilla de votación ponderada de 100 puntos (Etapa 1)
+% formato_votacion.tex - Instrumento de votación ponderada de 100 puntos (Etapa 7)
 % Actividad: TA-IND-02 (SGA: TA-TAR-02) - Ingeniería de Requerimientos (ISR-401)
 % Dominio N.º 20: Tienda de abarrotes: fiado, proveedores y caja
+% Estudiante: Luis Alberto Paca Pilataza
 %
-% INSTRUCCIONES PARA EL ESTUDIANTE:
-% - Incorporar posteriormente los 20 requisitos definitivos (12 funcionales y
-%   8 de calidad cuantificados) consistentes con datos/requisitos.csv.
-% - Aplicar a un mínimo de 3 participantes reales.
-% - Verificar que cada participante distribuya exactamente 100 puntos en total.
-% - Tabular las respuestas anonimizadas en datos/votacion_respuestas.csv.
+% NOTA DE INTEGRIDAD Y REVISIÓN HUMANA:
+% - La preparación técnica del instrumento y la adaptación simplificada de las
+%   20 descripciones recibieron asistencia de IA y requieren revisión final del
+%   estudiante antes de su aplicación en campo.
+% - Códigos reservados previstos para la aplicación real: V01, V02, V03.
+% - No reutilizar automáticamente participantes de Kano ni P01 (E01) ni solicitar
+%   datos personales o firmas en este formulario público; los consentimientos
+%   reales se gestionan en documentos separados bajo custodia privada.
+% - No incluir prioridades MoSCoW, resultados Kano ni valores predeterminados.
 % ==============================================================================
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
-\usepackage[top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}
-\usepackage{booktabs}
+\usepackage[a4paper, top=1.35cm, bottom=1.45cm, left=1.5cm, right=1.5cm]{geometry}
 \usepackage{tabularx}
-\usepackage{longtable}
 \usepackage{array}
 \usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{fancyhdr}
+
+% Colores sobrios aptos para impresión en blanco y negro / escala de grises
+\definecolor{cabeceraBg}{RGB}{240,243,247}
+\definecolor{tablaHeadBg}{RGB}{228,233,240}
+\definecolor{bordeCaja}{RGB}{120,130,145}
+\definecolor{textoSuave}{RGB}{75,85,95}
+
+% Encabezado y pie de página discretos en ambas hojas A4
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\footnotesize\textcolor{textoSuave}{UTEQ --- ISR-401 (TA-IND-02) --- Votación ponderada (Dominio N.\textsuperscript{o}~20)}}
+\fancyfoot[R]{\footnotesize\textcolor{textoSuave}{Página \thepage\ de 2}}
+
+% Casilla visible para marcado manual
+\newcommand{\casilla}{\raisebox{-0.15ex}{\Large$\square$}\,}
+
+\setlength{\parindent}{0pt}
+\setlength{\fboxsep}{4.5pt}
 
 \begin{document}
 
+% ==============================================================================
+% PÁGINA 1: ENCABEZADO, PRIVACIDAD, DATOS, INSTRUCCIONES Y RF-01 A RF-12
+% ==============================================================================
 \begin{center}
-    {\large \textbf{Universidad Técnica Estatal de Quevedo (UTEQ)}}\\[0.2em]
-    {\normalsize Facultad de Ciencias de la Computación --- Ingeniería de Software}\\[0.2em]
-    {\normalsize Asignatura: Ingeniería de Requerimientos (ISR-401) --- Actividad TA-IND-02}\\[0.5em]
-    {\Large \textbf{Formato de Votación Ponderada --- 100 Puntos (Plantilla)}}\\[0.2em]
-    {\small Dominio N.\textsuperscript{o} 20: Sistema de gestión de fiado, proveedores y caja para tiendas de abarrotes}
+    {\large\textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO (UTEQ)}}\\[0.12em]
+    {\small Facultad de Ciencias de la Computación --- Carrera de Ingeniería de Software}\\[0.08em]
+    {\small Asignatura: Ingeniería de Requerimientos (ISR-401) \quad|\quad Docente: Gleiston Cicerón Guerrero Ulloa, PhD.}\\[0.08em]
+    {\small Actividad: TA-IND-02 (SGA: TA-TAR-02) --- Priorización de requisitos con MoSCoW, Kano y votación ponderada}\\[0.08em]
+    {\small Estudiante: Luis Alberto Paca Pilataza \quad|\quad Dominio N.\textsuperscript{o}~20: Tienda de abarrotes: fiado, proveedores y caja}\\[0.38em]
+    \rule{\textwidth}{0.9pt}\\[0.3em]
+    {\Large\textbf{FORMULARIO DE PRIORIZACIÓN MEDIANTE VOTACIÓN PONDERADA}}\\[0.15em]
+    \rule{\textwidth}{0.9pt}
 \end{center}
 
-\vspace{0.3cm}
+\vspace{0.12cm}
 
-\section*{1. Datos anonimizados del participante}
-\noindent\textit{Nota de privacidad: No registrar nombres propios, cédulas, teléfonos ni datos personales identificables en copias públicas. El consentimiento informado se almacena exclusivamente en custodia privada.}
+\noindent\textbf{Objetivo:} Conocer la importancia relativa que usted asigna a los 20 requisitos propuestos para un sistema informático de gestión de fiado, proveedores y caja en tiendas de abarrotes, mediante la técnica de votación acumulativa (distribución de 100 puntos).
 
-\vspace{0.2cm}
+\vspace{0.12cm}
+\noindent\fcolorbox{bordeCaja}{cabeceraBg}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+        \footnotesize
+        \textbf{Participación voluntaria y protección de datos:} Su participación es completamente voluntaria, anónima y con fines exclusivamente académicos; puede detenerse o abstenerse de responder en cualquier momento. \textbf{No escriba su nombre, número de cédula, teléfono, firma ni dirección} en este formulario. Cualquier constancia de autorización o consentimiento informado se gestiona en un documento separado bajo custodia privada.
+    \end{minipage}%
+}
+
+\vspace{0.16cm}
+
+% Datos anonimizados del participante (celda de código anónimo limpia para llenado manual)
+\noindent\textbf{1. Datos anonimizados del participante}\par\vspace{0.12em}
 \renewcommand{\arraystretch}{1.3}
-\noindent\begin{tabularx}{\textwidth}{|l|X|l|X|}
+{\small
+\noindent\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.45cm}|>{\centering\arraybackslash}p{3.1cm}|}
 \hline
-\textbf{ID Participante:} & \texttt{P-\_\_\_} & \textbf{Fecha:} & \texttt{\_\_\_\_-\_\_-\_\_} \\ \hline
-\textbf{Rol general:} & & \textbf{Consentimiento:} & $\square$ Verbal \quad $\square$ Escrito \\ \hline
-\end{tabularx}
+\textbf{Código anónimo:} & & \textbf{Fecha de aplicación:} & \texttt{\_\_ / \_\_ / \_\_\_\_} \\ \hline
+\textbf{Rol general:} & \multicolumn{3}{>{\raggedright\arraybackslash}p{13.8cm}|}{\casilla Propietario \quad \casilla Vendedor \quad \casilla Otro (gestión del negocio): \underline{\hspace{3.6cm}}} \\ \hline
+\end{tabularx}}
 
-\vspace{0.3cm}
+\vspace{0.16cm}
 
-\section*{2. Instrucciones de asignación}
-\begin{itemize}
-    \item Usted dispone de un presupuesto total de \textbf{exactamente 100 puntos} para distribuir entre los 20 requisitos listados según la importancia que considere para la operación de una tienda de abarrotes.
-    \item Puede asignar \textbf{0 puntos} a requisitos que considere no prioritarios y concentrar más puntos en aquellos que estime críticos.
-    \item Utilice únicamente números enteros no negativos. Al finalizar, compruebe que la suma total sea exactamente igual a \textbf{100}.
+% Instrucciones claras de llenado
+\noindent\textbf{2. Instrucciones de llenado}\par\vspace{0.08em}
+{\footnotesize
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}\setlength{\topsep}{2pt}
+    \item Usted dispone de \textbf{exactamente 100 puntos} para distribuir entre las \textbf{20 características} propuestas para un sistema de gestión de tiendas de abarrotes (12 en esta página y 8 en la página siguiente).
+    \item Asigne \textbf{más puntos} a las características que considere más importantes para el funcionamiento diario de su negocio.
+    \item Puede asignar \textbf{0 puntos} a las características que considere menos importantes; no existe un puntaje mínimo obligatorio ni es necesario repartir los puntos de forma equitativa.
+    \item Utilice únicamente \textbf{números enteros no negativos} (entre 0 y 100). No existen respuestas correctas o incorrectas.
+    \item Al finalizar, compruebe que la \textbf{suma total} de los puntos asignados en las 20 filas sea \textbf{exactamente 100}.
 \end{itemize}
+\vspace{0.05cm}
+\noindent\textit{Ejemplo solo de procedimiento (ajeno a este sistema):} si al elegir un teléfono celular se reparten 100 puntos entre batería (50), cámara (30), pantalla (20) y color (0), la suma total es $50 + 30 + 20 + 0 = 100$.}
 
-\section*{3. Matriz de distribución de 100 puntos (20 requisitos pendientes de definir)}
+\vspace{0.16cm}
 
-% PENDIENTE POR EL ESTUDIANTE:
-% Completar los IDs definitivos (12 funcionales y 8 de calidad) y sus descripciones
-% resumidas una vez finalizada la especificación en datos/requisitos.csv.
-
-\renewcommand{\arraystretch}{1.25}
-\begin{longtable}{|c|c|>{\raggedright\arraybackslash}p{9.2cm}|c|}
+% Tabla de los 20 requisitos — Parte 1: RF-01 a RF-12
+\noindent\textbf{3. Distribución de 100 puntos entre los 20 requisitos (Parte 1: requisitos funcionales RF-01 a RF-12)}\par\vspace{0.12em}
+\renewcommand{\arraystretch}{1.32}
+{\footnotesize
+\noindent\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{2.35cm}|}
 \hline
-\textbf{ID} & \textbf{Tipo} & \textbf{Descripción resumida del requisito} & \textbf{Puntos (0--100)} \\ \hline
-\endfirsthead
-\hline
-\textbf{ID} & \textbf{Tipo} & \textbf{Descripción resumida del requisito} & \textbf{Puntos (0--100)} \\ \hline
-\endhead
-\hline
-\endfoot
-\hline
-\endlastfoot
+\rowcolor{tablaHeadBg}\textbf{ID} & \textbf{Módulo} & \textbf{Descripción para el participante} & \textbf{Puntos (0--100)} \\ \hline
+\textbf{RF-01} & Fiado & Registrar a los clientes con un código único y sus datos básicos. & \\ \hline
+\textbf{RF-02} & Fiado & Registrar las compras a fiado de cada cliente y calcular el total de su deuda sin aumentar el efectivo de caja. & \\ \hline
+\textbf{RF-03} & Fiado & Registrar los abonos de los clientes y actualizar automáticamente sus deudas y el efectivo cuando corresponda. & \\ \hline
+\textbf{RF-04} & Fiado & Consultar cuánto debe cada cliente y revisar su historial de compras a fiado y abonos. & \\ \hline
+\textbf{RF-05} & Proveedores & Registrar a los proveedores con un código único y sus datos básicos. & \\ \hline
+\textbf{RF-06} & Proveedores & Registrar las compras de mercadería, sus costos, forma de pago, vencimiento cuando sean a crédito y descuento de caja si se pagan en efectivo desde ella. & \\ \hline
+\textbf{RF-07} & Proveedores & Consultar las deudas pendientes con proveedores, sus vencimientos y su estado. & \\ \hline
+\textbf{RF-08} & Proveedores & Registrar pagos parciales o totales a proveedores y actualizar las deudas y la caja cuando corresponda. & \\ \hline
+\textbf{RF-09} & Caja & Abrir la caja registrando al responsable y el dinero inicial, evitando dos aperturas simultáneas. & \\ \hline
+\textbf{RF-10} & Caja & Registrar las ventas al contado, calcular el importe y actualizar el efectivo cuando corresponda, sin duplicar transacciones. & \\ \hline
+\textbf{RF-11} & Caja & Registrar otros ingresos, gastos operativos y retiros de dinero de la caja, sin duplicar operaciones de fiado o proveedores. & \\ \hline
+\textbf{RF-12} & Caja & Cerrar la caja, calcular el efectivo esperado y compararlo con el dinero contado para identificar faltantes, sobrantes o cuadre exacto. & \\ \hline
+\rowcolor{cabeceraBg}\multicolumn{3}{|r|}{\textit{Subtotal orientativo de la Página 1 (RF-01 a RF-12, opcional para facilitar la suma):}} & \\ \hline
+\end{tabularx}}
 
-REQ-01 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-02 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-03 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-04 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-05 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-06 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-07 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-08 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-09 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-10 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-11 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-12 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-13 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-14 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-15 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-16 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-17 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-18 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-19 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-REQ-20 & [Pend.] & [Pendiente de definir por el estudiante] & \\ \hline
-\multicolumn{3}{|r|}{\textbf{SUMA TOTAL ASIGNADA (debe ser exactamente 100 puntos):}} & \textbf{\hspace{1.2cm} / 100} \\ \hline
-\end{longtable}
+\newpage
 
-\vspace{0.3cm}
-\noindent\textbf{Control de verificación del facilitador:} \quad
-$\square$ Suma verificada = 100 puntos \qquad
-$\square$ Requiere corrección antes de tabular
+% ==============================================================================
+% PÁGINA 2: IDENTIFICACIÓN DE PÁGINA, RC-01 A RC-08, TOTAL 100, OBSERVACIONES
+% ==============================================================================
+\noindent\fcolorbox{bordeCaja}{cabeceraBg}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+        \small
+        \textbf{Continuación --- Formulario de votación ponderada (100 puntos)} \hfill \textbf{Código anónimo:} \underline{\hspace{2.8cm}}
+    \end{minipage}%
+}
+
+\vspace{0.25cm}
+
+% Tabla de los 20 requisitos — Parte 2: RC-01 a RC-08 + Fila final de verificación = 100
+\noindent\textbf{3. Distribución de 100 puntos (Continuación --- Parte 2: requisitos de calidad RC-01 a RC-08)}\par\vspace{0.15em}
+\renewcommand{\arraystretch}{1.42}
+{\footnotesize
+\noindent\begin{tabularx}{\textwidth}{|>{\centering\arraybackslash}p{1.15cm}|>{\centering\arraybackslash}p{1.9cm}|>{\raggedright\arraybackslash}X|>{\centering\arraybackslash}p{2.35cm}|}
+\hline
+\rowcolor{tablaHeadBg}\textbf{ID} & \textbf{Tipo} & \textbf{Descripción para el participante} & \textbf{Puntos (0--100)} \\ \hline
+\textbf{RC-01} & Calidad & Consultar los estados de cuenta y obligaciones en un máximo de dos segundos (con hasta 1.000 registros de movimientos por módulo y hasta 5 usuarios simultáneos). & \\ \hline
+\textbf{RC-02} & Calidad & Confirmar el registro de ventas, compras a fiado, abonos y pagos a proveedores en un máximo de tres segundos (con hasta 5 usuarios simultáneos y el volumen de referencia de RC-01). & \\ \hline
+\textbf{RC-03} & Calidad & Permitir que un vendedor sin formación técnica registre correctamente una venta de tres productos en un minuto o menos después de una capacitación de 15 minutos. & \\ \hline
+\textbf{RC-04} & Calidad & Bloquear temporalmente una cuenta durante 15 minutos después de cinco intentos consecutivos de acceso fallidos. & \\ \hline
+\textbf{RC-05} & Calidad & Mantener el sistema disponible al menos el 99\,\% del horario mensual previsto, de 08:00 a 20:00. & \\ \hline
+\textbf{RC-06} & Calidad & Recuperar el funcionamiento en un máximo de 30 minutos después de un cierre inesperado de la aplicación, sin perder transacciones confirmadas y con el almacenamiento disponible. & \\ \hline
+\textbf{RC-07} & Calidad & Realizar automáticamente una copia de seguridad de los datos cada 24 horas en una ubicación secundaria protegida. & \\ \hline
+\textbf{RC-08} & Calidad & Calcular correctamente los valores monetarios con dos decimales y sin diferencias (\$0,00) respecto al cálculo de referencia. & \\ \hline
+\rowcolor{cabeceraBg}\multicolumn{3}{|r|}{\textit{Subtotal orientativo de la Página 2 (RC-01 a RC-08, opcional para facilitar la suma):}} & \\ \hline
+\rowcolor{tablaHeadBg}\multicolumn{3}{|r|}{\textbf{SUMA TOTAL ASIGNADA EN LOS 20 REQUISITOS (debe ser exactamente 100 puntos):}} & \textbf{\hspace{0.9cm} / 100} \\ \hline
+\end{tabularx}}
+
+\vspace{0.28cm}
+\noindent{\small\textbf{Comprobación final:} \ \casilla Verifiqué que todos los puntajes son enteros (0 a 100) y suman exactamente \textbf{100 puntos}.}
+
+\vspace{0.35cm}
+\noindent\textbf{Observaciones adicionales del participante (opcional):}\\[0.6em]
+\rule{\textwidth}{0.4pt}\\[1.45em]
+\rule{\textwidth}{0.4pt}\\[1.45em]
+\rule{\textwidth}{0.4pt}
+
+\vspace{0.4cm}
+\noindent\fcolorbox{bordeCaja}{cabeceraBg}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+        \centering\small
+        \textbf{¡Muchas gracias por su tiempo y colaboración!}\\
+        Su distribución anónima de puntos ayudará a identificar qué funciones y cualidades resultan más prioritarias para la gestión diaria de una tienda de abarrotes.
+    \end{minipage}%
+}
 
 \end{document}

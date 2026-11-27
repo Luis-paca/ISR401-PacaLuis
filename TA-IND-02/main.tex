@@ -417,25 +417,125 @@ En términos de coherencia funcional y dependencias técnicas (interpretaciones 
 % ==============================================================================
 \section{Aplicación del modelo Kano}
 % ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE:
-% - Seleccionar 8 características trazables a requisitos del sistema.
-% - Referenciar el instrumento instrumentos/cuestionario_kano.tex y describir la
-%   aplicación con al menos 5 participantes reales.
-% - Tabular los resultados consolidados desde datos/kano_respuestas.csv y
-%   datos/kano_resultados.csv (básico, desempeño, atractivo, indiferente, inverso,
-%   cuestionable y categoría final).
-% - Analizar el comportamiento de cada característica y posibles divergencias.
+% AVISO DE INTEGRIDAD Y REVISIÓN HUMANA (ETAPA 6):
+% Esta sección documenta únicamente el diseño metodológico y la aplicación
+% planificada del cuestionario Kano. La selección preliminar de las ocho
+% características y el diseño de las 16 preguntas recibieron asistencia de IA y
+% requieren revisión final del estudiante antes de la recolección de datos.
+% Todavía no existen respuestas recopiladas ni participantes encuestados.
+% Verificar directamente el texto completo de barriosipenza2024kano antes de
+% redactar la versión definitiva del marco teórico y el análisis empírico.
+
+\subsection{Fundamento y objetivo de la aplicación}
+El modelo Kano analiza la relación no lineal entre el cumplimiento de una característica y la satisfacción percibida por el usuario mediante pares de preguntas \textit{funcionales} (presencia de la característica) y \textit{disfuncionales} (ausencia de la característica), evaluadas sobre cinco opciones estandarizadas cuya combinación clasifica cada atributo en seis categorías: \textit{Básico} (\textbf{M}), \textit{Desempeño o unidimensional} (\textbf{O}), \textit{Atractivo} (\textbf{A}), \textit{Indiferente} (\textbf{I}), \textit{Inverso} (\textbf{R}) y \textit{Cuestionable} (\textbf{Q}) \cite{barriosipenza2024kano}.
+
+El objetivo previsto para el dominio N.\textsuperscript{o}~20 consiste en evaluar la satisfacción potencial de usuarios de tiendas de abarrotes ante la presencia o ausencia de ocho características propuestas para el sistema de gestión de fiado, proveedores y caja. La aplicación de campo se encuentra planificada y todavía no ha sido ejecutada.
+
+\subsection{Características seleccionadas y diseño del instrumento}
+La Tabla~\ref{tab:kano_caracteristicas} detalla las ocho características propuestas (\texttt{C01}--\texttt{C08}) y su trazabilidad exacta hacia \path{datos/requisitos.csv} (seis requisitos funcionales de los tres módulos y dos requisitos de calidad). Esta selección constituye una propuesta académica asistida por IA pendiente de revisión final por el estudiante antes de su aplicación.
+
+\begin{table}[htbp]
+\centering
+\caption{Características propuestas para el cuestionario Kano y trazabilidad a requisitos}
+\label{tab:kano_caracteristicas}
+\scriptsize
+\renewcommand{\arraystretch}{1.1}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\columnwidth}{>{\centering\arraybackslash}p{0.65cm} >{\centering\arraybackslash}p{0.95cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{ID} & \textbf{Req.} & \textbf{Descripción de la característica} \\
+\midrule
+C01 & RF-02 & Registro digital de compras a fiado. \\
+C02 & RF-03 & Registro de abonos de clientes. \\
+C03 & RF-04 & Consulta del estado de cuenta de clientes. \\
+C04 & RF-07 & Consulta de deudas y vencimientos de proveedores. \\
+C05 & RF-10 & Registro detallado de ventas al contado. \\
+C06 & RF-12 & Cierre y cuadre de caja. \\
+C07 & RC-03 & Facilidad y rapidez para registrar ventas. \\
+C08 & RC-07 & Copias de seguridad automáticas cada 24 horas. \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+El instrumento imprimible en formato A4 se preparó en \path{instrumentos/cuestionario_kano.tex} (compilado en \path{instrumentos/cuestionario_kano.pdf}) con 16 preguntas pareadas: una pregunta funcional y una disfuncional por cada característica, verificando simetría entre presencia y ausencia y omitiendo deliberadamente las prioridades MoSCoW y las categorías de Kano para evitar sesgar al participante. Todas las preguntas emplean exclusivamente las mismas cinco opciones Kano (selección única por pregunta, sin escalas genéricas del 1 al 5 ni respuestas dicotómicas Sí/No): (1)~\textit{Me gusta que sea así}; (2)~\textit{Espero que sea así}; (3)~\textit{Me resulta indiferente}; (4)~\textit{Puedo aceptarlo así}; y (5)~\textit{Me disgusta que sea así}.
+
+\subsection{Matriz de evaluación y procedimiento previsto}
+Cada par de respuestas (funcional en filas, disfuncional en columnas) se clasificará posteriormente aplicando la matriz estándar de evaluación Kano presentada en la Tabla~\ref{tab:kano_matriz} \cite{barriosipenza2024kano}.
+
+\begin{table}[htbp]
+\centering
+\caption{Matriz metodológica de evaluación del modelo Kano (Filas: funcional; Columnas: disfuncional)}
+\label{tab:kano_matriz}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Funcional \textbackslash{} Disfuncional} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\
+\midrule
+\textbf{1.} Me gusta que sea así       & Q & A & A & A & O \\
+\textbf{2.} Espero que sea así         & R & I & I & I & M \\
+\textbf{3.} Me resulta indiferente     & R & I & I & I & M \\
+\textbf{4.} Puedo aceptarlo así        & R & I & I & I & M \\
+\textbf{5.} Me disgusta que sea así    & R & R & R & R & Q \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.25em}
+\parbox{\columnwidth}{\scriptsize\textit{Categorías:} \textbf{M}: Básico; \textbf{O}: Desempeño o unidimensional; \textbf{A}: Atractivo; \textbf{I}: Indiferente; \textbf{R}: Inverso; \textbf{Q}: Cuestionable.}
+\end{table}
+
+El procedimiento planificado contempla aplicar el cuestionario a un mínimo de cinco participantes reales vinculados con tiendas de abarrotes (roles generales: propietario, vendedor u otro rol relacionado con la gestión del negocio), bajo participación estrictamente voluntaria y manteniendo cualquier constancia de consentimiento separada de las respuestas anonimizadas bajo custodia privada. Se reservan los códigos anónimos \texttt{K01} a \texttt{K05} únicamente como identificadores previstos, sin registrar participantes hasta que respondan realmente ni reutilizar automáticamente el identificador de la entrevista inicial. Una vez ejecutada la aplicación real, se esperan 40 registros de pares de respuestas (80 respuestas individuales codificadas del 1 al 5) en \path{datos/kano_respuestas.csv}, a partir de los cuales se tabularán las frecuencias por categoría y la categoría final en \path{datos/kano_resultados.csv}.
+
+\subsection{Resultados empíricos (pendiente de aplicación)}
+A la fecha de esta etapa el cuestionario aún no ha sido aplicado a participantes reales; por consiguiente, \path{datos/kano_respuestas.csv} y \path{datos/kano_resultados.csv} conservan únicamente sus encabezados y no se presentan respuestas simuladas ni conclusiones anticipadas.
+% PENDIENTE TRAS TRABAJO DE CAMPO REAL:
+% - Incorporar tabla consolidada desde datos/kano_resultados.csv (frecuencias
+%   M, O, A, I, R, Q y categoría final de C01 a C08).
+% - Analizar el comportamiento observado de cada característica y las posibles
+%   divergencias entre participantes reales.
 
 % ==============================================================================
 \section{Votación ponderada}
 % ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE:
-% - Referenciar el instrumento instrumentos/formato_votacion.tex y describir la
-%   aplicación con al menos 3 participantes reales.
-% - Verificar explícitamente que cada participante asignó exactamente 100 puntos
-%   entre los 20 requisitos (datos/votacion_respuestas.csv).
-% - Presentar puntajes totales y rangos promedio (datos/votacion_resultados.csv).
-% - Incluir visualización gráfica en img/ cuando los datos reales estén procesados.
+% AVISO DE INTEGRIDAD Y REVISIÓN HUMANA (ETAPA 7):
+% Esta sección documenta exclusivamente la metodología y el procedimiento
+% planificado para aplicar la votación ponderada de 100 puntos. La preparación
+% técnica del instrumento y la adaptación de las 20 descripciones recibieron
+% asistencia de IA y requieren revisión final del estudiante antes del trabajo
+% de campo. Todavía no se ha aplicado el formulario ni existen respuestas reales.
+
+\subsection{Fundamento, objetivo y justificación de los 100 puntos}
+La votación ponderada ---conocida también como votación acumulativa (\textit{cumulative voting}, CV) o método de los 100 puntos--- es una técnica de priorización exacta sobre escala de razón (\textit{ratio scale}), de baja complejidad y alta usabilidad, en la que cada participante distribuye 100 puntos entre los requisitos según su importancia percibida \cite{alhenawi2024survey}. Su aplicación persigue conocer la importancia relativa asignada por usuarios vinculados con tiendas de abarrotes a los 20 requisitos especificados en la Sección~IV (\texttt{RF-01}--\texttt{RF-12} y \texttt{RC-01}--\texttt{RC-08}), sin repetir en esta sección sus enunciados completos.
+
+La elección de un presupuesto cerrado de 100 puntos se justifica por tres motivos: (i) para un catálogo moderado de 20 requisitos conserva alta manejabilidad, evitando el problema de escalabilidad advertido para conjuntos muy extensos \cite{alhenawi2024survey}; (ii) obliga a establecer compromisos explícitos al impedir otorgar máxima prioridad a todos los elementos simultáneamente; y (iii) produce magnitudes proporcionales que complementan las categorías ordinales de MoSCoW y permiten distinguir prioridades relativas con mayor granularidad.
+
+\subsection{Procedimiento previsto y validación de suma}
+El instrumento impreso en formato A4 se elaboró en \path{instrumentos/formato_votacion.tex} (compilado en \path{instrumentos/formato_votacion.pdf}) con descripciones adaptadas a lenguaje cotidiano que preservan el significado y las condiciones de carga de \path{datos/requisitos.csv}, sin exponer prioridades MoSCoW, resultados Kano ni puntajes predeterminados.
+
+Se prevé aplicar el formulario a tres participantes reales vinculados con la gestión de tiendas de abarrotes (roles generales: propietario, vendedor u otro rol relacionado con la gestión), bajo participación voluntaria y con autorizaciones reales resguardadas en documentos separados bajo custodia privada. Se reservan los códigos anónimos \texttt{V01}, \texttt{V02} y \texttt{V03} únicamente como identificadores previstos, sin reutilizar automáticamente los participantes de Kano ni el código de la entrevista inicial ni registrar participantes antes de contar con respuestas efectivas.
+
+Cada participante $j \in \{\text{V01}, \text{V02}, \text{V03}\}$ asignará valores enteros no negativos $p_{i,j} \in \{0, 1, \dots, 100\}$ a cada requisito $i \in \{1, \dots, 20\}$, sin puntaje mínimo obligatorio ni obligación de reparto equitativo, sujeto a la regla estricta de validación individual:
+\begin{equation}
+\label{eq:validacion_100}
+\sum_{i=1}^{20} p_{i,j} = 100, \qquad p_{i,j} \in \mathbb{Z}_{\ge 0}
+\end{equation}
+Una vez ejecutada la recolección real, se esperan 60 registros ($3 \times 20$) y una suma acumulada global de 300 puntos en \path{datos/votacion_respuestas.csv}.
+
+\subsection{Cálculo de puntajes, ordenamiento y empates}
+Con las respuestas reales validadas, el puntaje total de cada requisito $i$ se calculará sumando los puntos otorgados por los tres participantes:
+\begin{equation}
+\label{eq:puntaje_votacion}
+P_i = p_{i,\text{V01}} + p_{i,\text{V02}} + p_{i,\text{V03}}
+\end{equation}
+Los 20 requisitos se ordenarán de mayor a menor según $P_i$, asignando el rango~1 al requisito de mayor prioridad. Cuando dos o más requisitos obtengan el mismo puntaje total, a todos los empatados se les asignará el promedio aritmético de las posiciones consecutivas correspondientes (\textit{rango promedio} o \textit{midrank}). Los valores resultantes se registrarán en \path{datos/votacion_resultados.csv} (\texttt{id\_requisito}, \texttt{puntaje\_total} y \texttt{rango\_promedio}) para su posterior comparación y cálculo de correlación de Spearman en la Sección~VIII.
+
+\subsection{Resultados empíricos (pendiente de aplicación)}
+A la fecha de esta etapa la votación ponderada aún no ha sido aplicada a participantes reales; en consecuencia, \path{datos/votacion_respuestas.csv} y \path{datos/votacion_resultados.csv} mantienen únicamente sus encabezados y no se reportan resultados ni cálculos anticipados.
+% PENDIENTE TRAS TRABAJO DE CAMPO REAL:
+% - Verificar explícitamente la suma exacta de 100 puntos por cada participante
+%   (V01, V02 y V03) desde datos/votacion_respuestas.csv.
+% - Incorporar tabla consolidada desde datos/votacion_resultados.csv y figura
+%   comparativa en img/ generada a partir de los datos reales.
 
 % ==============================================================================
 \section{Comparación de técnicas y correlación de Spearman}
@@ -483,9 +583,24 @@ En términos de coherencia funcional y dependencias técnicas (interpretaciones 
 %      c) Apoyo en la redacción de las justificaciones individuales.
 %      d) Cálculo y comprobación de totales y porcentajes de esfuerzo.
 %      e) Organización técnica de datos/moscow.csv y de la sección V en LaTeX.
-%   4. Revisión humana, aprobación expresa por el estudiante de la clasificación
-%      MoSCoW y de las horas estimadas, decisiones finales y validación de
-%      responsabilidad por parte del estudiante.
+%   4. Etapa 6 (Cuestionario Kano) — pendiente de revisión del estudiante antes
+%      de su aplicación en campo:
+%      a) Asistencia en la selección preliminar de ocho características (C01-C08)
+%         trazables a datos/requisitos.csv.
+%      b) Apoyo en la redacción de las 16 preguntas pareadas (funcionales y
+%         disfuncionales) y maquetación A4 de instrumentos/cuestionario_kano.tex.
+%      c) Organización técnica de la sección VI (trazabilidad, matriz de
+%         evaluación Kano y procedimiento previsto) en main.tex.
+%   5. Etapa 7 (Votación ponderada) — pendiente de revisión del estudiante antes
+%      de su aplicación en campo:
+%      a) Asistencia en la adaptación simplificada de las 20 descripciones
+%         conservando el alcance y condiciones de carga de datos/requisitos.csv.
+%      b) Maquetación A4 de instrumentos/formato_votacion.tex y redacción
+%         metodológica de la sección VII en main.tex.
+%   6. Revisión humana, aprobación expresa por el estudiante de la clasificación
+%      MoSCoW y de las horas estimadas, revisión previa a la aplicación real de
+%      los instrumentos, decisiones finales y validación de responsabilidad por
+%      parte del estudiante.
 % AVISO: No afirmar que toda la redacción o todas las justificaciones se
 % realizaron sin asistencia de IA, ni inventar versiones de las herramientas
 % utilizadas ni verificaciones no ejecutadas.

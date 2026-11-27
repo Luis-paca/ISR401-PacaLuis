@@ -1,111 +1,212 @@
 \documentclass[10pt,a4paper]{article}
 
 % ==============================================================================
-% cuestionario_kano.tex - Plantilla de instrumento Kano (Etapa 1)
+% cuestionario_kano.tex - Instrumento definitivo del cuestionario Kano (Etapa 6)
 % Actividad: TA-IND-02 (SGA: TA-TAR-02) - Ingeniería de Requerimientos (ISR-401)
 % Dominio N.º 20: Tienda de abarrotes: fiado, proveedores y caja
+% Estudiante: Luis Alberto Paca Pilataza
 %
-% INSTRUCCIONES PARA EL ESTUDIANTE:
-% - Incorporar posteriormente 8 características reales trazables a requisitos
-%   definidos en datos/requisitos.csv.
-% - Cada característica debe incluir una pregunta funcional (presencia de la
-%   característica) y una pregunta disfuncional (ausencia de la característica).
-% - Aplicar a un mínimo de 5 participantes reales.
-% - Registrar las respuestas anonimizadas en datos/kano_respuestas.csv y los
-%   datos de custodia privada (consentimientos) únicamente en la carpeta privada.
+% NOTA DE INTEGRIDAD Y REVISIÓN HUMANA:
+% - La selección de las ocho características y el diseño de las 16 preguntas
+%   recibieron asistencia de IA y requieren revisión final del estudiante antes
+%   de su aplicación en campo.
+% - Códigos reservados previstos para la aplicación real: K01, K02, K03, K04, K05.
+% - No reutilizar automáticamente P01 (E01) ni registrar datos personales en
+%   este instrumento; la documentación de consentimiento se conserva por separado
+%   bajo custodia privada.
+% - No incluir prioridades MoSCoW ni categorías resultantes de Kano en este
+%   instrumento para evitar sesgar al participante.
 % ==============================================================================
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
-\usepackage[top=2cm, bottom=2cm, left=2cm, right=2cm]{geometry}
-\usepackage{booktabs}
+\usepackage[a4paper, top=1.5cm, bottom=1.6cm, left=1.6cm, right=1.6cm]{geometry}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{amssymb}
+\usepackage{xcolor}
+\usepackage{fancyhdr}
 
-% Macro reutilizable para cada una de las 8 características del modelo Kano
-% Parámetros:
-%   #1: ID de característica (ej. C01)
-%   #2: ID de requisito vinculado (ej. RF-XX)
-%   #3: Nombre breve de la característica
-%   #4: Pregunta funcional
-%   #5: Pregunta disfuncional
-\newcommand{\bloqueKano}[5]{%
-    \vspace{0.35cm}
-    \noindent\textbf{Característica #1} \hfill \textit{Requisito asociado:} #2\par
-    \noindent\textbf{Descripción:} #3\par\vspace{0.2em}
-    \renewcommand{\arraystretch}{1.25}
-    \noindent\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{2.3cm}|>{\raggedright\arraybackslash}X|c|c|c|c|c|}
-        \hline
-        \textbf{Tipo} & \textbf{Pregunta} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\ \hline
-        Funcional & #4 & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
-        Disfuncional & #5 & $\square$ & $\square$ & $\square$ & $\square$ & $\square$ \\ \hline
-    \end{tabularx}\par
+% Colores sobrios aptos para impresión en blanco y negro o escala de grises
+\definecolor{cabeceraBg}{RGB}{240,243,247}
+\definecolor{bordeCaja}{RGB}{120,130,145}
+\definecolor{textoSuave}{RGB}{75,85,95}
+
+% Encabezado y pie de página discretos para todas las hojas A4
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\footnotesize\textcolor{textoSuave}{UTEQ --- ISR-401 (TA-IND-02) --- Cuestionario Kano (Dominio N.\textsuperscript{o}~20)}}
+\fancyfoot[R]{\footnotesize\textcolor{textoSuave}{Página \thepage}}
+
+% Casilla grande y nítida para marcado manual con bolígrafo
+\newcommand{\casilla}{\raisebox{-0.15ex}{\Large$\square$}\,}
+
+% Bloque de 5 opciones exactas de la escala Kano (mismas cinco opciones en cada pregunta)
+\newcommand{\opcionesKano}{%
+    \vspace{0.18em}
+    \noindent\renewcommand{\arraystretch}{1.22}%
+    \begin{tabular}{@{}p{5.55cm}p{5.45cm}p{5.55cm}@{}}
+        \casilla \textbf{1.} Me gusta que sea así. &
+        \casilla \textbf{2.} Espero que sea así. &
+        \casilla \textbf{3.} Me resulta indiferente. \\
+        \casilla \textbf{4.} Puedo aceptarlo así. &
+        \casilla \textbf{5.} Me disgusta que sea así. &
+        {}
+    \end{tabular}%
 }
+
+% Bloque indivisible (minipage) para cada característica (par funcional + disfuncional)
+% Parámetros:
+%   #1: Código de característica (C01..C08)
+%   #2: Requisito asociado (RF-XX / RC-XX)
+%   #3: Nombre descriptivo de la característica
+%   #4: Número de pregunta funcional (1, 3, ..., 15)
+%   #5: Texto de pregunta funcional
+%   #6: Número de pregunta disfuncional (2, 4, ..., 16)
+%   #7: Texto de pregunta disfuncional
+\newcommand{\bloqueKano}[7]{%
+    \par\vspace{0.26cm}
+    \noindent\fcolorbox{bordeCaja}{white}{%
+        \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+            \vspace{0.12em}
+            \noindent\colorbox{cabeceraBg}{%
+                \parbox{\dimexpr\linewidth-2\fboxsep\relax}{%
+                    \textbf{#1 --- #3}\hfill{\footnotesize\textcolor{textoSuave}{Ref. requisito: #2}}%
+                }%
+            }
+            \par\vspace{0.35em}
+            \noindent\textbf{Pregunta #4 (Funcional):} #5\par
+            \opcionesKano
+            \par\vspace{0.3em}
+            \noindent\textcolor{bordeCaja}{\rule{\linewidth}{0.3pt}}
+            \par\vspace{0.3em}
+            \noindent\textbf{Pregunta #6 (Disfuncional):} #7\par
+            \opcionesKano
+            \vspace{0.12em}
+        \end{minipage}%
+    }\par
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\fboxsep}{5pt}
 
 \begin{document}
 
+% ==============================================================================
+% ENCABEZADO INSTITUCIONAL
+% ==============================================================================
 \begin{center}
-    {\large \textbf{Universidad Técnica Estatal de Quevedo (UTEQ)}}\\[0.2em]
-    {\normalsize Facultad de Ciencias de la Computación --- Ingeniería de Software}\\[0.2em]
-    {\normalsize Asignatura: Ingeniería de Requerimientos (ISR-401) --- Actividad TA-IND-02}\\[0.5em]
-    {\Large \textbf{Cuestionario de Priorización --- Modelo Kano (Plantilla)}}\\[0.2em]
-    {\small Dominio N.\textsuperscript{o} 20: Sistema de gestión de fiado, proveedores y caja para tiendas de abarrotes}
+    {\large\textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO (UTEQ)}}\\[0.15em]
+    {\small Facultad de Ciencias de la Computación --- Carrera de Ingeniería de Software}\\[0.1em]
+    {\small Asignatura: Ingeniería de Requerimientos (ISR-401) \quad|\quad Docente: Gleiston Cicerón Guerrero Ulloa, PhD.}\\[0.1em]
+    {\small Actividad: TA-IND-02 (SGA: TA-TAR-02) --- Priorización de requisitos con MoSCoW, Kano y votación ponderada}\\[0.1em]
+    {\small Estudiante: Luis Alberto Paca Pilataza \quad|\quad Dominio N.\textsuperscript{o}~20: Tienda de abarrotes: fiado, proveedores y caja}\\[0.45em]
+    \rule{\textwidth}{0.9pt}\\[0.35em]
+    {\Large\textbf{CUESTIONARIO DE EVALUACIÓN DE CARACTERÍSTICAS (MODELO KANO)}}\\[0.2em]
+    \rule{\textwidth}{0.9pt}
 \end{center}
 
-\vspace{0.3cm}
+\vspace{0.18cm}
 
-\section*{1. Datos anonimizados del participante}
-\noindent\textit{Nota de privacidad: No registrar nombres propios, números de cédula, teléfonos ni direcciones en la versión destinada al repositorio público. El consentimiento informado se conserva exclusivamente en custodia privada.}
+% ==============================================================================
+% OBJETIVO Y CONFIDENCIALIDAD
+% ==============================================================================
+\noindent\textbf{Objetivo del cuestionario:} Evaluar la satisfacción potencial de los usuarios de tiendas de abarrotes ante la presencia o ausencia de ocho características propuestas para un sistema informático de gestión de fiado, proveedores y caja.
 
-\vspace{0.25cm}
-\renewcommand{\arraystretch}{1.3}
-\noindent\begin{tabularx}{\textwidth}{|l|X|l|X|}
+\vspace{0.15cm}
+\noindent\fcolorbox{bordeCaja}{cabeceraBg}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+        \small
+        \textbf{Participación voluntaria y protección de datos:} Su participación en este cuestionario es completamente voluntaria, anónima y con fines exclusivamente académicos; puede detenerse o abstenerse de responder en cualquier momento. \textbf{No escriba su nombre, número de cédula, teléfono ni dirección} en este documento. Cualquier constancia de consentimiento informado se gestiona y resguarda en un documento separado bajo custodia privada.
+    \end{minipage}%
+}
+
+\vspace{0.22cm}
+
+% ==============================================================================
+% DATOS ANONIMIZADOS DEL PARTICIPANTE
+% ==============================================================================
+\noindent\textbf{1. Datos anonimizados del participante}\par\vspace{0.15em}
+\renewcommand{\arraystretch}{1.35}
+\noindent\begin{tabularx}{\textwidth}{|>{\raggedright\arraybackslash}p{3.4cm}|>{\raggedright\arraybackslash}X|>{\raggedright\arraybackslash}p{3.55cm}|>{\centering\arraybackslash}p{3.2cm}|}
 \hline
-\textbf{ID Participante:} & \texttt{P-\_\_\_} & \textbf{Fecha:} & \texttt{\_\_\_\_-\_\_-\_\_} \\ \hline
-\textbf{Rol general:} & & \textbf{Consentimiento:} & $\square$ Verbal \quad $\square$ Escrito \\ \hline
+\textbf{Código anónimo:} & & \textbf{Fecha de aplicación:} & \texttt{\_\_ / \_\_ / \_\_\_\_} \\ \hline
+\textbf{Rol general:} & \multicolumn{3}{>{\raggedright\arraybackslash}p{13.5cm}|}{\casilla Propietario \quad \casilla Vendedor \quad \casilla Otro (gestión del negocio): \underline{\hspace{3.1cm}}} \\ \hline
 \end{tabularx}
 
-\vspace{0.3cm}
+\vspace{0.22cm}
 
-\section*{2. Instrucciones y escala de respuesta}
-\noindent Para cada una de las 8 características del sistema, marque con una \textbf{X} una sola opción en la pregunta \textbf{funcional} (cómo se sentiría si el sistema \textit{incluyera} la característica) y una sola opción en la pregunta \textbf{disfuncional} (cómo se sentiría si el sistema \textit{no incluyera} la característica), utilizando la escala estándar de Kano:
+% ==============================================================================
+% INSTRUCCIONES Y ESCALA DE RESPUESTA
+% ==============================================================================
+\noindent\textbf{2. Instrucciones de llenado}\par\vspace{0.12em}
+{\small A continuación se presentan \textbf{ocho características} propuestas para el sistema, evaluadas mediante \textbf{16 preguntas} (dos por cada característica: una sobre cómo se sentiría si el sistema \textit{incluyera} la función y otra sobre cómo se sentiría si \textit{no la incluyera}). Para cada pregunta, marque con una \textbf{X} o visto \textbf{una sola opción} entre las cinco alternativas siguientes (no existen respuestas correctas o incorrectas):}
 
-\vspace{0.2cm}
-\noindent
-\textbf{1:} Me gustaría que fuera así \quad
-\textbf{2:} Espero que sea así (básico) \quad
-\textbf{3:} Me es indiferente \quad
-\textbf{4:} Puedo tolerarlo así \quad
-\textbf{5:} No me gustaría que fuera así
+\vspace{0.12em}
+\noindent\renewcommand{\arraystretch}{1.12}%
+{\small\begin{tabularx}{\textwidth}{@{}>{\bfseries}p{0.45cm}X >{\bfseries}p{0.45cm}X@{}}
+    1. & Me gusta que sea así. & 4. & Puedo aceptarlo así. \\
+    2. & Espero que sea así. & 5. & Me disgusta que sea así. \\
+    3. & Me resulta indiferente. & & \\
+\end{tabularx}}
 
-\vspace{0.2cm}
+\vspace{0.15cm}
+\noindent\textbf{3. Cuestionario (16 preguntas correspondientes a 8 características)}
 
-\section*{3. Preguntas por característica (8 características pendientes de definir)}
+% --- PÁGINA 1: C01 y C02 ---
+\bloqueKano{C01}{RF-02}{Registro digital de compras a fiado}%
+{1}{¿Cómo se sentiría si el sistema le permitiera registrar digitalmente las compras a fiado de sus clientes?}%
+{2}{¿Cómo se sentiría si el sistema no le permitiera registrar digitalmente las compras a fiado de sus clientes?}
 
-% PENDIENTE POR EL ESTUDIANTE:
-% Reemplazar los marcadores de cada \bloqueKano tras redactar y validar los requisitos del dominio.
+\bloqueKano{C02}{RF-03}{Registro de abonos de clientes}%
+{3}{¿Cómo se sentiría si el sistema le permitiera registrar los abonos de sus clientes y actualizar automáticamente sus deudas pendientes?}%
+{4}{¿Cómo se sentiría si el sistema no le permitiera registrar los abonos de sus clientes y actualizar automáticamente sus deudas pendientes?}
 
-\bloqueKano{C01}{[Pendiente]}{[Pendiente de definir por el estudiante]}{[Pregunta funcional pendiente de redactar]}{[Pregunta disfuncional pendiente de redactar]}
+\newpage
 
-\bloqueKano{C02}{[Pendiente]}{[Pendiente de definir por el estudiante]}{[Pregunta funcional pendiente de redactar]}{[Pregunta disfuncional pendiente de redactar]}
+% --- PÁGINA 2: C03, C04, C05 ---
+\bloqueKano{C03}{RF-04}{Consulta del estado de cuenta de clientes}%
+{5}{¿Cómo se sentiría si el sistema le permitiera consultar el saldo pendiente y el historial de compras a fiado y abonos de cada cliente?}%
+{6}{¿Cómo se sentiría si el sistema no le permitiera consultar el saldo pendiente y el historial de compras a fiado y abonos de cada cliente?}
 
-\bloqueKano{C03}{[Pendiente]}{[Pendiente de definir por el estudiante]}{[Pregunta funcional pendiente de redactar]}{[Pregunta disfuncional pendiente de redactar]}
+\bloqueKano{C04}{RF-07}{Consulta de deudas y vencimientos de proveedores}%
+{7}{¿Cómo se sentiría si el sistema le permitiera consultar cuánto debe a sus proveedores y las fechas de vencimiento de esas deudas?}%
+{8}{¿Cómo se sentiría si el sistema no le permitiera consultar cuánto debe a sus proveedores y las fechas de vencimiento de esas deudas?}
 
-\bloqueKano{C04}{[Pendiente]}{[Pendiente de definir por el estudiante]}{[Pregunta funcional pendiente de redactar]}{[Pregunta disfuncional pendiente de redactar]}
+\bloqueKano{C05}{RF-10}{Registro detallado de ventas al contado}%
+{9}{¿Cómo se sentiría si el sistema le permitiera registrar detalladamente los productos, las cantidades y los precios de las ventas al contado?}%
+{10}{¿Cómo se sentiría si el sistema no le permitiera registrar detalladamente los productos, las cantidades y los precios de las ventas al contado?}
 
-\bloqueKano{C05}{[Pendiente]}{[Pendiente de definir por el estudiante]}{[Pregunta funcional pendiente de redactar]}{[Pregunta disfuncional pendiente de redactar]}
+\newpage
 
-\bloqueKano{C06}{[Pendiente]}{[Pendiente de definir por el estudiante]}{[Pregunta funcional pendiente de redactar]}{[Pregunta disfuncional pendiente de redactar]}
+% --- PÁGINA 3: C06, C07, C08 + Observaciones + Agradecimiento ---
+\bloqueKano{C06}{RF-12}{Cierre y cuadre de caja}%
+{11}{¿Cómo se sentiría si el sistema le permitiera comparar automáticamente el dinero esperado en caja con el dinero contado para identificar sobrantes o faltantes?}%
+{12}{¿Cómo se sentiría si el sistema no le permitiera comparar automáticamente el dinero esperado en caja con el dinero contado para identificar sobrantes o faltantes?}
 
-\bloqueKano{C07}{[Pendiente]}{[Pendiente de definir por el estudiante]}{[Pregunta funcional pendiente de redactar]}{[Pregunta disfuncional pendiente de redactar]}
+\bloqueKano{C07}{RC-03}{Facilidad y rapidez para registrar ventas}%
+{13}{¿Cómo se sentiría si, después de una capacitación de 15 minutos, pudiera registrar correctamente una venta de tres productos en un minuto o menos?}%
+{14}{¿Cómo se sentiría si, después de una capacitación de 15 minutos, necesitara más de un minuto para registrar correctamente una venta de tres productos?}
 
-\bloqueKano{C08}{[Pendiente]}{[Pendiente de definir por el estudiante]}{[Pregunta funcional pendiente de redactar]}{[Pregunta disfuncional pendiente de redactar]}
+\bloqueKano{C08}{RC-07}{Copias de seguridad automáticas cada 24 horas}%
+{15}{¿Cómo se sentiría si el sistema realizara automáticamente una copia de seguridad de los datos de la tienda cada 24 horas?}%
+{16}{¿Cómo se sentiría si el sistema no realizara automáticamente una copia de seguridad de los datos de la tienda cada 24 horas?}
 
-\vspace{0.4cm}
-\noindent\textbf{Observaciones adicionales del participante (opcional):}\\[0.4em]
-\rule{\textwidth}{0.4pt}\\[1.2em]
+\vspace{0.35cm}
+\noindent\textbf{Observaciones adicionales del participante (opcional):}\\[0.55em]
+\rule{\textwidth}{0.4pt}\\[1.35em]
 \rule{\textwidth}{0.4pt}
+
+\vspace{0.35cm}
+\noindent\fcolorbox{bordeCaja}{cabeceraBg}{%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}
+        \centering\small
+        \textbf{¡Muchas gracias por su tiempo y colaboración!}\\
+        Sus respuestas anónimas contribuirán a evaluar qué características resultan más valiosas para la gestión diaria de una tienda de abarrotes.
+    \end{minipage}%
+}
 
 \end{document}
