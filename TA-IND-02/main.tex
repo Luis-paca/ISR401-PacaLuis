@@ -90,23 +90,233 @@ Actividad: TA-IND-02 (SGA: TA-TAR-02) --- Dominio N.\textsuperscript{o} 20: Tien
 % ==============================================================================
 \section{Descripción del dominio}
 % ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE:
-% - Caracterizar el dominio N.º 20: Tienda de abarrotes (fiado, proveedores y caja).
-% - Describir el contexto operativo real observado, actores/partes interesadas,
-%   procesos críticos, problemas recurrentes y límites del alcance.
-% - Documentar brevemente el perfil anonimizado de los participantes consultados
-%   (referenciando evidencias/participantes.csv y MANIFIESTO.md sin exponer datos personales).
+% AVISO DE INTEGRIDAD Y PRIVACIDAD:
+% Esta sección presenta una propuesta académica independiente para el dominio
+% N.º 20 (Tienda de abarrotes: fiado, proveedores y caja). No incorpora
+% respuestas de entrevistas sin autorización de publicación ni presenta estas
+% decisiones como necesidades validadas por participantes reales.
+
+El sistema propuesto corresponde a una aplicación web orientada a la gestión operativa de una tienda pequeña de abarrotes (dominio N.\textsuperscript{o}~20), con operación en dólares estadounidenses (USD) y organizada en tres módulos principales: \textit{fiado}, \textit{proveedores} y \textit{caja}. Las decisiones de alcance, actores y reglas de negocio que se describen a continuación constituyen una propuesta académica para fines de especificación y priorización, sin atribuirse a validaciones empíricas con participantes reales.
+
+\subsection{Contexto y actores del sistema}
+La operación del sistema se distribuye entre dos actores principales con responsabilidades diferenciadas (Tabla~\ref{tab:actores}): el \textbf{propietario}, encargado de las funciones administrativas y de gestión de proveedores, y el \textbf{vendedor}, responsable de la atención al cliente y de las operaciones de caja y fiado.
+
+\begin{table*}[htbp]
+\centering
+\caption{Actores propuestos del sistema}
+\label{tab:actores}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+\textbf{Actor} & \textbf{Rol general} & \textbf{Interacción principal con el sistema} & \textbf{Fuente} \\
+\midrule
+Propietario & Funciones administrativas & Registra proveedores, compras de mercadería y pagos a proveedores; consulta obligaciones y vencimientos pendientes. & Propuesta académica del dominio N.\textsuperscript{o}~20 \\
+Vendedor & Atención al cliente y caja & Registra clientes, compras a crédito y abonos; consulta estados de cuenta; realiza apertura de caja, ventas al contado, movimientos adicionales de efectivo y cierre de caja. & Propuesta académica del dominio N.\textsuperscript{o}~20 \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Alcance del sistema}
+La Tabla~\ref{tab:alcance} delimita las capacidades incluidas y excluidas de la propuesta inicial. El diseño contempla identificadores internos únicos para clientes y proveedores, una sola sesión de caja activa simultáneamente e información básica de productos disponible para compras y ventas, dejando explícitamente fuera del alcance inicial el inventario avanzado, la facturación electrónica, el comercio electrónico y otras integraciones externas.
+
+\begin{table*}[htbp]
+\centering
+\caption{Alcance académico propuesto del sistema}
+\label{tab:alcance}
+\footnotesize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.6cm}}
+\toprule
+\textbf{Módulo / Dimensión} & \textbf{Incluido en el alcance} & \textbf{Excluido / Fuera de alcance inicial} & \textbf{Justificación propuesta} \\
+\midrule
+Fiado & Registro de clientes con código interno único, compras a crédito, abonos parciales o totales y consulta cronológica de estado de cuenta. & Gestión automática de intereses moratorios, cobranza externa y mensajería automática. & Concentrar el alcance en el control básico de saldos y trazabilidad de créditos. \\
+Proveedores & Registro de proveedores con código interno único, compras de mercadería (contado o crédito con vencimiento), consulta de obligaciones y registro de pagos. & Órdenes de compra electrónicas, conciliación bancaria automática y gestión avanzada de inventario/kardex. & Controlar compromisos de pago y compras sin introducir complejidad logística adicional. \\
+Caja & Una sola caja activa simultáneamente, apertura con fondo inicial, ventas al contado, movimientos adicionales de efectivo y cierre con cuadre diario. & Múltiples cajas concurrentes, facturación electrónica, pasarelas de pago externas y comercio electrónico. & Adecuar la operación al tamaño y flujo diario de una tienda pequeña de abarrotes. \\
+Datos base y moneda & Información básica de productos disponible para compras y ventas; cálculos monetarios en dólares estadounidenses (USD). & Inventario avanzado, gestión multimoneda e integraciones con sistemas contables externos. & Mantener factibilidad y coherencia entre los tres módulos centrales del dominio. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Reglas de negocio transversales y fórmula de cierre de caja}
+Para asegurar la consistencia contable y operativa entre los tres módulos sin crear requisitos adicionales, se establecen diez reglas de negocio transversales (Tabla~\ref{tab:reglas_negocio}) aplicables a los requisitos funcionales y de calidad.
+
+\begin{table*}[htbp]
+\centering
+\caption{Reglas de negocio transversales (propuesta académica del dominio N.\textsuperscript{o}~20)}
+\label{tab:reglas_negocio}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Código} & \textbf{Descripción de la regla de negocio} \\
+\midrule
+RN-01 & Las ventas a crédito no incrementan el efectivo de caja. \\
+RN-02 & Los abonos en efectivo se contabilizan una sola vez. \\
+RN-03 & Las compras y pagos a proveedores realizados con efectivo de caja disminuyen el saldo una sola vez. \\
+RN-04 & Los movimientos monetarios deberán utilizar montos positivos, excepto el fondo inicial, que puede ser cero. \\
+RN-05 & Los abonos y pagos no podrán superar las deudas pendientes. \\
+RN-06 & Toda operación que afecte el efectivo de caja requiere una sesión de caja activa. \\
+RN-07 & No se podrán incorporar nuevos movimientos a una sesión de caja cerrada. \\
+RN-08 & Los ingresos y egresos adicionales no deberán duplicar operaciones de fiado o proveedores. \\
+RN-09 & El reenvío de una misma transacción financiera no deberá generar registros duplicados. \\
+RN-10 & Las operaciones que no involucren efectivo físico no deberán alterar el saldo de efectivo de caja. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+El cierre y cuadre diario de una sesión de caja activa (RF-12) se rige por las ecuaciones~\eqref{eq:efectivo_esperado} y~\eqref{eq:diferencia_caja}:
+\begin{multline}
+\label{eq:efectivo_esperado}
+E_{\text{esp}} = F_{\text{ini}} + V_{\text{ef}} + A_{\text{ef}} + I_{\text{otr}} \\
+- C_{\text{caja}} - P_{\text{prov}} - E_{\text{otr}}
+\end{multline}
+donde $E_{\text{esp}}$ es el efectivo esperado, $F_{\text{ini}}$ el fondo inicial, $V_{\text{ef}}$ las ventas en efectivo, $A_{\text{ef}}$ los abonos en efectivo, $I_{\text{otr}}$ otros ingresos, $C_{\text{caja}}$ las compras al contado pagadas desde caja, $P_{\text{prov}}$ los pagos a proveedores desde caja y $E_{\text{otr}}$ otros egresos. La diferencia de cuadre se obtiene como:
+\begin{equation}
+\label{eq:diferencia_caja}
+D = E_{\text{cont}} - E_{\text{esp}}
+\end{equation}
+donde $E_{\text{cont}}$ es el efectivo contado físicamente. Su interpretación se define de forma unívoca: $D > 0$ corresponde a \textit{sobrante}, $D < 0$ a \textit{faltante} y $D = 0$ a \textit{cuadre exacto}.
 
 % ==============================================================================
 \section{Especificación de requisitos}
 % ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE:
-% - Presentar 20 requisitos redactados conforme a ISO/IEC/IEEE 29148:2018:
-%   * 12 requisitos funcionales (RF).
-%   * 8 requisitos de calidad cuantificados (RNF).
-% - Mantener trazabilidad exacta con datos/requisitos.csv
-%   (id, tipo, modulo, descripcion, fuente, criterio_verificacion).
-% - Incluir tabla estructurada y criterios objetivos de verificación.
+Se especifican 20 requisitos individuales correspondientes a una propuesta académica del dominio N.\textsuperscript{o}~20: 12 requisitos funcionales (RF-01 a RF-12), distribuidos equitativamente en los módulos de Fiado, Proveedores y Caja, y 8 requisitos de calidad cuantificados de alcance transversal (RC-01 a RC-08). La totalidad de los identificadores, tipos, módulos, descripciones, fuentes y criterios de verificación mantiene correspondencia exacta con el archivo \texttt{datos/requisitos.csv}.
+
+Todos los ejemplos monetarios y escenarios de verificación descritos son hipotéticos y constituyen criterios objetivos propuestos para evaluar una eventual implementación; no representan pruebas ejecutadas ni métricas validadas empíricamente con usuarios reales.
+
+\subsection{Requisitos funcionales}
+Las Tablas~\ref{tab:rf_fiado}, \ref{tab:rf_proveedores} y \ref{tab:rf_caja} detallan los 12 requisitos funcionales organizados por módulo.
+
+\begin{table*}[htbp]
+\centering
+\caption{Requisitos funcionales --- Módulo de Fiado (RF-01 a RF-04)}
+\label{tab:rf_fiado}
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{5.8cm}}
+\toprule
+\textbf{ID} & \textbf{Descripción del requisito} & \textbf{Fuente} & \textbf{Criterio de verificación} \\
+\midrule
+RF-01 & El sistema deberá permitir al vendedor registrar clientes mediante un código interno único y su nombre, considerando el teléfono como dato opcional y rechazando códigos previamente registrados. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar un cliente sin número telefónico y comprobar que se almacene correctamente. Intentar registrar otro cliente con el mismo código y verificar que el sistema rechace el registro. \\
+\addlinespace[0.3em]
+RF-02 & El sistema deberá permitir al vendedor registrar compras a crédito asociadas a un cliente previamente registrado, incluyendo la fecha, los productos, las cantidades, los precios unitarios y el total calculado, sin incrementar el efectivo disponible en caja. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar una compra a crédito de \$20 y comprobar que el saldo pendiente del cliente aumente en \$20, mientras que el efectivo disponible en caja permanezca sin cambios. \\
+\addlinespace[0.3em]
+RF-03 & El sistema deberá permitir al vendedor registrar abonos sobre el saldo pendiente de un cliente, identificando la fecha, el monto y el medio de pago, siempre que el monto sea positivo y no supere la deuda pendiente. El abono deberá disminuir el saldo adeudado y, cuando sea en efectivo, registrarse una sola vez como ingreso de la caja activa. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar un abono en efectivo de \$15 para un cliente con una deuda de \$50 y comprobar que su saldo disminuya a \$35 y que la caja aumente en \$15 una sola vez. Verificar que se rechacen abonos iguales a cero, negativos o superiores al saldo pendiente. \\
+\addlinespace[0.3em]
+RF-04 & El sistema deberá permitir al vendedor consultar el estado de cuenta de un cliente, mostrando su saldo pendiente actual y el historial completo de compras a crédito y abonos, ordenados cronológicamente por fecha. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Consultar el estado de cuenta de un cliente con compras a crédito acumuladas de \$50 y abonos de \$15, verificando que se muestre un saldo pendiente de \$35 y que los movimientos aparezcan ordenados cronológicamente. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Requisitos funcionales --- Módulo de Proveedores (RF-05 a RF-08)}
+\label{tab:rf_proveedores}
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{5.8cm}}
+\toprule
+\textbf{ID} & \textbf{Descripción del requisito} & \textbf{Fuente} & \textbf{Criterio de verificación} \\
+\midrule
+RF-05 & El sistema deberá permitir al propietario registrar proveedores mediante un código interno único, el nombre del proveedor y su información de contacto, considerando el RUC como dato opcional y rechazando códigos previamente registrados. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar un proveedor sin RUC y comprobar que se almacene correctamente. Intentar registrar otro proveedor con el mismo código y verificar que el sistema rechace el registro. \\
+\addlinespace[0.3em]
+RF-06 & El sistema deberá permitir al propietario registrar compras de mercadería asociadas a un proveedor previamente registrado, incluyendo la fecha, los productos, las cantidades, los costos unitarios, el total calculado, la condición de pago y el origen del dinero cuando corresponda. Para las compras a crédito será obligatorio registrar la fecha de vencimiento. Las compras al contado pagadas con efectivo de caja deberán descontarse una sola vez de la caja activa. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar una compra a crédito de \$100 y comprobar que se genere una obligación por dicho valor sin afectar el efectivo disponible. Registrar una compra al contado de \$30 pagada desde la caja activa y verificar que el efectivo disminuya en \$30 sin generar una deuda pendiente. \\
+\addlinespace[0.3em]
+RF-07 & El sistema deberá permitir al propietario consultar las obligaciones pendientes con los proveedores, mostrando el saldo adeudado a cada proveedor, las fechas de vencimiento de las deudas y su estado de vencimiento. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Consultar un proveedor con dos obligaciones pendientes de \$100 y \$50, comprobando que el saldo total sea de \$150 y que cada obligación se identifique correctamente como vencida o pendiente de vencimiento según la fecha de consulta. \\
+\addlinespace[0.3em]
+RF-08 & El sistema deberá permitir al propietario registrar pagos parciales o totales asociados a una obligación pendiente de un proveedor, identificando la fecha, el monto y el origen del dinero. El monto deberá ser positivo y no superar el saldo de la obligación. Cada pago deberá disminuir la deuda correspondiente y, cuando se realice con efectivo de caja, descontarse una sola vez de la caja activa. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar un pago parcial de \$40 desde la caja activa para una obligación de \$100 y comprobar que la deuda disminuya a \$60 y el efectivo disponible se reduzca en \$40 una sola vez. Verificar que se rechacen pagos iguales a cero, negativos o superiores al saldo pendiente. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Requisitos funcionales --- Módulo de Caja (RF-09 a RF-12)}
+\label{tab:rf_caja}
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{5.8cm}}
+\toprule
+\textbf{ID} & \textbf{Descripción del requisito} & \textbf{Fuente} & \textbf{Criterio de verificación} \\
+\midrule
+RF-09 & El sistema deberá permitir al vendedor realizar la apertura de caja registrando el usuario responsable, la fecha, la hora y el fondo inicial, cuyo valor deberá ser mayor o igual a cero. El sistema deberá rechazar una nueva apertura cuando exista una caja activa. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Realizar una apertura de caja con un fondo inicial de \$50 y comprobar que se registre correctamente. Intentar realizar una segunda apertura simultánea y verificar que sea rechazada. Comprobar también que no se permitan fondos iniciales negativos. \\
+\addlinespace[0.3em]
+RF-10 & El sistema deberá permitir al vendedor registrar ventas al contado durante una sesión de caja activa, incluyendo la fecha, los productos, las cantidades, los precios unitarios, el total calculado automáticamente y el medio de pago. Las ventas en efectivo deberán incrementar el saldo de caja una sola vez, evitando registros duplicados por reenvío de la misma transacción. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar una venta en efectivo de tres unidades de un producto con precio unitario de \$5 y comprobar que el total sea de \$15 y que el saldo de caja aumente en dicho valor. Reenviar la misma transacción y verificar que no se registre nuevamente. Comprobar que una venta pagada mediante transferencia no incremente el efectivo físico de caja. \\
+\addlinespace[0.3em]
+RF-11 & El sistema deberá permitir al vendedor registrar movimientos adicionales de efectivo durante una sesión de caja activa, clasificándolos como ingresos adicionales, gastos operativos o retiros, e incluyendo la fecha, el motivo y un monto positivo. Se deberán excluir de este registro las operaciones de fiado y proveedores que ya hayan sido contabilizadas automáticamente. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar un ingreso adicional de \$20 y un gasto operativo de \$5, comprobando que el efectivo disponible aumente en \$15. Verificar que se rechacen movimientos con montos iguales a cero o negativos y que no se dupliquen movimientos previamente contabilizados. \\
+\addlinespace[0.3em]
+RF-12 & El sistema deberá permitir al vendedor realizar el cierre de una caja activa mediante el cálculo del efectivo esperado, considerando el fondo inicial, las ventas en efectivo, los abonos recibidos en efectivo, los ingresos adicionales, las compras al contado pagadas desde caja, los pagos a proveedores realizados desde caja y los demás egresos. El sistema deberá comparar el efectivo esperado con el efectivo contado, registrar la diferencia como sobrante, faltante o cuadre exacto y finalizar la sesión de caja. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Realizar el cierre de una caja cuyo efectivo esperado sea de \$200 y cuyo efectivo contado sea de \$195, comprobando que se registre un faltante de \$5 y que la sesión de caja cambie a estado cerrado. Verificar igualmente los casos de sobrante y cuadre exacto. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Requisitos de calidad cuantificados}
+Los 8 requisitos de calidad de carácter transversal se especifican en las Tablas~\ref{tab:rc_parte1} y \ref{tab:rc_parte2}, mientras que la Tabla~\ref{tab:rc_justificaciones} recoge las justificaciones académicas preliminares de los umbrales propuestos. Se aclara expresamente que el horario comercial de 08:00 a 20:00 establecido en RC-05 constituye una condición académica propuesta y no un horario confirmado por participantes reales.
+
+\begin{table*}[htbp]
+\centering
+\caption{Requisitos de calidad cuantificados --- Rendimiento, Usabilidad y Seguridad (RC-01 a RC-04)}
+\label{tab:rc_parte1}
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+\textbf{ID} & \textbf{Atributo} & \textbf{Descripción cuantificada} & \textbf{Fuente} & \textbf{Criterio de verificación} \\
+\midrule
+RC-01 & Rendimiento de consultas & El sistema deberá responder a las consultas de estados de cuenta de clientes y obligaciones pendientes de proveedores en un tiempo máximo de 2 segundos, considerando hasta 1.000 registros de movimientos por módulo y hasta 5 usuarios concurrentes. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Ejecutar al menos 30 consultas de cada tipo con el volumen de datos establecido y cinco usuarios concurrentes en un entorno de prueba documentado. Comprobar que ninguna consulta supere los 2 segundos desde su solicitud hasta la presentación del resultado. \\
+\addlinespace[0.3em]
+RC-02 & Rendimiento de transacciones & El sistema deberá confirmar el registro de ventas, compras a crédito, abonos y pagos a proveedores en un tiempo máximo de 3 segundos, medidos desde la confirmación del formulario hasta la presentación del resultado del almacenamiento, con hasta 5 usuarios concurrentes y el entorno de referencia definido en RC-01. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Ejecutar al menos 30 transacciones válidas de cada tipo bajo las condiciones especificadas y comprobar que ninguna supere los 3 segundos. Utilizar compras y ventas de hasta 10 productos por transacción. \\
+\addlinespace[0.3em]
+RC-03 & Usabilidad & El sistema deberá permitir que un vendedor sin formación técnica registre correctamente una venta de tres productos previamente disponibles en el catálogo en un tiempo máximo de 60 segundos, después de una capacitación de 15 minutos y con una sesión de caja previamente abierta. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Solicitar a cinco usuarios de prueba sin experiencia previa en el sistema que registren una venta de tres productos después de recibir la capacitación establecida. Comprobar que cada usuario complete correctamente la operación dentro de los 60 segundos. \\
+\addlinespace[0.3em]
+RC-04 & Seguridad y control de acceso & El sistema deberá bloquear temporalmente la cuenta de un usuario durante 15 minutos después de cinco intentos consecutivos de autenticación fallidos, reiniciando el contador de intentos después de una autenticación exitosa. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Realizar cinco intentos consecutivos de autenticación con credenciales incorrectas y comprobar que la cuenta quede bloqueada. Intentar acceder con las credenciales correctas durante el bloqueo y verificar que el acceso sea rechazado. Comprobar que se permita la autenticación al finalizar los 15 minutos. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Requisitos de calidad cuantificados --- Disponibilidad, Recuperabilidad, Respaldo e Integridad (RC-05 a RC-08)}
+\label{tab:rc_parte2}
+\scriptsize
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{5.2cm}}
+\toprule
+\textbf{ID} & \textbf{Atributo} & \textbf{Descripción cuantificada} & \textbf{Fuente} & \textbf{Criterio de verificación} \\
+\midrule
+RC-05 & Disponibilidad & El sistema deberá mantener una disponibilidad mínima mensual del 99\,\% durante el horario comercial propuesto de 08:00 a 20:00, todos los días del mes. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar los periodos de funcionamiento e indisponibilidad durante un mes. Calcular el porcentaje dividiendo el tiempo operativo entre el tiempo comercial programado y multiplicando el resultado por 100. Comprobar que la disponibilidad sea igual o superior al 99\,\%. \\
+\addlinespace[0.3em]
+RC-06 & Recuperabilidad & El sistema deberá restablecer su operación en un tiempo máximo de 30 minutos después de un cierre inesperado de la aplicación, siempre que el almacenamiento persistente permanezca disponible, sin pérdida de las transacciones previamente confirmadas. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar un conjunto de transacciones, simular el cierre inesperado del proceso de aplicación y medir el tiempo necesario para restablecer el servicio. Comprobar que la recuperación no supere los 30 minutos y que todas las transacciones confirmadas antes del fallo se conserven íntegramente. \\
+\addlinespace[0.3em]
+RC-07 & Copias de seguridad & El sistema deberá generar automáticamente una copia de seguridad de la base de datos cada 24 horas mediante una tarea programada y almacenarla en una ubicación secundaria con acceso restringido a usuarios autorizados. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Comprobar durante siete días consecutivos que el intervalo entre copias no supere las 24 horas, verificar su ubicación y permisos de acceso, y restaurar una copia en un entorno de prueba para comprobar la integridad de los registros. \\
+\addlinespace[0.3em]
+RC-08 & Integridad de cálculos monetarios & El sistema deberá realizar los cálculos monetarios utilizando aritmética decimal exacta, expresando los resultados con dos decimales y aplicando una diferencia permitida de \$0,00 respecto al resultado esperado. Cuando sea necesario redondear importes monetarios, se aplicará una regla uniforme de redondeo a dos decimales, con los empates alejándose de cero. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Ejecutar casos de prueba de compras, ventas, abonos, pagos a proveedores y cierres de caja con cantidades monetarias que contengan decimales. Comparar los resultados con cálculos de referencia obtenidos mediante la misma regla de redondeo y comprobar que la diferencia sea de \$0,00. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\begin{table*}[htbp]
+\centering
+\caption{Justificaciones académicas preliminares para los umbrales de calidad (RC-01 a RC-08)}
+\label{tab:rc_justificaciones}
+\footnotesize
+\renewcommand{\arraystretch}{1.15}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.1cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{ID} & \textbf{Atributo de calidad} & \textbf{Justificación propuesta (decisión académica preliminar)} \\
+\midrule
+RC-01 & Rendimiento de consultas & Reducir los tiempos de espera durante la atención y consulta de información financiera. \\
+RC-02 & Rendimiento de transacciones & Facilitar el registro continuo de operaciones y reducir los reintentos innecesarios. \\
+RC-03 & Usabilidad & Facilitar el aprendizaje y la utilización del sistema por personas sin conocimientos informáticos especializados. \\
+RC-04 & Seguridad y control de acceso & Disminuir el riesgo de accesos no autorizados a la información financiera del negocio. \\
+RC-05 & Disponibilidad & Garantizar la continuidad de las operaciones durante las horas de atención comercial \textit{(horario 08:00--20:00 como condición académica propuesta)}. \\
+RC-06 & Recuperabilidad & Reducir las interrupciones operativas y evitar la pérdida de registros financieros confirmados ante fallos de la aplicación. \\
+RC-07 & Copias de seguridad & Reducir el riesgo de pérdida definitiva de información relacionada con deudas, compras y operaciones de caja. \\
+RC-08 & Integridad de cálculos monetarios & Evitar discrepancias aritméticas y errores acumulados en los saldos financieros. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
 
 % ==============================================================================
 \section{Priorización mediante MoSCoW}
@@ -174,12 +384,20 @@ Actividad: TA-IND-02 (SGA: TA-TAR-02) --- Dominio N.\textsuperscript{o} 20: Tien
 % ==============================================================================
 \section{Declaración de uso de inteligencia artificial}
 % ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE:
-% - Redactar una declaración veraz, específica y auditable sobre las herramientas
-%   de inteligencia artificial utilizadas, las tareas concretas asistidas
-%   (ej. preparación inicial de estructura y plantillas técnicas en la Etapa 1,
-%   revisión de formato/redacción si aplicara) y la verificación humana realizada
-%   por el estudiante.
+% PENDIENTE POR EL ESTUDIANTE (redactar de forma veraz y transparente):
+% Declarar explícitamente la asistencia recibida de ChatGPT y Antigravity en:
+%   1. Preparación inicial de estructura, plantillas técnicas y verificación
+%      bibliográfica y documental.
+%   2. Revisión y corrección de los borradores de requisitos redactados por
+%      el estudiante.
+%   3. Apoyo en la organización de requisitos, reglas de negocio y consistencia.
+%   4. Sugerencias de cuantificación y criterios de verificación para requisitos
+%      de calidad.
+%   5. Apoyo técnico en la estructuración de archivos CSV y tablas en LaTeX.
+%   6. Revisión humana, decisiones finales y validación de responsabilidad por
+%      parte del estudiante.
+% AVISO: No afirmar que toda la redacción se realizó sin asistencia de IA, ni
+% inventar versiones de las herramientas ni verificaciones no ejecutadas.
 
 % ==============================================================================
 % Referencias (formato IEEE)
