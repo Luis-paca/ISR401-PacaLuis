@@ -25,9 +25,11 @@
 
 ## 3. Estado actual
 
-**Etapa 4 completada — Especificación de los 20 requisitos (propuesta académica del dominio N.º 20) incorporada en `datos/requisitos.csv` y `main.tex`.**
+**Etapa 5 completada — Priorización preliminar MoSCoW de los 20 requisitos incorporada en `datos/moscow.csv` y sección V de `main.tex`.**
 
-Se definieron el alcance, los actores principales (*propietario* y *vendedor*), las 10 reglas de negocio transversales (`RN-01`–`RN-10`), la fórmula de cierre y cuadre de caja, los 12 requisitos funcionales (`RF-01`–`RF-12`), los 8 requisitos de calidad cuantificados (`RC-01`–`RC-08`), sus criterios objetivos de verificación y las justificaciones preliminares de los umbrales de calidad, verificando correspondencia exacta entre `datos/requisitos.csv` y `main.tex`. **Los archivos locales con notas o contenido derivado de `E01` permanecen en custodia local privada y fuera de commits públicos mientras no exista autorización confirmada. Todavía no se han aplicado MoSCoW, Kano, votación ponderada ni Spearman, ni se han validado los requisitos con participantes reales ni compilado los PDF definitivos.**
+Se registró la clasificación MoSCoW aprobada por el estudiante, la estimación académica preliminar del esfuerzo en horas y la justificación individual de los 20 requisitos (`RF-01`–`RF-12` y `RC-01`–`RC-08`), verificando correspondencia exacta entre `datos/moscow.csv` y `main.tex`. Los resultados consolidados sobre el total estimado de los 20 requisitos evaluados (**144 horas**, incluido el requisito *Won't*) son: **13 Must (83 h; 57,64 %)**, **5 Should (37 h; 25,69 %)**, **1 Could (8 h; 5,56 %)** y **1 Won't (16 h; 11,11 %)**, cumpliendo el límite metodológico de esfuerzo *Must* $\le 60\,\%$ (distinguiendo el 65,00 % por cantidad de requisitos frente al 57,64 % por esfuerzo). Estas decisiones corresponden a una propuesta académica preliminar y no representan prioridades validadas por participantes reales ni atribuibles a `E01`.
+
+**Distinción de acceso y custodia:** Los archivos técnicos públicos de las Etapas 1, 2, 4 y 5 (`main.tex`, `referencias.bib`, `entrega_SGA.tex`, `README.md`, `datos/requisitos.csv`, `datos/moscow.csv` y las plantillas base vacías) están disponibles en el repositorio público. En contraste, **las evidencias y registros locales derivados de `E01` (`evidencias/E01_entrevista_notas.md` y las actualizaciones locales de `instrumentos/registro_necesidades.md`, `evidencias/participantes.csv` y `../MANIFIESTO.md`) permanecen estrictamente bajo custodia local privada y fuera de commits públicos** mientras no exista autorización confirmada. **Todavía están pendientes el modelo Kano, la votación ponderada, el trabajo de campo con participantes reales, la correlación de Spearman, la comparación crítica entre técnicas, la propuesta de primera versión del sistema y la compilación de los PDF definitivos.**
 
 ## 4. Estructura de directorios y propósito de cada archivo
 
@@ -56,31 +58,31 @@ TA-IND-02/
     └── .gitkeep
 ```
 
-| Ruta | Propósito |
-| --- | --- |
-| `main.tex` | Plantilla LaTeX (`IEEEtran`) del informe técnico principal (6 a 10 páginas de contenido en su versión definitiva) con alcance, actores, 10 reglas de negocio, fórmula de cierre, los 20 requisitos (Tablas I–IX) sin datos restringidos de `E01`, secciones pendientes V–XI y referencias IEEE. |
-| `referencias.bib` | Base bibliográfica BibTeX compatible con `IEEEtran.bst` con cinco referencias verificadas (`iso29148_2018`, `alhenawi2024survey`, `barriosipenza2024kano`, `egan2025thp` y la fuente técnica complementaria `scipy_spearmanr`). |
-| `entrega_SGA.tex` | Plantilla LaTeX independiente de una sola página para generar el PDF de entrega en el SGA con datos académicos, fechas oficiales del SGA y la URL definitiva `https://github.com/Luis-paca/ISR401-PacaLuis` en una sola línea. |
-| `README.md` | Documentación técnica, estado de avance y guía de reproducibilidad de la actividad `TA-IND-02`. |
-| `datos/requisitos.csv` | Especificación de los 20 requisitos (`RF-01`–`RF-12` funcionales y `RC-01`–`RC-08` de calidad cuantificados) con fuente `Propuesta académica del dominio N.º 20` y criterios objetivos de verificación. |
-| `datos/moscow.csv` | Clasificación MoSCoW, estimación de esfuerzo en horas y justificación individual por requisito *(actualmente solo encabezados)*. |
-| `datos/kano_respuestas.csv` | Respuestas anonimizadas (funcional y disfuncional) de los participantes reales del cuestionario Kano *(actualmente solo encabezados)*. |
-| `datos/kano_resultados.csv` | Tabulación consolidada de frecuencias por categoría Kano y categoría final asignada a cada característica *(actualmente solo encabezados)*. |
-| `datos/votacion_respuestas.csv` | Distribución individual anonimizada de 100 puntos por cada participante real entre los 20 requisitos *(actualmente solo encabezados)*. |
-| `datos/votacion_resultados.csv` | Puntaje total acumulado y rango promedio obtenido por cada requisito en la votación ponderada *(actualmente solo encabezados)*. |
-| `datos/spearman.csv` | Tabla de cálculo de correlación de rangos de Spearman entre MoSCoW y votación ponderada, incluyendo rangos medios para empates *(actualmente solo encabezados)*. |
-| `instrumentos/cuestionario_kano.tex` | Plantilla imprimible/digital del cuestionario Kano para 8 características (preguntas funcional y disfuncional). |
-| `instrumentos/formato_votacion.tex` | Plantilla del formato de votación ponderada de 100 puntos para los 20 requisitos con control de suma exacta. |
-| `instrumentos/registro_necesidades.md` | Plantilla de registro de necesidades *(las modificaciones locales derivadas de `E01` deben mantenerse en custodia local privada y fuera de commits públicos mientras no exista autorización confirmada)*. |
-| `evidencias/E01_entrevista_notas.md` | Notas escritas de la entrevista inicial `E01` con `P01` *(**uso restringido — solo custodia local privada; NO incluir en commits públicos** mientras no exista autorización para compartir respuestas)*. |
-| `evidencias/participantes.csv` | Registro anonimizado de participantes reales (incluye a `P01` con fecha `2026-11-26` y autorización limitada a toma de notas, sin contabilizarlo en Kano ni votación ponderada). |
-| `img/.gitkeep` | Marcador de control de versiones para conservar la carpeta destinada a figuras y gráficos generados a partir de los datos reales. |
+| Ruta | Disponibilidad | Propósito |
+| --- | --- | --- |
+| `main.tex` | Público | Informe técnico LaTeX (`IEEEtran`, 6 a 10 páginas de contenido en su versión definitiva) con dominio, actores, alcance, 10 reglas de negocio, fórmula de cierre, 20 requisitos (secciones III–IV), priorización MoSCoW con cita verificada a `alhenawi2024survey` (sección V) y secciones pendientes I–II y VI–XI. |
+| `referencias.bib` | Público | Base bibliográfica BibTeX compatible con `IEEEtran.bst` con cinco referencias verificadas (`iso29148_2018`, `alhenawi2024survey`, `barriosipenza2024kano`, `egan2025thp` y `scipy_spearmanr`). |
+| `entrega_SGA.tex` | Público | Plantilla LaTeX independiente de una sola página para generar el PDF de entrega en el SGA con datos académicos, fechas oficiales del SGA y la URL definitiva `https://github.com/Luis-paca/ISR401-PacaLuis` en una sola línea. |
+| `README.md` | Público | Documentación técnica, estado de avance, resumen de resultados verificados y guía de reproducibilidad de `TA-IND-02`. |
+| `datos/requisitos.csv` | Público | Especificación de los 20 requisitos (`RF-01`–`RF-12` funcionales y `RC-01`–`RC-08` de calidad cuantificados) con fuente `Propuesta académica del dominio N.º 20` y criterios objetivos de verificación. |
+| `datos/moscow.csv` | Público | Clasificación MoSCoW (`M`/`S`/`C`/`W`), estimación preliminar de esfuerzo en horas (144 h totales; 83 h *Must* = 57,64 %) y justificación individual de los 20 requisitos, en correspondencia exacta con `main.tex`. |
+| `datos/kano_respuestas.csv` | Público (plantilla) | Respuestas anonimizadas (funcional y disfuncional) de los participantes reales del cuestionario Kano *(pendiente — solo encabezados)*. |
+| `datos/kano_resultados.csv` | Público (plantilla) | Tabulación consolidada de frecuencias por categoría Kano y categoría final asignada a cada característica *(pendiente — solo encabezados)*. |
+| `datos/votacion_respuestas.csv` | Público (plantilla) | Distribución individual anonimizada de 100 puntos por participante real entre los 20 requisitos *(pendiente — solo encabezados)*. |
+| `datos/votacion_resultados.csv` | Público (plantilla) | Puntaje total acumulado y rango promedio obtenido por cada requisito en la votación ponderada *(pendiente — solo encabezados)*. |
+| `datos/spearman.csv` | Público (plantilla) | Tabla de cálculo de correlación de rangos de Spearman entre MoSCoW y votación ponderada, incluyendo rangos medios para empates *(pendiente — solo encabezados)*. |
+| `instrumentos/cuestionario_kano.tex` | Público (plantilla) | Plantilla imprimible/digital del cuestionario Kano para 8 características (preguntas funcional y disfuncional) *(pendiente de versión definitiva)*. |
+| `instrumentos/formato_votacion.tex` | Público (plantilla) | Plantilla del formato de votación ponderada de 100 puntos para los 20 requisitos con control de suma exacta *(pendiente de versión definitiva)*. |
+| `instrumentos/registro_necesidades.md` | Plantilla pública / contenido `E01` privado | Plantilla base en el repositorio; **las modificaciones locales derivadas de `E01` se mantienen en custodia local privada y fuera de commits públicos** mientras no exista autorización confirmada. |
+| `evidencias/E01_entrevista_notas.md` | **Custodia local privada** | Notas escritas de la entrevista inicial `E01` con `P01` *(uso restringido — **NO publicar en GitHub** mientras no exista autorización expresa)*. |
+| `evidencias/participantes.csv` | Plantilla pública / registro `P01` local privado | Registro anonimizado de participantes; la actualización local de `P01` (`2026-11-26`, autorización limitada a toma de notas) permanece en custodia local privada junto con `E01`. |
+| `img/.gitkeep` | Público | Marcador de control de versiones para conservar la carpeta destinada a figuras y gráficos generados a partir de los datos reales. |
 
 > Las evidencias de respaldo y sus huellas criptográficas SHA-256 se registran en el archivo `../MANIFIESTO.md` ubicado en la raíz del repositorio.
 
 ## 5. Registro de avances y actividades pendientes
 
-### Avances completados (Etapas 1, 2, registro local de E01 y Etapa 4)
+### Avances completados (Etapas 1, 2, registro local de E01, Etapa 4 y Etapa 5)
 
 - [x] Preparación de la estructura de carpetas, plantillas LaTeX, plantillas CSV vacías, `.gitignore` y `../MANIFIESTO.md` (Etapa 1).
 - [x] Investigación y verificación bibliográfica de cinco fuentes (cuatro académicas y una técnica complementaria), incorporadas en `referencias.bib` con claves compatibles con `IEEEtran.bst` (Etapa 2).
@@ -90,20 +92,38 @@ TA-IND-02/
 - [x] Especificación de 12 requisitos funcionales (`RF-01`–`RF-12`) y 8 requisitos de calidad cuantificados (`RC-01`–`RC-08`), sus criterios objetivos de verificación y justificaciones preliminares (Etapa 4).
 - [x] Incorporación de 10 reglas de negocio transversales (`RN-01`–`RN-10`) y fórmula de cierre y cuadre de caja en `main.tex` (Etapa 4).
 - [x] Registro de los 20 requisitos en `datos/requisitos.csv`, verificación de correspondencia exacta con `main.tex` y comprobación de compilación LaTeX en directorio temporal externo (Etapa 4).
+- [x] Clasificación MoSCoW de los 20 requisitos aprobada por el estudiante (Etapa 5).
+- [x] Estimación académica preliminar del esfuerzo en horas para los 20 requisitos (Etapa 5).
+- [x] Justificación individual de prioridades (apoyada con IA y sujeta a revisión final del estudiante) (Etapa 5).
+- [x] Registro de los resultados en `datos/moscow.csv` e incorporación de la sección V en `main.tex` con correspondencia exacta y verificación de compilación con BibTeX en directorio temporal externo (Etapa 5).
+- [x] Verificación del límite del 60 % de esfuerzo *Must* sobre los 20 requisitos evaluados (Etapa 5).
+
+#### Resumen verificado de resultados MoSCoW (Etapa 5)
+
+| Categoría | Cantidad de requisitos | % de requisitos | Esfuerzo estimado | % del esfuerzo total |
+| --- | ---: | ---: | ---: | ---: |
+| **Must (`M`)** | 13 | 65,00 % | 83 horas | **57,64 %** |
+| **Should (`S`)** | 5 | 25,00 % | 37 horas | 25,69 % |
+| **Could (`C`)** | 1 | 5,00 % | 8 horas | 5,56 % |
+| **Won't (`W`)** | 1 | 5,00 % | 16 horas | 11,11 % |
+| **Total** | **20** | **100,00 %** | **144 horas** | **100,00 %** |
+
+- **Porcentaje Must verificado:** `(83 / 144) × 100 = 57,64 % ≤ 60 %`.
+- **Nota sobre el denominador:** Las 144 horas corresponden al esfuerzo total estimado de los 20 requisitos evaluados (incluido el requisito *Won't*) y no deben confundirse con el esfuerzo de implementación de la primera versión del sistema.
 
 ### Actividades pendientes
 
 - [ ] Obtener y documentar autorización expresa para compartir las notas de `E01` (o mantenerlas definitivamente en custodia privada sin publicarlas).
 - [ ] Completar la custodia institucional de las evidencias en Drive institucional compartido con el docente.
 - [ ] Consultar directamente por el estudiante todas las fuentes en `referencias.bib` (en particular el texto completo de `iso29148_2018` y `egan2025thp`).
-- [ ] Priorización MoSCoW en `datos/moscow.csv`, justificando cada requisito y comprobando que los requisitos *Must* no superen el 60 % del esfuerzo total.
+- [ ] Revisión final por el estudiante de las justificaciones individuales e interpretaciones técnicas de MoSCoW (sección V).
 - [ ] Elaboración del cuestionario Kano definitivo (`instrumentos/cuestionario_kano.tex`, 8 características).
 - [ ] Elaboración del formato de votación ponderada definitivo (`instrumentos/formato_votacion.tex`, 20 requisitos).
-- [ ] Recolección de respuestas reales y validación con participantes con consentimiento verificable (Kano $\ge 5$ participantes reales; votación ponderada $\ge 3$ participantes reales con 100 puntos exactos por participante).
-- [ ] Cálculos reproducibles y cálculo de la correlación de Spearman (con tratamiento de empates) en `datos/spearman.csv`.
+- [ ] Trabajo de campo y recolección de respuestas reales con consentimiento verificable (Kano $\ge 5$ participantes reales; votación ponderada $\ge 3$ participantes reales con 100 puntos exactos por participante).
+- [ ] Cálculos reproducibles de Kano, votación ponderada y correlación de Spearman (con tratamiento de empates) en `datos/kano_*.csv`, `datos/votacion_*.csv` y `datos/spearman.csv`.
 - [ ] Comparación crítica de resultados entre MoSCoW, Kano y votación ponderada.
-- [ ] Propuesta de primera versión del sistema y justificación de requisitos excluidos.
-- [ ] Redacción del informe definitivo en `main.tex` (6 a 10 páginas de contenido), declaración veraz de uso de IA y compilación final de `main.pdf` y `entrega_SGA.pdf` (estrictamente 1 página).
+- [ ] Propuesta de primera versión del sistema y justificación de requisitos excluidos o diferidos.
+- [ ] Redacción final del informe en `main.tex` (6 a 10 páginas de contenido), declaración veraz de uso de IA y compilación final de `main.pdf` y `entrega_SGA.pdf` (estrictamente 1 página).
 
 ## 6. Dependencias y procedimiento previsto de compilación LaTeX
 
