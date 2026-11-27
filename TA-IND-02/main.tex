@@ -321,12 +321,98 @@ RC-08 & Integridad de cálculos monetarios & Evitar discrepancias aritméticas y
 % ==============================================================================
 \section{Priorización mediante MoSCoW}
 % ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE:
-% - Clasificar los 20 requisitos en Must, Should, Could y Won't.
-% - Justificar individualmente cada clasificación asignada.
-% - Documentar el esfuerzo estimado por requisito y verificar explícitamente que
-%   el esfuerzo acumulado de los requisitos Must no supere el 60 % del esfuerzo total.
-% - Mantener consistencia exacta con datos/moscow.csv.
+% AVISO DE REVISIÓN HUMANA E INTEGRIDAD:
+% La clasificación MoSCoW y las horas estimadas fueron revisadas y aprobadas
+% por el estudiante como propuesta académica preliminar. Las justificaciones
+% individuales y las notas interpretativas se apoyaron con asistencia de IA y
+% quedan sujetas a revisión final del estudiante antes de la entrega definitiva.
+% Ninguna decisión de esta sección se atribuye a participantes reales ni a E01.
+
+\subsection{Criterios de clasificación}
+La técnica MoSCoW constituye un método de priorización relativa basado en agrupamiento que ordena los requisitos en una escala ordinal de cuatro categorías mutuamente excluyentes \cite{alhenawi2024survey}: \textit{Must have} (\textbf{M}), requisitos indispensables de los que depende el éxito del proyecto; \textit{Should have} (\textbf{S}), requisitos importantes que mejoran significativamente el sistema pero admiten alternativas temporales; \textit{Could have} (\textbf{C}), requisitos deseables cuya incorporación aporta valor adicional si el alcance lo permite; y \textit{Won't have} (\textbf{W}), requisitos útiles pero no necesarios en la etapa actual que se aplazan para versiones futuras \cite{alhenawi2024survey}. Como técnica de agrupamiento, MoSCoW ofrece simplicidad y baja complejidad, aunque no asigna un rango único individual dentro de cada categoría, generando empates internos \cite{alhenawi2024survey}.
+
+En esta actividad se aplica adicionalmente la regla metodológica de control de alcance que restringe el esfuerzo acumulado de los requisitos \textit{Must} a un máximo del 60\,\% del esfuerzo total estimado. Las prioridades y justificaciones presentadas corresponden a una propuesta académica preliminar para el dominio N.\textsuperscript{o}~20 y no representan prioridades validadas empíricamente con participantes reales.
+
+\subsection{Estimación del esfuerzo}
+% NOTA PARA REVISIÓN DEL ESTUDIANTE: Confirmar o afinar la redacción del
+% criterio preliminar de estimación antes de la entrega definitiva.
+Las horas registradas en la Tabla~\ref{tab:moscow_matriz} representan una estimación académica preliminar del esfuerzo activo necesario para implementar y verificar cada requisito. Esta estimación se construyó considerando cinco factores técnicos: complejidad de las interfaces de usuario, persistencia de datos, validaciones de reglas de negocio, integración entre módulos y diseño/ejecución de pruebas de aceptación.
+
+Se aclara expresamente que estas horas no corresponden a tiempo realmente trabajado por el estudiante, mediciones experimentales, resultados de una implementación ejecutada ni estimaciones proporcionadas por participantes reales. Asimismo, los valores no se incrementaron ni redujeron de manera arbitraria para forzar el cumplimiento del límite del 60\,\%. Finalmente, el esfuerzo activo estimado se distingue explícitamente del tiempo calendario demandado por pruebas prolongadas de observación, como el monitoreo mensual de disponibilidad en RC-05 (un mes calendario) o la comprobación de respaldos consecutivos en RC-07 (siete días calendario).
+
+\subsection{Matriz de priorización}
+La Tabla~\ref{tab:moscow_matriz} consolida la clasificación MoSCoW, el esfuerzo estimado en horas y la justificación individual de los 20 requisitos especificados en la Sección~IV (sin repetir sus descripciones completas), manteniendo correspondencia exacta con \texttt{datos/moscow.csv}. Las justificaciones individuales fueron elaboradas con apoyo de IA y quedan sujetas a revisión final del estudiante.
+
+\begin{table*}[htbp]
+\centering
+\caption{Matriz de priorización MoSCoW para los 20 requisitos (M: Must; S: Should; C: Could; W: Won't)}
+\label{tab:moscow_matriz}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.05cm} >{\centering\arraybackslash}p{1.25cm} >{\centering\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{ID} & \textbf{Categoría} & \textbf{Esfuerzo (h)} & \textbf{Justificación individual (propuesta preliminar)} \\
+\midrule
+RF-01 & M & 4 & Permite identificar a los clientes y asociar correctamente sus deudas. \\
+RF-02 & M & 8 & Constituye la operación principal del módulo de fiado. \\
+RF-03 & M & 6 & Permite recuperar las cuentas por cobrar y actualizar las deudas. \\
+RF-04 & M & 5 & Permite conocer los saldos reales y respaldar los movimientos registrados. \\
+RF-05 & M & 4 & Es necesario para identificar a los proveedores asociados a las compras. \\
+RF-06 & M & 9 & Permite controlar las adquisiciones de mercadería y generar obligaciones. \\
+RF-07 & S & 5 & La consulta consolidada de obligaciones facilita el seguimiento, pero inicialmente se pueden revisar las deudas desde sus registros individuales. \\
+RF-08 & M & 6 & Permite liquidar las obligaciones con proveedores y mantener actualizadas las deudas. \\
+RF-09 & M & 4 & Establece el fondo inicial necesario para controlar el efectivo. \\
+RF-10 & M & 8 & Constituye una operación esencial para registrar los ingresos por ventas. \\
+RF-11 & M & 5 & Permite contabilizar movimientos adicionales que afectan el efectivo. \\
+RF-12 & M & 8 & Permite verificar el efectivo disponible y detectar diferencias al finalizar la jornada. \\
+RC-01 & S & 10 & Mejora la rapidez de las consultas, aunque el sistema puede operar inicialmente con tiempos superiores. \\
+RC-02 & S & 10 & Agiliza la atención y reduce los tiempos de espera durante las transacciones. \\
+RC-03 & C & 8 & El objetivo específico de tiempo de aprendizaje puede perfeccionarse posteriormente. \\
+RC-04 & S & 6 & El bloqueo temporal fortalece la autenticación, aunque la seguridad básica debe existir desde el inicio. \\
+RC-05 & W & 16 & La garantía formal de disponibilidad mensual del 99\,\% requiere monitoreo e infraestructura que se aplazan inicialmente. \\
+RC-06 & M & 10 & Evita perder transacciones financieras confirmadas ante fallos de la aplicación. \\
+RC-07 & S & 6 & Automatiza la protección de los datos, aunque inicialmente pueden realizarse respaldos manuales. \\
+RC-08 & M & 6 & La exactitud monetaria es indispensable para evitar errores en deudas, pagos y caja. \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\subsection{Resumen por categorías}
+Los totales calculados directamente desde \path{datos/moscow.csv} se sintetizan en la Tabla~\ref{tab:moscow_resumen}, diferenciando la proporción por cantidad de requisitos frente a la proporción por esfuerzo estimado.
+
+\begin{table}[htbp]
+\centering
+\caption{Resumen cuantitativo de la priorización MoSCoW}
+\label{tab:moscow_resumen}
+\scriptsize
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{lrrrr}
+\toprule
+\textbf{Categoría} & \textbf{Req.} & \textbf{\% Req.} & \textbf{Esf. (h)} & \textbf{\% Esf.} \\
+\midrule
+Must (M)    & 13 & 65,00\,\% &  83 &  57,64\,\% \\
+Should (S)  &  5 & 25,00\,\% &  37 &  25,69\,\% \\
+Could (C)   &  1 &  5,00\,\% &   8 &   5,56\,\% \\
+Won't (W)   &  1 &  5,00\,\% &  16 &  11,11\,\% \\
+\midrule
+\textbf{Total} & \textbf{20} & \textbf{100,00\,\%} & \textbf{144} & \textbf{100,00\,\%} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Verificación del límite Must y coherencia de dependencias}
+% NOTA PARA REVISIÓN DEL ESTUDIANTE: Revisar las interpretaciones sobre el
+% denominador (20 requisitos evaluados, incluido Won't) y las notas de
+% coherencia técnica antes de la entrega final.
+El porcentaje de esfuerzo asignado a la categoría \textit{Must} respecto al esfuerzo total estimado de los 20 requisitos evaluados se determina mediante~\eqref{eq:porcentaje_must}:
+\begin{equation}
+\label{eq:porcentaje_must}
+\%\text{Must} = \frac{E_{\text{Must}}}{E_{\text{total}}} \times 100 = \frac{83}{144} \times 100 \approx 57{,}64\% \le 60\%
+\end{equation}
+donde $E_{\text{Must}} = 83\text{ h}$ y $E_{\text{total}} = 144\text{ h}$. Debe distinguirse que, por cantidad de ítems, los 13 requisitos \textit{Must} representan el 65,00\,\% del catálogo, mientras que por esfuerzo estimado representan el 57,64\,\%, cumpliendo así el límite metodológico del 60\,\%. El denominador de 144~horas incluye la totalidad de los 20 requisitos evaluados (incorporando RC-05 clasificado como \textit{Won't}, con 16~horas) y no debe confundirse con el esfuerzo de implementación de la primera versión del sistema; como observación analítica para revisión del estudiante, si se excluyera la categoría \textit{Won't} del denominador ($128\text{ h}$), la proporción \textit{Must} ascendería a $83/128 \approx 64{,}84\%$.
+
+En términos de coherencia funcional y dependencias técnicas (interpretaciones académicas preliminares sujetas a revisión del estudiante y no validadas por participantes reales), se documentan seis precisiones clave: (i) aunque RF-07 (\textit{Should}) difiere la vista consolidada de obligaciones, RF-08 (\textit{Must}) deberá permitir seleccionar y consultar individualmente una obligación pendiente para liquidarla; (ii) clasificar RC-03 como \textit{Could} aplaza el objetivo cuantificado de 60~segundos tras capacitación, sin eliminar la usabilidad básica; (iii) clasificar RC-04 como \textit{Should} difiere el bloqueo temporal de 15~minutos tras cinco intentos fallidos, manteniendo la autenticación y autorización básicas desde el inicio; (iv) clasificar RC-05 como \textit{Won't} aplaza la garantía formal y el monitoreo de disponibilidad mensual del 99\,\%, sin prescindir de una disponibilidad operativa básica; (v) clasificar RC-07 como \textit{Should} permite postergar la automatización de respaldos cada 24~horas conservando una alternativa de respaldo manual; y (vi) RC-06 y RC-08 conservan la categoría \textit{Must} para proteger las transacciones financieras confirmadas y asegurar la exactitud monetaria (\$0,00).
 
 % ==============================================================================
 \section{Aplicación del modelo Kano}
@@ -387,17 +473,22 @@ RC-08 & Integridad de cálculos monetarios & Evitar discrepancias aritméticas y
 % PENDIENTE POR EL ESTUDIANTE (redactar de forma veraz y transparente):
 % Declarar explícitamente la asistencia recibida de ChatGPT y Antigravity en:
 %   1. Preparación inicial de estructura, plantillas técnicas y verificación
-%      bibliográfica y documental.
+%      bibliográfica y documental (Etapas 1 y 2).
 %   2. Revisión y corrección de los borradores de requisitos redactados por
-%      el estudiante.
-%   3. Apoyo en la organización de requisitos, reglas de negocio y consistencia.
-%   4. Sugerencias de cuantificación y criterios de verificación para requisitos
-%      de calidad.
-%   5. Apoyo técnico en la estructuración de archivos CSV y tablas en LaTeX.
-%   6. Revisión humana, decisiones finales y validación de responsabilidad por
-%      parte del estudiante.
-% AVISO: No afirmar que toda la redacción se realizó sin asistencia de IA, ni
-% inventar versiones de las herramientas ni verificaciones no ejecutadas.
+%      el estudiante, organización de reglas de negocio, cuantificación y
+%      criterios de verificación para requisitos de calidad (Etapa 4).
+%   3. Etapa 5 (MoSCoW) — aspectos pendientes de revisión final por el estudiante:
+%      a) Asistencia en la propuesta inicial de prioridades MoSCoW.
+%      b) Sugerencias de estimaciones preliminares de esfuerzo en horas.
+%      c) Apoyo en la redacción de las justificaciones individuales.
+%      d) Cálculo y comprobación de totales y porcentajes de esfuerzo.
+%      e) Organización técnica de datos/moscow.csv y de la sección V en LaTeX.
+%   4. Revisión humana, aprobación expresa por el estudiante de la clasificación
+%      MoSCoW y de las horas estimadas, decisiones finales y validación de
+%      responsabilidad por parte del estudiante.
+% AVISO: No afirmar que toda la redacción o todas las justificaciones se
+% realizaron sin asistencia de IA, ni inventar versiones de las herramientas
+% utilizadas ni verificaciones no ejecutadas.
 
 % ==============================================================================
 % Referencias (formato IEEE)

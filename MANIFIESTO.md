@@ -25,9 +25,10 @@
 - **Título provisional:** Sistema de gestión de fiado, proveedores y caja para tiendas de abarrotes
 - **Dominio asignado:** N.º 20 — Tienda de abarrotes: fiado, proveedores y caja
 - **Registro anonimizado asociado:** `TA-IND-02/evidencias/participantes.csv`
-- **Estado actual:** Etapa 1 — Plantilla preparada. Pendiente de recolección de evidencias reales (cuestionarios Kano, formatos de votación ponderada y respaldos de consentimiento informado).
+- **Estado actual:** Evidencia `E01` actualizada con fecha (`2026-11-26`), duración aproximada (`25 min`), huella SHA-256 del archivo original y estado real de autorización (**únicamente toma de notas; sin consentimiento firmado ni autorización confirmada para uso académico o publicación**). Carga en Drive institucional pendiente; notas y derivados conservados exclusivamente en custodia local privada. Pendientes de recolección: evidencias de Kano, votación ponderada y consentimientos informados.
 
 | Identificador de evidencia | Nombre del archivo | Fecha | Duración | Tipo de evidencia | SHA-256 | Ubicación o referencia de custodia privada |
 | --- | --- | --- | --- | --- | --- | --- |
+| `E01` | `entrevista de abarrotes.txt` | `2026-11-26` | `~25 min` | Notas escritas en bloc de notas de entrevista inicial (12 preguntas abiertas; sin audio; solo autorización de toma de notas, sin consentimiento firmado ni autorización de publicación) | `B6B4070341B306ECCC93ACE99E5AE7259F299646EFF5B2D339A87675679E22FB` | Custodia local privada *(carga en Drive institucional pendiente; no publicado en GitHub)* |
 
-*(Sin evidencias registradas todavía. Las filas se completarán únicamente tras recolectar evidencias reales y verificar su huella SHA-256).*
+*(Las filas adicionales para Kano, votación ponderada y consentimientos se incorporarán únicamente cuando existan evidencias reales verificadas).*
