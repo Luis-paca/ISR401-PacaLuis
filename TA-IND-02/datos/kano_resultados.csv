@@ -1,1 +1,9 @@
 id_caracteristica,id_requisito,basico,desempeno,atractivo,indiferente,inverso,cuestionable,categoria_final
+C01,RF-02,1,2,2,0,0,0,O
+C02,RF-03,1,2,2,0,0,0,O
+C03,RF-04,0,4,1,0,0,0,O
+C04,RF-07,0,2,0,3,0,0,I
+C05,RF-10,2,3,0,0,0,0,O
+C06,RF-12,2,3,0,0,0,0,O
+C07,RC-03,0,4,1,0,0,0,O
+C08,RC-07,1,1,2,1,0,0,A
