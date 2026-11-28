@@ -1,88 +1,87 @@
 \documentclass[11pt,a4paper]{article}
 
 % ==============================================================================
-% entrega_SGA.tex - Plantilla de documento resumen de una sola página para el SGA
+% ENTREGA SGA - VERSIÓN PÚBLICA PARCIAL AUTORIZADA (FUERA DEL REPOSITORIO)
 % Actividad: TA-IND-02 (código en SGA: TA-TAR-02)
-% ESTADO: Plantilla técnica en progreso (Etapa 2). Verificar antes de la entrega
-%         final que el PDF definitivo ocupe estrictamente UNA sola página.
+% Corresponde EXACTAMENTE a los archivos autorizados para publicación pública
+% en el único commit manual del estudiante (avances Etapas 1-8 + MANIFIESTO
+% únicamente con evidencias autorizadas de preparación, sin resultados de campo
+% pendientes ni datos privados).
 % ==============================================================================
 
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
-\usepackage[top=2.2cm, bottom=2.2cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage[top=1.7cm, bottom=1.7cm, left=2.2cm, right=2.2cm]{geometry}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
 \usepackage{url}
-\usepackage[hidelinks]{hyperref}
+\usepackage[colorlinks=true, urlcolor=blue, linkcolor=black]{hyperref}
 
 \pagestyle{empty}
 
 \hypersetup{
     pdftitle={Entrega SGA - TA-IND-02 (TA-TAR-02) - Luis Alberto Paca Pilataza},
-    pdfauthor={Luis Alberto Paca Pilataza}
+    pdfauthor={Luis Alberto Paca Pilataza},
+    pdfsubject={Ingeniería de Requerimientos (ISR-401) - TA-IND-02}
 }
 
 \begin{document}
 
 \begin{center}
-    {\Large \textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}}\\[0.3em]
-    {\large Facultad de Ciencias de la Computación}\\[0.2em]
-    {\large Carrera de Ingeniería de Software}\\[0.8em]
-    \rule{\textwidth}{0.8pt}\\[0.6em]
-    {\LARGE \textbf{Hoja de Entrega --- SGA}}\\[0.3em]
+    {\Large \textbf{UNIVERSIDAD TÉCNICA ESTATAL DE QUEVEDO}}\\[0.25em]
+    {\large Facultad de Ciencias de la Computación --- Carrera de Ingeniería de Software}\\[0.55em]
+    \rule{\textwidth}{0.8pt}\\[0.45em]
+    {\LARGE \textbf{Hoja de Entrega --- SGA}}\\[0.25em]
     {\large Actividad TA-IND-02 (Código SGA: TA-TAR-02)}
 \end{center}
 
-\vspace{0.6cm}
+\vspace{0.25cm}
 
-\section*{Datos de identificación académica}
+\section*{1. Datos de identificación académica}
 
-\renewcommand{\arraystretch}{1.35}
-\noindent\begin{tabularx}{\textwidth}{>{\bfseries}p{4.6cm} X}
+\renewcommand{\arraystretch}{1.15}
+\noindent\begin{tabularx}{\textwidth}{>{\bfseries}p{4.4cm} X}
 \toprule
 Universidad & Universidad Técnica Estatal de Quevedo (UTEQ) \\
-Facultad & Facultad de Ciencias de la Computación \\
-Carrera & Ingeniería de Software \\
-Asignatura & Ingeniería de Requerimientos (ISR-401) \\
-Docente & Gleiston Cicerón Guerrero Ulloa, PhD. \\
-Estudiante & Luis Alberto Paca Pilataza \\
+Facultad / Carrera & Facultad de Ciencias de la Computación --- Ingeniería de Software \\
+Asignatura / Nivel & Ingeniería de Requerimientos (ISR-401) --- 4.\textsuperscript{o} nivel, paralelo B (2026--2027 SPA) \\
+Docente & Ing. Gleiston Cicerón Guerrero Ulloa, PhD. \\
+Estudiante & Luis Alberto Paca Pilataza (\texttt{lpacap@uteq.edu.ec}) \\
 Modalidad & Individual \\
-Actividad & TA-IND-02 (SGA: TA-TAR-02): Trabajo individual --- Priorización de requisitos con MoSCoW, Kano y votación ponderada \\
-Dominio asignado & N.\textsuperscript{o} 20 --- Tienda de abarrotes: fiado, proveedores y caja \\
-Título provisional & Sistema de gestión de fiado, proveedores y caja para tiendas de abarrotes \\
-Fecha de inicio & Miércoles 4 de noviembre de 2026, 11:25 (SGA) \\
-Fecha límite de entrega & Sábado 28 de noviembre de 2026, 23:59 (fecha oficial publicada en el SGA) \\
+Actividad & TA-IND-02 (SGA: TA-TAR-02): Priorización de requisitos con MoSCoW, Kano y votación ponderada \\
+Dominio asignado & N.\textsuperscript{o}~20 --- Tienda de abarrotes: fiado, proveedores y caja \\
+Título del sistema & Sistema de gestión de fiado, proveedores y caja para tiendas de abarrotes \\
+Fechas oficiales SGA & Inicio: 4 de noviembre de 2026, 11:25 \;\textbar\; Vencimiento: 28 de noviembre de 2026, 23:59 \\
 \bottomrule
 \end{tabularx}
 
-\vspace{0.8cm}
-
-\section*{Enlace al repositorio oficial}
-
-% URL confirmada por el estudiante y verificada mediante `git remote -v`
-% (origin: https://github.com/Luis-paca/ISR401-PacaLuis.git).
-% Requisito oficial: la URL completa del repositorio debe aparecer en UNA sola línea.
-\noindent URL del repositorio personal (carpeta de la actividad: \texttt{TA-IND-02/}):
-
 \vspace{0.3cm}
+
+\section*{2. Enlace al repositorio oficial en GitHub}
+
+\noindent Repositorio personal en rama \texttt{main} (carpeta de la actividad: \texttt{TA-IND-02/}):
+
+\vspace{0.18cm}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
-\centering\small\url{https://github.com/Luis-paca/ISR401-PacaLuis}%
+\centering\normalsize\url{https://github.com/Luis-paca/ISR401-PacaLuis}%
 }}
 
-\vspace{0.8cm}
+\vspace{0.3cm}
 
-\section*{Estado y verificación previa a la entrega}
+\section*{3. Contenido publicado en el repositorio y declaración de alcance}
 
-% PENDIENTE POR EL ESTUDIANTE ANTES DE COMPILAR LA VERSIÓN DEFINITIVA:
-% 1. Verificar que el repositorio público contenga main.pdf, fuentes .tex, .bib, CSVs,
-%    instrumentos, README.md y MANIFIESTO.md actualizados.
-% 2. Confirmar que el respaldo de evidencias privadas esté compartido con el docente
-%    y registrado con su huella SHA-256 en MANIFIESTO.md.
-% 3. Reemplazar el texto de estado siguiente por un breve resumen final del entregable
-%    verificando que este documento mantenga estrictamente una sola página.
+{\small
+\noindent\textbf{Archivos autorizados incluidos en \texttt{TA-IND-02/} (y \texttt{MANIFIESTO.md} en raíz):}
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+    \item \texttt{main.tex}, \texttt{main.pdf} (\textit{versión pública parcial} en \texttt{IEEEtran}, 7 páginas: fundamentación conceptual, dominio, 20 requisitos, MoSCoW y diseño metodológico) y \texttt{referencias.bib} (5 fuentes verificadas).
+    \item \texttt{datos/requisitos.csv} (12 funcionales y 8 de calidad cuantificados), \texttt{datos/moscow.csv} (13~\textit{Must} = 83/144~h = 57,64\,\% $\le 60\%$ sobre el catálogo completo; 64,84\,\% excluyendo \textit{Won't}) y plantillas vacías de \texttt{kano\_*.csv}, \texttt{votacion\_*.csv} y \texttt{spearman.csv}.
+    \item Instrumentos en blanco en \texttt{instrumentos/} (\texttt{.tex} y \texttt{.pdf}): cuestionario Kano, votación ponderada y consentimiento informado, junto con \texttt{README.md}, \texttt{entrega\_SGA} y \texttt{MANIFIESTO.md} (solo evidencias complementarias autorizadas de preparación de instrumentos, sin \texttt{E01}).
+\end{itemize}
 
-\noindent\textit{[Plantilla técnica en progreso (Etapa 2). Fecha límite oficial del SGA y URL del repositorio confirmadas; pendiente de actualizar con el resumen final de verificación del repositorio antes de generar el PDF definitivo para el SGA.]}
+\vspace{0.12cm}
+\noindent\textbf{Declaración transparente:} los resultados provisionales de campo (Kano, votación ponderada, Spearman, gráficos y propuesta de primera versión) permanecen fuera del repositorio público mientras no se confirme la acreditación documental de los consentimientos informados, custodiados en Google Drive institucional privado. Este entregable corresponde con exactitud al avance parcial autorizado y no se presenta como cumplimiento completo de las evidencias de campo.
+}
 
 \end{document}

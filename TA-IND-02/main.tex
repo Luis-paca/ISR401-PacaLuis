@@ -1,357 +1,293 @@
 \documentclass[conference,10pt]{IEEEtran}
 
 % ==============================================================================
-% TA-IND-02 (SGA: TA-TAR-02) - Plantilla base de informe técnico (Etapa 1)
-% Dominio N.º 20: Tienda de abarrotes: fiado, proveedores y caja
-% FECHAS OFICIALES PUBLICADAS EN EL SGA (confirmadas por el estudiante):
-%   - Inicio: miércoles 4 de noviembre de 2026, 11:25.
-%   - Vencimiento: sábado 28 de noviembre de 2026, 23:59.
+% VERSIÓN PÚBLICA PARCIAL - PREPARACIÓN DE CIERRE TA-IND-02 (FUERA DEL REPO)
+% Actividad: TA-IND-02 (SGA: TA-TAR-02) - Avances académicos autorizados (Etapas 1-8)
+% AVISO IMPORTANTE: Este documento contiene EXCLUSIVAMENTE los avances académicos
+% autorizados (fundamentación, dominio, 20 requisitos, MoSCoW y diseño metodológico
+% de Kano, votación ponderada, consentimiento informado y Spearman).
+% Declara honestamente que los resultados de campo y la selección definitiva de
+% la primera versión permanecen fuera del repositorio público mientras no se
+% confirme su autorización y respaldo documental. NO presenta el trabajo parcial
+% como cumplimiento completo.
 % ==============================================================================
 
-% Codificación e idioma español
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
-
-% Expresiones matemáticas
 \usepackage{amsmath}
 \usepackage{amssymb}
-
-% Figuras y tablas
-\usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
-
-% Bibliografía IEEE, enlaces y referencias cruzadas
 \usepackage{cite}
 \usepackage{url}
 \usepackage[hidelinks]{hyperref}
 
-% Ajuste del título de la bibliografía al español bajo babel
 \addto\captionsspanish{\renewcommand{\refname}{Referencias}}
+\renewcommand{\IEEEkeywordsname}{Palabras clave}
 
-% Metadatos PDF
 \hypersetup{
-    pdftitle={TA-IND-02: Sistema de gestión de fiado, proveedores y caja para tiendas de abarrotes},
+    pdftitle={VERSIÓN PÚBLICA PARCIAL - TA-IND-02: Avances autorizados (sin resultados de campo)},
     pdfauthor={Luis Alberto Paca Pilataza},
-    pdfsubject={Ingeniería de Requerimientos (ISR-401) - Priorización de requisitos}
+    pdfsubject={Ingeniería de Requerimientos (ISR-401) - Avance parcial autorizado}
 }
 
 \begin{document}
 
 \title{Sistema de gestión de fiado, proveedores y caja para tiendas de abarrotes:\\
-Priorización de requisitos mediante MoSCoW, Kano y votación ponderada}
+Especificación de requisitos, priorización MoSCoW y diseño metodológico\\
+{\large\textit{[VERSIÓN PÚBLICA PARCIAL --- AVANCES AUTORIZADOS; RESULTADOS DE CAMPO PENDIENTES]}}}
 
 \author{\IEEEauthorblockN{Luis Alberto Paca Pilataza}
 \IEEEauthorblockA{Facultad de Ciencias de la Computación --- Carrera de Ingeniería de Software\\
 Universidad Técnica Estatal de Quevedo (UTEQ)\\
-Asignatura: Ingeniería de Requerimientos (ISR-401) --- Docente: Gleiston Cicerón Guerrero Ulloa, PhD.\\
-Actividad: TA-IND-02 (SGA: TA-TAR-02) --- Dominio N.\textsuperscript{o} 20: Tienda de abarrotes: fiado, proveedores y caja}
+Asignatura: Ingeniería de Requerimientos (ISR-401) --- Docente: Ing. Gleiston Cicerón Guerrero Ulloa, PhD.\\
+Actividad: TA-IND-02 (SGA: TA-TAR-02) --- Dominio N.\textsuperscript{o}~20: Tienda de abarrotes: fiado, proveedores y caja}
 }
 
 \maketitle
 
-% ------------------------------------------------------------------------------
-% Resumen y palabras clave (habilitar y redactar en etapas posteriores)
-% ------------------------------------------------------------------------------
-% \begin{abstract}
-% % PENDIENTE: Redactar resumen conciso del objetivo, técnicas aplicadas,
-% % resultados principales y propuesta de primera versión del sistema.
-% \end{abstract}
-%
-% \begin{IEEEkeywords}
-% % PENDIENTE: Definir palabras clave (ej. ingeniería de requisitos,
-% % priorización de requisitos, MoSCoW, modelo Kano, votación ponderada, Spearman).
-% \end{IEEEkeywords}
+\begin{abstract}
+Esta \textbf{versión pública parcial} consolida exclusivamente los avances académicos autorizados de la actividad individual TA-IND-02 (SGA: TA-TAR-02) para el dominio N.\textsuperscript{o}~20 (\textit{Tienda de abarrotes: fiado, proveedores y caja}). El documento integra la fundamentación conceptual de la ingeniería de requisitos y sus técnicas de priorización, la delimitación del dominio con dos actores y diez reglas de negocio, la especificación verificable de 20 requisitos (12 funcionales y 8 de calidad cuantificados), la priorización técnica MoSCoW (13 requisitos \textit{Must}, 83 de 144 horas estimadas, 57,64\,\% $\le$ 60\,\% sobre el catálogo completo; 64,84\,\% excluyendo \textit{Won't}) y el diseño metodológico completo de los instrumentos imprimibles de Kano, votación ponderada de 100 puntos, consentimiento informado institucional y correlación de rangos de Spearman con tratamiento formal de empates. \textbf{Declaración de alcance parcial:} los resultados de aplicación en campo, las tablas empíricas, la correlación calculada y la aprobación definitiva de la primera versión permanecen fuera del repositorio público mientras no se confirme su autorización y respaldo documental; este trabajo parcial no se presenta como cumplimiento completo de la actividad.
+\end{abstract}
+
+\begin{IEEEkeywords}
+ingeniería de requisitos, requisitos funcionales y de calidad, priorización MoSCoW, modelo Kano, votación ponderada, correlación de Spearman.
+\end{IEEEkeywords}
 
 % ==============================================================================
 \section{Introducción}
 % ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE:
-% - Contextualizar el problema de priorización de requisitos en ingeniería de software.
-% - Presentar el propósito de la actividad TA-IND-02 (TA-TAR-02 en SGA) y el dominio N.º 20.
-% - Resumir los objetivos específicos, el alcance del informe (6 a 10 páginas de contenido)
-%   y la organización de las secciones.
+La ingeniería de requisitos proporciona los fundamentos técnicos para especificar de manera singular, clara, consistente y verificable qué capacidades debe ofrecer un sistema de software \cite{iso29148_2018}. Cuando el conjunto de requisitos supera el esfuerzo disponible para una primera entrega, la priorización resulta indispensable para ordenar decisiones técnicas y de negocio frente a restricciones de tiempo, costo, complejidad y posibles discrepancias entre interesados \cite{alhenawi2024survey,egan2025thp}. Sin embargo, los estudios recientes subrayan que ningún método aislado resuelve simultáneamente los problemas de escala, dependencia técnica y valoración subjetiva \cite{egan2025thp}.
+
+En el marco de la actividad individual TA-IND-02 (código SGA: TA-TAR-02) de la asignatura Ingeniería de Requerimientos (ISR-401), se aborda el dominio N.\textsuperscript{o}~20: \textit{Tienda de abarrotes: fiado, proveedores y caja}. Esta \textbf{versión pública parcial} reúne únicamente los componentes académicos cuya publicación en el repositorio público está autorizada: (i)~fundamentación conceptual; (ii)~descripción del dominio, actores, alcance y reglas de negocio; (iii)~especificación verificable de 20 requisitos; (iv)~priorización técnica MoSCoW y análisis de dependencias; (v)~diseño metodológico e instrumentos imprimibles del modelo Kano y de la votación ponderada; y (vi)~metodología prevista para la correlación de Spearman, el consentimiento informado y la definición de la primera versión. Se declara expresamente que los resultados de campo no se incorporan en esta edición pública parcial mientras siga pendiente su acreditación documental.
 
 % ==============================================================================
 \section{Fundamentación conceptual}
 % ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE:
-% - Fundamento de especificación de requisitos según ISO/IEC/IEEE 29148:2018.
-% - Fundamento teórico de la priorización de requisitos.
-% - Descripción formal de las técnicas:
-%   1) Clasificación MoSCoW y regla del límite de esfuerzo para requisitos Must (<= 60 %).
-%   2) Modelo Kano (preguntas funcionales y disfuncionales, tabla de evaluación).
-%   3) Votación ponderada (asignación acumulada de 100 puntos).
-%   4) Coeficiente de correlación de rangos de Spearman con tratamiento de empates.
-% - Citar únicamente fuentes reales y verificadas registradas en referencias.bib.
+La ingeniería de requisitos comprende las actividades orientadas a elicitar, analizar, especificar, validar y gestionar las necesidades de un sistema de software. Conforme a la orientación general de la norma ISO/IEC/IEEE 29148:2018, cada requisito debe redactarse como un enunciado singular, claro, consistente, factible y verificable mediante un criterio objetivo que permita comprobar su cumplimiento en una eventual implementación \cite{iso29148_2018}. En una especificación técnica rigurosa se distinguen dos clases complementarias: los \textbf{requisitos funcionales}, que definen las operaciones, servicios y comportamientos que el sistema debe proveer a los actores del dominio, y los \textbf{requisitos de calidad} (o no funcionales), que establecen atributos medibles ---como rendimiento, usabilidad, seguridad, disponibilidad, recuperabilidad e integridad--- cuya verificación requiere umbrales cuantificados y condiciones explícitas de prueba \cite{iso29148_2018}.
+
+Sobre un catálogo especificado y verificable, la priorización ordena los requisitos para determinar qué implementar en entregas tempranas y qué aplazar \cite{alhenawi2024survey}. Alhenawi \textit{et al.} \cite{alhenawi2024survey} agrupan los métodos de priorización en dos familias: la \textit{priorización relativa} (que asigna posiciones o grupos ordinales implícitos) y la \textit{priorización exacta} (que asigna valores numéricos explícitos). El marco metodológico de TA-IND-02 integra tres técnicas complementarias y un estadístico de concordancia:
+
+\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}
+    \item \textbf{MoSCoW:} técnica relativa basada en agrupamiento ordinal en cuatro categorías mutuamente excluyentes (\textit{Must}, \textit{Should}, \textit{Could} y \textit{Won't}); ofrece baja complejidad y buena escalabilidad, pero produce empates internos al no discriminar rangos dentro de una misma categoría \cite{alhenawi2024survey}. En esta actividad se acompaña de la regla académica de controlar el esfuerzo acumulado de los requisitos \textit{Must} respecto a un tope del 60\,\%, cuyo análisis de denominadores se detalla en la Sección~\ref{sec:moscow_p}.
+    \item \textbf{Modelo Kano:} clasifica características según su impacto no lineal sobre la satisfacción percibida mediante pares de preguntas funcionales (presencia) y disfuncionales (ausencia) evaluadas sobre cinco opciones estandarizadas, cuyo cruce tabula seis categorías: Básico (\textit{M}), Desempeño (\textit{O}), Atractivo (\textit{A}), Indiferente (\textit{I}), Inverso (\textit{R}) y Cuestionable (\textit{Q}) \cite{barriosipenza2024kano}.
+    \item \textbf{Votación ponderada (método de los 100 puntos):} técnica exacta o de votación acumulativa (\textit{cumulative voting}, CV) sobre escala de razón, de baja complejidad y alta usabilidad para catálogos moderados, en la que cada participante distribuye un presupuesto cerrado de 100 puntos según su importancia percibida \cite{alhenawi2024survey}.
+    \item \textbf{Correlación de rangos de Spearman ($\rho$):} evalúa el grado de asociación monótona entre dos ordenamientos; en presencia de empates, se calcula formalmente como la correlación de Pearson sobre los vectores de rangos promedio (\textit{midranks}), evitando la fórmula simplificada sin corrección \cite{scipy_spearmanr}.
+\end{itemize}
 
 % ==============================================================================
 \section{Descripción del dominio}
 % ==============================================================================
-% AVISO DE INTEGRIDAD Y PRIVACIDAD:
-% Esta sección presenta una propuesta académica independiente para el dominio
-% N.º 20 (Tienda de abarrotes: fiado, proveedores y caja). No incorpora
-% respuestas de entrevistas sin autorización de publicación ni presenta estas
-% decisiones como necesidades validadas por participantes reales.
+El sistema propuesto corresponde a una aplicación web orientada a la gestión operativa de una tienda pequeña de abarrotes (dominio N.\textsuperscript{o}~20), operando en dólares estadounidenses (USD) mediante tres módulos integrados: \textit{fiado}, \textit{proveedores} y \textit{caja}. Todas las definiciones de actores, alcance y reglas de negocio constituyen una propuesta académica independiente elaborada para fines de especificación y priorización, sin atribuirse a validaciones empíricas ni a registros privados sin autorización de publicación.
 
-El sistema propuesto corresponde a una aplicación web orientada a la gestión operativa de una tienda pequeña de abarrotes (dominio N.\textsuperscript{o}~20), con operación en dólares estadounidenses (USD) y organizada en tres módulos principales: \textit{fiado}, \textit{proveedores} y \textit{caja}. Las decisiones de alcance, actores y reglas de negocio que se describen a continuación constituyen una propuesta académica para fines de especificación y priorización, sin atribuirse a validaciones empíricas con participantes reales.
-
-\subsection{Contexto y actores del sistema}
-La operación del sistema se distribuye entre dos actores principales con responsabilidades diferenciadas (Tabla~\ref{tab:actores}): el \textbf{propietario}, encargado de las funciones administrativas y de gestión de proveedores, y el \textbf{vendedor}, responsable de la atención al cliente y de las operaciones de caja y fiado.
+\subsection{Actores y alcance académico propuesto}
+La operación se distribuye entre dos actores principales con responsabilidades diferenciadas (Tabla~\ref{tab:actores_p}): el \textbf{propietario} y el \textbf{vendedor}. La Tabla~\ref{tab:alcance_p} delimita lo incluido y lo excluido en el alcance inicial del sistema.
 
 \begin{table*}[htbp]
 \centering
-\caption{Actores propuestos del sistema}
-\label{tab:actores}
-\footnotesize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.6cm}}
+\caption{Actores propuestos del sistema (fuente: propuesta académica del dominio N.\textsuperscript{o}~20)}
+\label{tab:actores_p}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{1.8cm} >{\raggedright\arraybackslash}p{3.0cm} >{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Actor} & \textbf{Rol general} & \textbf{Interacción principal con el sistema} & \textbf{Fuente} \\
+\textbf{Actor} & \textbf{Rol general} & \textbf{Interacción principal con el sistema} \\
 \midrule
-Propietario & Funciones administrativas & Registra proveedores, compras de mercadería y pagos a proveedores; consulta obligaciones y vencimientos pendientes. & Propuesta académica del dominio N.\textsuperscript{o}~20 \\
-Vendedor & Atención al cliente y caja & Registra clientes, compras a crédito y abonos; consulta estados de cuenta; realiza apertura de caja, ventas al contado, movimientos adicionales de efectivo y cierre de caja. & Propuesta académica del dominio N.\textsuperscript{o}~20 \\
+Propietario & Funciones administrativas & Registra proveedores, compras de mercadería y pagos a proveedores; consulta obligaciones y vencimientos pendientes. \\
+Vendedor & Atención al cliente y caja & Registra clientes, compras a crédito y abonos; consulta estados de cuenta; realiza apertura de caja, ventas al contado, movimientos adicionales de efectivo y cierre de caja. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
-
-\subsection{Alcance del sistema}
-La Tabla~\ref{tab:alcance} delimita las capacidades incluidas y excluidas de la propuesta inicial. El diseño contempla identificadores internos únicos para clientes y proveedores, una sola sesión de caja activa simultáneamente e información básica de productos disponible para compras y ventas, dejando explícitamente fuera del alcance inicial el inventario avanzado, la facturación electrónica, el comercio electrónico y otras integraciones externas.
 
 \begin{table*}[htbp]
 \centering
 \caption{Alcance académico propuesto del sistema}
-\label{tab:alcance}
-\footnotesize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.5cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.6cm}}
+\label{tab:alcance_p}
+\scriptsize
+\renewcommand{\arraystretch}{1.08}
+\setlength{\tabcolsep}{4pt}
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{3.8cm}}
 \toprule
-\textbf{Módulo / Dimensión} & \textbf{Incluido en el alcance} & \textbf{Excluido / Fuera de alcance inicial} & \textbf{Justificación propuesta} \\
+\textbf{Dimensión} & \textbf{Incluido en el alcance} & \textbf{Excluido / Fuera de alcance inicial} & \textbf{Justificación propuesta} \\
 \midrule
-Fiado & Registro de clientes con código interno único, compras a crédito, abonos parciales o totales y consulta cronológica de estado de cuenta. & Gestión automática de intereses moratorios, cobranza externa y mensajería automática. & Concentrar el alcance en el control básico de saldos y trazabilidad de créditos. \\
-Proveedores & Registro de proveedores con código interno único, compras de mercadería (contado o crédito con vencimiento), consulta de obligaciones y registro de pagos. & Órdenes de compra electrónicas, conciliación bancaria automática y gestión avanzada de inventario/kardex. & Controlar compromisos de pago y compras sin introducir complejidad logística adicional. \\
-Caja & Una sola caja activa simultáneamente, apertura con fondo inicial, ventas al contado, movimientos adicionales de efectivo y cierre con cuadre diario. & Múltiples cajas concurrentes, facturación electrónica, pasarelas de pago externas y comercio electrónico. & Adecuar la operación al tamaño y flujo diario de una tienda pequeña de abarrotes. \\
-Datos base y moneda & Información básica de productos disponible para compras y ventas; cálculos monetarios en dólares estadounidenses (USD). & Inventario avanzado, gestión multimoneda e integraciones con sistemas contables externos. & Mantener factibilidad y coherencia entre los tres módulos centrales del dominio. \\
+Fiado & Clientes con código interno único, compras a crédito, abonos parciales/totales y estado de cuenta cronológico. & Intereses moratorios automáticos, cobranza externa y mensajería automática. & Concentrar el alcance en control básico de saldos y trazabilidad. \\
+Proveedores & Proveedores con código único, compras (contado o crédito con vencimiento), consulta de obligaciones y pagos. & Órdenes de compra electrónicas, conciliación bancaria e inventario/kardex avanzado. & Controlar compromisos de pago sin complejidad logística adicional. \\
+Caja & Una sola caja activa simultáneamente, apertura con fondo inicial, ventas al contado, movimientos adicionales y cierre diario. & Múltiples cajas concurrentes, facturación electrónica, pasarelas de pago y comercio electrónico. & Adecuar la operación al tamaño diario de una tienda pequeña. \\
+Datos y moneda & Información básica de productos para compras y ventas; cálculos monetarios en dólares estadounidenses (USD). & Inventario avanzado, gestión multimoneda e integraciones contables externas. & Mantener factibilidad y coherencia entre los tres módulos. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-\subsection{Reglas de negocio transversales y fórmula de cierre de caja}
-Para asegurar la consistencia contable y operativa entre los tres módulos sin crear requisitos adicionales, se establecen diez reglas de negocio transversales (Tabla~\ref{tab:reglas_negocio}) aplicables a los requisitos funcionales y de calidad.
+\subsection{Reglas de negocio transversales y cierre de caja}
+Con el fin de asegurar coherencia contable entre fiado, proveedores y caja sin crear requisitos redundantes, se formulan diez reglas de negocio transversales (Tabla~\ref{tab:rn_p}). El cierre y cuadre diario de una sesión de caja activa (\texttt{RF-12}) se expresa mediante~\eqref{eq:eesp_p} y~\eqref{eq:dif_p}:
+\begin{multline}
+\label{eq:eesp_p}
+E_{\text{esp}} = F_{\text{ini}} + V_{\text{ef}} + A_{\text{ef}} + I_{\text{otr}} \\
+- C_{\text{caja}} - P_{\text{prov}} - E_{\text{otr}}
+\end{multline}
+donde $E_{\text{esp}}$ es el efectivo esperado, $F_{\text{ini}}$ el fondo inicial, $V_{\text{ef}}$ las ventas en efectivo, $A_{\text{ef}}$ los abonos en efectivo, $I_{\text{otr}}$ los ingresos adicionales, $C_{\text{caja}}$ las compras al contado pagadas desde caja, $P_{\text{prov}}$ los pagos a proveedores realizados desde caja y $E_{\text{otr}}$ los demás egresos. La diferencia de cuadre es:
+\begin{equation}
+\label{eq:dif_p}
+D = E_{\text{cont}} - E_{\text{esp}}
+\end{equation}
+donde $E_{\text{cont}}$ es el efectivo contado físicamente: $D > 0$ indica \textit{sobrante}, $D < 0$ \textit{faltante} y $D = 0$ \textit{cuadre exacto}.
 
 \begin{table*}[htbp]
 \centering
 \caption{Reglas de negocio transversales (propuesta académica del dominio N.\textsuperscript{o}~20)}
-\label{tab:reglas_negocio}
-\footnotesize
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}X}
+\label{tab:rn_p}
+\scriptsize
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.85cm} >{\raggedright\arraybackslash}X >{\centering\arraybackslash}p{0.85cm} >{\raggedright\arraybackslash}X}
 \toprule
-\textbf{Código} & \textbf{Descripción de la regla de negocio} \\
+\textbf{Cód.} & \textbf{Descripción de la regla} & \textbf{Cód.} & \textbf{Descripción de la regla} \\
 \midrule
-RN-01 & Las ventas a crédito no incrementan el efectivo de caja. \\
-RN-02 & Los abonos en efectivo se contabilizan una sola vez. \\
-RN-03 & Las compras y pagos a proveedores realizados con efectivo de caja disminuyen el saldo una sola vez. \\
-RN-04 & Los movimientos monetarios deberán utilizar montos positivos, excepto el fondo inicial, que puede ser cero. \\
-RN-05 & Los abonos y pagos no podrán superar las deudas pendientes. \\
-RN-06 & Toda operación que afecte el efectivo de caja requiere una sesión de caja activa. \\
-RN-07 & No se podrán incorporar nuevos movimientos a una sesión de caja cerrada. \\
-RN-08 & Los ingresos y egresos adicionales no deberán duplicar operaciones de fiado o proveedores. \\
-RN-09 & El reenvío de una misma transacción financiera no deberá generar registros duplicados. \\
-RN-10 & Las operaciones que no involucren efectivo físico no deberán alterar el saldo de efectivo de caja. \\
+RN-01 & Las ventas a crédito no incrementan el efectivo de caja. & RN-06 & Toda operación que afecte el efectivo requiere caja activa. \\
+RN-02 & Los abonos en efectivo se contabilizan una sola vez. & RN-07 & No se incorporarán movimientos a una caja cerrada. \\
+RN-03 & Compras y pagos desde caja descuentan saldo una sola vez. & RN-08 & Movimientos adicionales no duplicarán fiado ni proveedores. \\
+RN-04 & Montos positivos, salvo fondo inicial que puede ser cero. & RN-09 & El reenvío de una transacción no generará duplicados. \\
+RN-05 & Los abonos y pagos no podrán superar deudas pendientes. & RN-10 & Operaciones sin efectivo físico no alterarán saldo de caja. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
-
-El cierre y cuadre diario de una sesión de caja activa (RF-12) se rige por las ecuaciones~\eqref{eq:efectivo_esperado} y~\eqref{eq:diferencia_caja}:
-\begin{multline}
-\label{eq:efectivo_esperado}
-E_{\text{esp}} = F_{\text{ini}} + V_{\text{ef}} + A_{\text{ef}} + I_{\text{otr}} \\
-- C_{\text{caja}} - P_{\text{prov}} - E_{\text{otr}}
-\end{multline}
-donde $E_{\text{esp}}$ es el efectivo esperado, $F_{\text{ini}}$ el fondo inicial, $V_{\text{ef}}$ las ventas en efectivo, $A_{\text{ef}}$ los abonos en efectivo, $I_{\text{otr}}$ otros ingresos, $C_{\text{caja}}$ las compras al contado pagadas desde caja, $P_{\text{prov}}$ los pagos a proveedores desde caja y $E_{\text{otr}}$ otros egresos. La diferencia de cuadre se obtiene como:
-\begin{equation}
-\label{eq:diferencia_caja}
-D = E_{\text{cont}} - E_{\text{esp}}
-\end{equation}
-donde $E_{\text{cont}}$ es el efectivo contado físicamente. Su interpretación se define de forma unívoca: $D > 0$ corresponde a \textit{sobrante}, $D < 0$ a \textit{faltante} y $D = 0$ a \textit{cuadre exacto}.
 
 % ==============================================================================
 \section{Especificación de requisitos}
 % ==============================================================================
-Se especifican 20 requisitos individuales correspondientes a una propuesta académica del dominio N.\textsuperscript{o}~20: 12 requisitos funcionales (RF-01 a RF-12), distribuidos equitativamente en los módulos de Fiado, Proveedores y Caja, y 8 requisitos de calidad cuantificados de alcance transversal (RC-01 a RC-08). La totalidad de los identificadores, tipos, módulos, descripciones, fuentes y criterios de verificación mantiene correspondencia exacta con el archivo \texttt{datos/requisitos.csv}.
-
-Todos los ejemplos monetarios y escenarios de verificación descritos son hipotéticos y constituyen criterios objetivos propuestos para evaluar una eventual implementación; no representan pruebas ejecutadas ni métricas validadas empíricamente con usuarios reales.
+Se especifican 20 requisitos individuales trazables exactamente a \path{datos/requisitos.csv}: 12 requisitos funcionales (\texttt{RF-01} a \texttt{RF-12}) distribuidos equitativamente entre los tres módulos, y 8 requisitos de calidad cuantificados transversales (\texttt{RC-01} a \texttt{RC-08}). Todos los valores monetarios y escenarios de prueba constituyen criterios hipotéticos de verificación y no representan pruebas ejecutadas ni mediciones experimentales.
 
 \subsection{Requisitos funcionales}
-Las Tablas~\ref{tab:rf_fiado}, \ref{tab:rf_proveedores} y \ref{tab:rf_caja} detallan los 12 requisitos funcionales organizados por módulo.
+Las Tablas~\ref{tab:rf1_p} y~\ref{tab:rf2_p} recogen los 12 requisitos funcionales y sus criterios objetivos de verificación.
 
 \begin{table*}[htbp]
 \centering
-\caption{Requisitos funcionales --- Módulo de Fiado (RF-01 a RF-04)}
-\label{tab:rf_fiado}
+\caption{Requisitos funcionales --- Fiado y Proveedores (\texttt{RF-01} a \texttt{RF-06}; \texttt{datos/requisitos.csv})}
+\label{tab:rf1_p}
 \scriptsize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{5.8cm}}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.85cm} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{6.2cm}}
 \toprule
-\textbf{ID} & \textbf{Descripción del requisito} & \textbf{Fuente} & \textbf{Criterio de verificación} \\
+\textbf{ID} & \textbf{Módulo} & \textbf{Descripción del requisito} & \textbf{Criterio de verificación} \\
 \midrule
-RF-01 & El sistema deberá permitir al vendedor registrar clientes mediante un código interno único y su nombre, considerando el teléfono como dato opcional y rechazando códigos previamente registrados. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar un cliente sin número telefónico y comprobar que se almacene correctamente. Intentar registrar otro cliente con el mismo código y verificar que el sistema rechace el registro. \\
-\addlinespace[0.3em]
-RF-02 & El sistema deberá permitir al vendedor registrar compras a crédito asociadas a un cliente previamente registrado, incluyendo la fecha, los productos, las cantidades, los precios unitarios y el total calculado, sin incrementar el efectivo disponible en caja. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar una compra a crédito de \$20 y comprobar que el saldo pendiente del cliente aumente en \$20, mientras que el efectivo disponible en caja permanezca sin cambios. \\
-\addlinespace[0.3em]
-RF-03 & El sistema deberá permitir al vendedor registrar abonos sobre el saldo pendiente de un cliente, identificando la fecha, el monto y el medio de pago, siempre que el monto sea positivo y no supere la deuda pendiente. El abono deberá disminuir el saldo adeudado y, cuando sea en efectivo, registrarse una sola vez como ingreso de la caja activa. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar un abono en efectivo de \$15 para un cliente con una deuda de \$50 y comprobar que su saldo disminuya a \$35 y que la caja aumente en \$15 una sola vez. Verificar que se rechacen abonos iguales a cero, negativos o superiores al saldo pendiente. \\
-\addlinespace[0.3em]
-RF-04 & El sistema deberá permitir al vendedor consultar el estado de cuenta de un cliente, mostrando su saldo pendiente actual y el historial completo de compras a crédito y abonos, ordenados cronológicamente por fecha. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Consultar el estado de cuenta de un cliente con compras a crédito acumuladas de \$50 y abonos de \$15, verificando que se muestre un saldo pendiente de \$35 y que los movimientos aparezcan ordenados cronológicamente. \\
+RF-01 & Fiado & El sistema deberá permitir al vendedor registrar clientes mediante un código interno único y su nombre, considerando el teléfono como dato opcional y rechazando códigos previamente registrados. & Registrar un cliente sin número telefónico y comprobar que se almacene correctamente. Intentar registrar otro cliente con el mismo código y verificar que el sistema rechace el registro. \\
+\addlinespace[0.14em]
+RF-02 & Fiado & El sistema deberá permitir al vendedor registrar compras a crédito asociadas a un cliente previamente registrado, incluyendo la fecha, los productos, las cantidades, los precios unitarios y el total calculado, sin incrementar el efectivo disponible en caja. & Registrar una compra a crédito de \$20 y comprobar que el saldo pendiente del cliente aumente en \$20, mientras que el efectivo disponible en caja permanezca sin cambios. \\
+\addlinespace[0.14em]
+RF-03 & Fiado & El sistema deberá permitir al vendedor registrar abonos sobre el saldo pendiente de un cliente, identificando la fecha, el monto y el medio de pago, siempre que el monto sea positivo y no supere la deuda pendiente. El abono deberá disminuir el saldo adeudado y, cuando sea en efectivo, registrarse una sola vez como ingreso de la caja activa. & Registrar un abono en efectivo de \$15 para un cliente con una deuda de \$50 y comprobar que su saldo disminuya a \$35 y que la caja aumente en \$15 una sola vez. Verificar que se rechacen abonos iguales a cero, negativos o superiores al saldo pendiente. \\
+\addlinespace[0.14em]
+RF-04 & Fiado & El sistema deberá permitir al vendedor consultar el estado de cuenta de un cliente, mostrando su saldo pendiente actual y el historial completo de compras a crédito y abonos, ordenados cronológicamente por fecha. & Consultar el estado de cuenta de un cliente con compras a crédito acumuladas de \$50 y abonos de \$15, verificando que se muestre un saldo pendiente de \$35 y que los movimientos aparezcan ordenados cronológicamente. \\
+\addlinespace[0.14em]
+RF-05 & Prov. & El sistema deberá permitir al propietario registrar proveedores mediante un código interno único, el nombre del proveedor y su información de contacto, considerando el RUC como dato opcional y rechazando códigos previamente registrados. & Registrar un proveedor sin RUC y comprobar que se almacene correctamente. Intentar registrar otro proveedor con el mismo código y verificar que el sistema rechace el registro. \\
+\addlinespace[0.14em]
+RF-06 & Prov. & El sistema deberá permitir al propietario registrar compras de mercadería asociadas a un proveedor previamente registrado, incluyendo la fecha, los productos, las cantidades, los costos unitarios, el total calculado, la condición de pago y el origen del dinero cuando corresponda. Para las compras a crédito será obligatorio registrar la fecha de vencimiento. Las compras al contado pagadas con efectivo de caja deberán descontarse una sola vez de la caja activa. & Registrar una compra a crédito de \$100 y comprobar que se genere una obligación por dicho valor sin afectar el efectivo disponible. Registrar una compra al contado de \$30 pagada desde la caja activa y verificar que el efectivo disminuya en \$30 sin generar una deuda pendiente. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
 \begin{table*}[htbp]
 \centering
-\caption{Requisitos funcionales --- Módulo de Proveedores (RF-05 a RF-08)}
-\label{tab:rf_proveedores}
+\caption{Requisitos funcionales --- Proveedores y Caja (\texttt{RF-07} a \texttt{RF-12}; \texttt{datos/requisitos.csv})}
+\label{tab:rf2_p}
 \scriptsize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{5.8cm}}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.85cm} >{\centering\arraybackslash}p{1.2cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{6.2cm}}
 \toprule
-\textbf{ID} & \textbf{Descripción del requisito} & \textbf{Fuente} & \textbf{Criterio de verificación} \\
+\textbf{ID} & \textbf{Módulo} & \textbf{Descripción del requisito} & \textbf{Criterio de verificación} \\
 \midrule
-RF-05 & El sistema deberá permitir al propietario registrar proveedores mediante un código interno único, el nombre del proveedor y su información de contacto, considerando el RUC como dato opcional y rechazando códigos previamente registrados. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar un proveedor sin RUC y comprobar que se almacene correctamente. Intentar registrar otro proveedor con el mismo código y verificar que el sistema rechace el registro. \\
-\addlinespace[0.3em]
-RF-06 & El sistema deberá permitir al propietario registrar compras de mercadería asociadas a un proveedor previamente registrado, incluyendo la fecha, los productos, las cantidades, los costos unitarios, el total calculado, la condición de pago y el origen del dinero cuando corresponda. Para las compras a crédito será obligatorio registrar la fecha de vencimiento. Las compras al contado pagadas con efectivo de caja deberán descontarse una sola vez de la caja activa. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar una compra a crédito de \$100 y comprobar que se genere una obligación por dicho valor sin afectar el efectivo disponible. Registrar una compra al contado de \$30 pagada desde la caja activa y verificar que el efectivo disminuya en \$30 sin generar una deuda pendiente. \\
-\addlinespace[0.3em]
-RF-07 & El sistema deberá permitir al propietario consultar las obligaciones pendientes con los proveedores, mostrando el saldo adeudado a cada proveedor, las fechas de vencimiento de las deudas y su estado de vencimiento. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Consultar un proveedor con dos obligaciones pendientes de \$100 y \$50, comprobando que el saldo total sea de \$150 y que cada obligación se identifique correctamente como vencida o pendiente de vencimiento según la fecha de consulta. \\
-\addlinespace[0.3em]
-RF-08 & El sistema deberá permitir al propietario registrar pagos parciales o totales asociados a una obligación pendiente de un proveedor, identificando la fecha, el monto y el origen del dinero. El monto deberá ser positivo y no superar el saldo de la obligación. Cada pago deberá disminuir la deuda correspondiente y, cuando se realice con efectivo de caja, descontarse una sola vez de la caja activa. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar un pago parcial de \$40 desde la caja activa para una obligación de \$100 y comprobar que la deuda disminuya a \$60 y el efectivo disponible se reduzca en \$40 una sola vez. Verificar que se rechacen pagos iguales a cero, negativos o superiores al saldo pendiente. \\
-\bottomrule
-\end{tabularx}
-\end{table*}
-
-\begin{table*}[htbp]
-\centering
-\caption{Requisitos funcionales --- Módulo de Caja (RF-09 a RF-12)}
-\label{tab:rf_caja}
-\scriptsize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.3cm} >{\raggedright\arraybackslash}p{5.8cm}}
-\toprule
-\textbf{ID} & \textbf{Descripción del requisito} & \textbf{Fuente} & \textbf{Criterio de verificación} \\
-\midrule
-RF-09 & El sistema deberá permitir al vendedor realizar la apertura de caja registrando el usuario responsable, la fecha, la hora y el fondo inicial, cuyo valor deberá ser mayor o igual a cero. El sistema deberá rechazar una nueva apertura cuando exista una caja activa. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Realizar una apertura de caja con un fondo inicial de \$50 y comprobar que se registre correctamente. Intentar realizar una segunda apertura simultánea y verificar que sea rechazada. Comprobar también que no se permitan fondos iniciales negativos. \\
-\addlinespace[0.3em]
-RF-10 & El sistema deberá permitir al vendedor registrar ventas al contado durante una sesión de caja activa, incluyendo la fecha, los productos, las cantidades, los precios unitarios, el total calculado automáticamente y el medio de pago. Las ventas en efectivo deberán incrementar el saldo de caja una sola vez, evitando registros duplicados por reenvío de la misma transacción. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar una venta en efectivo de tres unidades de un producto con precio unitario de \$5 y comprobar que el total sea de \$15 y que el saldo de caja aumente en dicho valor. Reenviar la misma transacción y verificar que no se registre nuevamente. Comprobar que una venta pagada mediante transferencia no incremente el efectivo físico de caja. \\
-\addlinespace[0.3em]
-RF-11 & El sistema deberá permitir al vendedor registrar movimientos adicionales de efectivo durante una sesión de caja activa, clasificándolos como ingresos adicionales, gastos operativos o retiros, e incluyendo la fecha, el motivo y un monto positivo. Se deberán excluir de este registro las operaciones de fiado y proveedores que ya hayan sido contabilizadas automáticamente. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar un ingreso adicional de \$20 y un gasto operativo de \$5, comprobando que el efectivo disponible aumente en \$15. Verificar que se rechacen movimientos con montos iguales a cero o negativos y que no se dupliquen movimientos previamente contabilizados. \\
-\addlinespace[0.3em]
-RF-12 & El sistema deberá permitir al vendedor realizar el cierre de una caja activa mediante el cálculo del efectivo esperado, considerando el fondo inicial, las ventas en efectivo, los abonos recibidos en efectivo, los ingresos adicionales, las compras al contado pagadas desde caja, los pagos a proveedores realizados desde caja y los demás egresos. El sistema deberá comparar el efectivo esperado con el efectivo contado, registrar la diferencia como sobrante, faltante o cuadre exacto y finalizar la sesión de caja. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Realizar el cierre de una caja cuyo efectivo esperado sea de \$200 y cuyo efectivo contado sea de \$195, comprobando que se registre un faltante de \$5 y que la sesión de caja cambie a estado cerrado. Verificar igualmente los casos de sobrante y cuadre exacto. \\
+RF-07 & Prov. & El sistema deberá permitir al propietario consultar las obligaciones pendientes con los proveedores, mostrando el saldo adeudado a cada proveedor, las fechas de vencimiento de las deudas y su estado de vencimiento. & Consultar un proveedor con dos obligaciones pendientes de \$100 y \$50, comprobando que el saldo total sea de \$150 y que cada obligación se identifique correctamente como vencida o pendiente de vencimiento según la fecha de consulta. \\
+\addlinespace[0.14em]
+RF-08 & Prov. & El sistema deberá permitir al propietario registrar pagos parciales o totales asociados a una obligación pendiente de un proveedor, identificando la fecha, el monto y el origen del dinero. El monto deberá ser positivo y no superar el saldo de la obligación. Cada pago deberá disminuir la deuda correspondiente y, cuando se realice con efectivo de caja, descontarse una sola vez de la caja activa. & Registrar un pago parcial de \$40 desde la caja activa para una obligación de \$100 y comprobar que la deuda disminuya a \$60 y el efectivo disponible se reduzca en \$40 una sola vez. Verificar que se rechacen pagos iguales a cero, negativos o superiores al saldo pendiente. \\
+\addlinespace[0.14em]
+RF-09 & Caja & El sistema deberá permitir al vendedor realizar la apertura de caja registrando el usuario responsable, la fecha, la hora y el fondo inicial, cuyo valor deberá ser mayor o igual a cero. El sistema deberá rechazar una nueva apertura cuando exista una caja activa. & Realizar una apertura de caja con un fondo inicial de \$50 y comprobar que se registre correctamente. Intentar realizar una segunda apertura simultánea y verificar que sea rechazada. Comprobar también que no se permitan fondos iniciales negativos. \\
+\addlinespace[0.14em]
+RF-10 & Caja & El sistema deberá permitir al vendedor registrar ventas al contado durante una sesión de caja activa, incluyendo la fecha, los productos, las cantidades, los precios unitarios, el total calculado automáticamente y el medio de pago. Las ventas en efectivo deberán incrementar el saldo de caja una sola vez, evitando registros duplicados por reenvío de la misma transacción. & Registrar una venta en efectivo de tres unidades de un producto con precio unitario de \$5 y comprobar que el total sea de \$15 y que el saldo de caja aumente en dicho valor. Reenviar la misma transacción y verificar que no se registre nuevamente. Comprobar que una venta pagada mediante transferencia no incremente el efectivo físico de caja. \\
+\addlinespace[0.14em]
+RF-11 & Caja & El sistema deberá permitir al vendedor registrar movimientos adicionales de efectivo durante una sesión de caja activa, clasificándolos como ingresos adicionales, gastos operativos o retiros, e incluyendo la fecha, el motivo y un monto positivo. Se deberán excluir de este registro las operaciones de fiado y proveedores que ya hayan sido contabilizadas automáticamente. & Registrar un ingreso adicional de \$20 y un gasto operativo de \$5, comprobando que el efectivo disponible aumente en \$15. Verificar que se rechacen movimientos con montos iguales a cero o negativos y que no se dupliquen movimientos previamente contabilizados. \\
+\addlinespace[0.14em]
+RF-12 & Caja & El sistema deberá permitir al vendedor realizar el cierre de una caja activa mediante el cálculo del efectivo esperado, considerando el fondo inicial, las ventas en efectivo, los abonos recibidos en efectivo, los ingresos adicionales, las compras al contado pagadas desde caja, los pagos a proveedores realizados desde caja y los demás egresos. El sistema deberá comparar el efectivo esperado con el efectivo contado, registrar la diferencia como sobrante, faltante o cuadre exacto y finalizar la sesión de caja. & Realizar el cierre de una caja cuyo efectivo esperado sea de \$200 y cuyo efectivo contado sea de \$195, comprobando que se registre un faltante de \$5 y que la sesión de caja cambie a estado cerrado. Verificar igualmente los casos de sobrante y cuadre exacto. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
 \subsection{Requisitos de calidad cuantificados}
-Los 8 requisitos de calidad de carácter transversal se especifican en las Tablas~\ref{tab:rc_parte1} y \ref{tab:rc_parte2}, mientras que la Tabla~\ref{tab:rc_justificaciones} recoge las justificaciones académicas preliminares de los umbrales propuestos. Se aclara expresamente que el horario comercial de 08:00 a 20:00 establecido en RC-05 constituye una condición académica propuesta y no un horario confirmado por participantes reales.
+La Tabla~\ref{tab:rc_p} presenta los 8 requisitos de calidad cuantificados y la Tabla~\ref{tab:rc_just_p} resume las justificaciones preliminares de sus umbrales. El horario comercial propuesto de 08:00 a 20:00 en \texttt{RC-05} constituye una condición académica de referencia.
 
 \begin{table*}[htbp]
 \centering
-\caption{Requisitos de calidad cuantificados --- Rendimiento, Usabilidad y Seguridad (RC-01 a RC-04)}
-\label{tab:rc_parte1}
+\caption{Requisitos de calidad cuantificados (\texttt{RC-01} a \texttt{RC-08}; \texttt{datos/requisitos.csv})}
+\label{tab:rc_p}
 \scriptsize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{5.2cm}}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.85cm} >{\raggedright\arraybackslash}p{1.75cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{5.9cm}}
 \toprule
-\textbf{ID} & \textbf{Atributo} & \textbf{Descripción cuantificada} & \textbf{Fuente} & \textbf{Criterio de verificación} \\
+\textbf{ID} & \textbf{Atributo} & \textbf{Descripción cuantificada} & \textbf{Criterio de verificación} \\
 \midrule
-RC-01 & Rendimiento de consultas & El sistema deberá responder a las consultas de estados de cuenta de clientes y obligaciones pendientes de proveedores en un tiempo máximo de 2 segundos, considerando hasta 1.000 registros de movimientos por módulo y hasta 5 usuarios concurrentes. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Ejecutar al menos 30 consultas de cada tipo con el volumen de datos establecido y cinco usuarios concurrentes en un entorno de prueba documentado. Comprobar que ninguna consulta supere los 2 segundos desde su solicitud hasta la presentación del resultado. \\
-\addlinespace[0.3em]
-RC-02 & Rendimiento de transacciones & El sistema deberá confirmar el registro de ventas, compras a crédito, abonos y pagos a proveedores en un tiempo máximo de 3 segundos, medidos desde la confirmación del formulario hasta la presentación del resultado del almacenamiento, con hasta 5 usuarios concurrentes y el entorno de referencia definido en RC-01. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Ejecutar al menos 30 transacciones válidas de cada tipo bajo las condiciones especificadas y comprobar que ninguna supere los 3 segundos. Utilizar compras y ventas de hasta 10 productos por transacción. \\
-\addlinespace[0.3em]
-RC-03 & Usabilidad & El sistema deberá permitir que un vendedor sin formación técnica registre correctamente una venta de tres productos previamente disponibles en el catálogo en un tiempo máximo de 60 segundos, después de una capacitación de 15 minutos y con una sesión de caja previamente abierta. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Solicitar a cinco usuarios de prueba sin experiencia previa en el sistema que registren una venta de tres productos después de recibir la capacitación establecida. Comprobar que cada usuario complete correctamente la operación dentro de los 60 segundos. \\
-\addlinespace[0.3em]
-RC-04 & Seguridad y control de acceso & El sistema deberá bloquear temporalmente la cuenta de un usuario durante 15 minutos después de cinco intentos consecutivos de autenticación fallidos, reiniciando el contador de intentos después de una autenticación exitosa. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Realizar cinco intentos consecutivos de autenticación con credenciales incorrectas y comprobar que la cuenta quede bloqueada. Intentar acceder con las credenciales correctas durante el bloqueo y verificar que el acceso sea rechazado. Comprobar que se permita la autenticación al finalizar los 15 minutos. \\
+RC-01 & Rendimiento consultas & El sistema deberá responder a las consultas de estados de cuenta de clientes y obligaciones pendientes de proveedores en un tiempo máximo de 2 segundos, considerando hasta 1.000 registros de movimientos por módulo y hasta 5 usuarios concurrentes. & Ejecutar al menos 30 consultas de cada tipo con el volumen de datos establecido y cinco usuarios concurrentes en un entorno de prueba documentado. Comprobar que ninguna consulta supere los 2 segundos desde su solicitud hasta la presentación del resultado. \\
+\addlinespace[0.12em]
+RC-02 & Rendimiento transacciones & El sistema deberá confirmar el registro de ventas, compras a crédito, abonos y pagos a proveedores en un tiempo máximo de 3 segundos, medidos desde la confirmación del formulario hasta la presentación del resultado del almacenamiento, con hasta 5 usuarios concurrentes y el entorno de referencia definido en RC-01. & Ejecutar al menos 30 transacciones válidas de cada tipo bajo las condiciones especificadas y comprobar que ninguna supere los 3 segundos. Utilizar compras y ventas de hasta 10 productos por transacción. \\
+\addlinespace[0.12em]
+RC-03 & Usabilidad & El sistema deberá permitir que un vendedor sin formación técnica registre correctamente una venta de tres productos previamente disponibles en el catálogo en un tiempo máximo de 60 segundos, después de una capacitación de 15 minutos y con una sesión de caja previamente abierta. & Solicitar a cinco usuarios de prueba sin experiencia previa en el sistema que registren una venta de tres productos después de recibir la capacitación establecida. Comprobar que cada usuario complete correctamente la operación dentro de los 60 segundos. \\
+\addlinespace[0.12em]
+RC-04 & Seguridad acceso & El sistema deberá bloquear temporalmente la cuenta de un usuario durante 15 minutos después de cinco intentos consecutivos de autenticación fallidos, reiniciando el contador de intentos después de una autenticación exitosa. & Realizar cinco intentos consecutivos de autenticación con credenciales incorrectas y comprobar que la cuenta quede bloqueada. Intentar acceder con las credenciales correctas durante el bloqueo y verificar que el acceso sea rechazado. Comprobar que se permita la autenticación al finalizar los 15 minutos. \\
+\addlinespace[0.12em]
+RC-05 & Disponibilidad & El sistema deberá mantener una disponibilidad mínima mensual del 99\,\% durante el horario comercial propuesto de 08:00 a 20:00, todos los días del mes. & Registrar los periodos de funcionamiento e indisponibilidad durante un mes. Calcular el porcentaje dividiendo el tiempo operativo entre el tiempo comercial programado y multiplicando el resultado por 100. Comprobar que la disponibilidad sea igual o superior al 99\,\%. \\
+\addlinespace[0.12em]
+RC-06 & Recuperabilidad & El sistema deberá restablecer su operación en un tiempo máximo de 30 minutos después de un cierre inesperado de la aplicación, siempre que el almacenamiento persistente permanezca disponible, sin pérdida de las transacciones previamente confirmadas. & Registrar un conjunto de transacciones, simular el cierre inesperado del proceso de aplicación y medir el tiempo necesario para restablecer el servicio. Comprobar que la recuperación no supere los 30 minutos y que todas las transacciones confirmadas antes del fallo se conserven íntegramente. \\
+\addlinespace[0.12em]
+RC-07 & Copias de seguridad & El sistema deberá generar automáticamente una copia de seguridad de la base de datos cada 24 horas mediante una tarea programada y almacenarla en una ubicación secundaria con acceso restringido a usuarios autorizados. & Comprobar durante siete días consecutivos que el intervalo entre copias no supere las 24 horas, verificar su ubicación y permisos de acceso, y restaurar una copia en un entorno de prueba para comprobar la integridad de los registros. \\
+\addlinespace[0.12em]
+RC-08 & Integridad monetaria & El sistema deberá realizar los cálculos monetarios utilizando aritmética decimal exacta, expresando los resultados con dos decimales y aplicando una diferencia permitida de \$0,00 respecto al resultado esperado. Cuando sea necesario redondear importes monetarios, se aplicará una regla uniforme de redondeo a dos decimales, con los empates alejándose de cero. & Ejecutar casos de prueba de compras, ventas, abonos, pagos a proveedores y cierres de caja con cantidades monetarias que contengan decimales. Comparar los resultados con cálculos de referencia obtenidos mediante la misma regla de redondeo y comprobar que la diferencia sea de \$0,00. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
-\begin{table*}[htbp]
+\begin{table}[htbp]
 \centering
-\caption{Requisitos de calidad cuantificados --- Disponibilidad, Recuperabilidad, Respaldo e Integridad (RC-05 a RC-08)}
-\label{tab:rc_parte2}
+\caption{Justificaciones preliminares de umbrales de calidad}
+\label{tab:rc_just_p}
 \scriptsize
-\renewcommand{\arraystretch}{1.2}
-\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.0cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}X >{\raggedright\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{5.2cm}}
+\renewcommand{\arraystretch}{1.04}
+\setlength{\tabcolsep}{3pt}
+\begin{tabularx}{\columnwidth}{>{\centering\arraybackslash}p{0.85cm} >{\raggedright\arraybackslash}X}
 \toprule
-\textbf{ID} & \textbf{Atributo} & \textbf{Descripción cuantificada} & \textbf{Fuente} & \textbf{Criterio de verificación} \\
+\textbf{ID} & \textbf{Justificación propuesta (decisión académica preliminar)} \\
 \midrule
-RC-05 & Disponibilidad & El sistema deberá mantener una disponibilidad mínima mensual del 99\,\% durante el horario comercial propuesto de 08:00 a 20:00, todos los días del mes. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar los periodos de funcionamiento e indisponibilidad durante un mes. Calcular el porcentaje dividiendo el tiempo operativo entre el tiempo comercial programado y multiplicando el resultado por 100. Comprobar que la disponibilidad sea igual o superior al 99\,\%. \\
-\addlinespace[0.3em]
-RC-06 & Recuperabilidad & El sistema deberá restablecer su operación en un tiempo máximo de 30 minutos después de un cierre inesperado de la aplicación, siempre que el almacenamiento persistente permanezca disponible, sin pérdida de las transacciones previamente confirmadas. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Registrar un conjunto de transacciones, simular el cierre inesperado del proceso de aplicación y medir el tiempo necesario para restablecer el servicio. Comprobar que la recuperación no supere los 30 minutos y que todas las transacciones confirmadas antes del fallo se conserven íntegramente. \\
-\addlinespace[0.3em]
-RC-07 & Copias de seguridad & El sistema deberá generar automáticamente una copia de seguridad de la base de datos cada 24 horas mediante una tarea programada y almacenarla en una ubicación secundaria con acceso restringido a usuarios autorizados. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Comprobar durante siete días consecutivos que el intervalo entre copias no supere las 24 horas, verificar su ubicación y permisos de acceso, y restaurar una copia en un entorno de prueba para comprobar la integridad de los registros. \\
-\addlinespace[0.3em]
-RC-08 & Integridad de cálculos monetarios & El sistema deberá realizar los cálculos monetarios utilizando aritmética decimal exacta, expresando los resultados con dos decimales y aplicando una diferencia permitida de \$0,00 respecto al resultado esperado. Cuando sea necesario redondear importes monetarios, se aplicará una regla uniforme de redondeo a dos decimales, con los empates alejándose de cero. & Propuesta académica del dominio N.\textsuperscript{o}~20 & Ejecutar casos de prueba de compras, ventas, abonos, pagos a proveedores y cierres de caja con cantidades monetarias que contengan decimales. Comparar los resultados con cálculos de referencia obtenidos mediante la misma regla de redondeo y comprobar que la diferencia sea de \$0,00. \\
+RC-01 & Reducir tiempos de espera al consultar estados de cuenta y deudas. \\
+RC-02 & Facilitar registro continuo de operaciones y evitar reintentos. \\
+RC-03 & Facilitar aprendizaje y uso sin formación técnica especializada. \\
+RC-04 & Disminuir el riesgo de accesos no autorizados al sistema financiero. \\
+RC-05 & Asegurar continuidad en horario comercial propuesto (08:00--20:00). \\
+RC-06 & Evitar pérdida de transacciones confirmadas ante fallos de aplicación. \\
+RC-07 & Reducir el riesgo de pérdida definitiva de deudas, compras y caja. \\
+RC-08 & Evitar discrepancias aritméticas y errores acumulados en saldos. \\
 \bottomrule
 \end{tabularx}
-\end{table*}
-
-\begin{table*}[htbp]
-\centering
-\caption{Justificaciones académicas preliminares para los umbrales de calidad (RC-01 a RC-08)}
-\label{tab:rc_justificaciones}
-\footnotesize
-\renewcommand{\arraystretch}{1.15}
-\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.1cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}X}
-\toprule
-\textbf{ID} & \textbf{Atributo de calidad} & \textbf{Justificación propuesta (decisión académica preliminar)} \\
-\midrule
-RC-01 & Rendimiento de consultas & Reducir los tiempos de espera durante la atención y consulta de información financiera. \\
-RC-02 & Rendimiento de transacciones & Facilitar el registro continuo de operaciones y reducir los reintentos innecesarios. \\
-RC-03 & Usabilidad & Facilitar el aprendizaje y la utilización del sistema por personas sin conocimientos informáticos especializados. \\
-RC-04 & Seguridad y control de acceso & Disminuir el riesgo de accesos no autorizados a la información financiera del negocio. \\
-RC-05 & Disponibilidad & Garantizar la continuidad de las operaciones durante las horas de atención comercial \textit{(horario 08:00--20:00 como condición académica propuesta)}. \\
-RC-06 & Recuperabilidad & Reducir las interrupciones operativas y evitar la pérdida de registros financieros confirmados ante fallos de la aplicación. \\
-RC-07 & Copias de seguridad & Reducir el riesgo de pérdida definitiva de información relacionada con deudas, compras y operaciones de caja. \\
-RC-08 & Integridad de cálculos monetarios & Evitar discrepancias aritméticas y errores acumulados en los saldos financieros. \\
-\bottomrule
-\end{tabularx}
-\end{table*}
+\end{table}
 
 % ==============================================================================
 \section{Priorización mediante MoSCoW}
+\label{sec:moscow_p}
 % ==============================================================================
-% AVISO DE REVISIÓN HUMANA E INTEGRIDAD:
-% La clasificación MoSCoW y las horas estimadas fueron revisadas y aprobadas
-% por el estudiante como propuesta académica preliminar. Las justificaciones
-% individuales y las notas interpretativas se apoyaron con asistencia de IA y
-% quedan sujetas a revisión final del estudiante antes de la entrega definitiva.
-% Ninguna decisión de esta sección se atribuye a participantes reales ni a E01.
-
-\subsection{Criterios de clasificación}
-La técnica MoSCoW constituye un método de priorización relativa basado en agrupamiento que ordena los requisitos en una escala ordinal de cuatro categorías mutuamente excluyentes \cite{alhenawi2024survey}: \textit{Must have} (\textbf{M}), requisitos indispensables de los que depende el éxito del proyecto; \textit{Should have} (\textbf{S}), requisitos importantes que mejoran significativamente el sistema pero admiten alternativas temporales; \textit{Could have} (\textbf{C}), requisitos deseables cuya incorporación aporta valor adicional si el alcance lo permite; y \textit{Won't have} (\textbf{W}), requisitos útiles pero no necesarios en la etapa actual que se aplazan para versiones futuras \cite{alhenawi2024survey}. Como técnica de agrupamiento, MoSCoW ofrece simplicidad y baja complejidad, aunque no asigna un rango único individual dentro de cada categoría, generando empates internos \cite{alhenawi2024survey}.
-
-En esta actividad se aplica adicionalmente la regla metodológica de control de alcance que restringe el esfuerzo acumulado de los requisitos \textit{Must} a un máximo del 60\,\% del esfuerzo total estimado. Las prioridades y justificaciones presentadas corresponden a una propuesta académica preliminar para el dominio N.\textsuperscript{o}~20 y no representan prioridades validadas empíricamente con participantes reales.
-
-\subsection{Estimación del esfuerzo}
-% NOTA PARA REVISIÓN DEL ESTUDIANTE: Confirmar o afinar la redacción del
-% criterio preliminar de estimación antes de la entrega definitiva.
-Las horas registradas en la Tabla~\ref{tab:moscow_matriz} representan una estimación académica preliminar del esfuerzo activo necesario para implementar y verificar cada requisito. Esta estimación se construyó considerando cinco factores técnicos: complejidad de las interfaces de usuario, persistencia de datos, validaciones de reglas de negocio, integración entre módulos y diseño/ejecución de pruebas de aceptación.
-
-Se aclara expresamente que estas horas no corresponden a tiempo realmente trabajado por el estudiante, mediciones experimentales, resultados de una implementación ejecutada ni estimaciones proporcionadas por participantes reales. Asimismo, los valores no se incrementaron ni redujeron de manera arbitraria para forzar el cumplimiento del límite del 60\,\%. Finalmente, el esfuerzo activo estimado se distingue explícitamente del tiempo calendario demandado por pruebas prolongadas de observación, como el monitoreo mensual de disponibilidad en RC-05 (un mes calendario) o la comprobación de respaldos consecutivos en RC-07 (siete días calendario).
-
-\subsection{Matriz de priorización}
-La Tabla~\ref{tab:moscow_matriz} consolida la clasificación MoSCoW, el esfuerzo estimado en horas y la justificación individual de los 20 requisitos especificados en la Sección~IV (sin repetir sus descripciones completas), manteniendo correspondencia exacta con \texttt{datos/moscow.csv}. Las justificaciones individuales fueron elaboradas con apoyo de IA y quedan sujetas a revisión final del estudiante.
+\subsection{Criterios de clasificación y estimación de esfuerzo}
+La clasificación MoSCoW agrupa los 20 requisitos en cuatro categorías ordinales (\textbf{M}: \textit{Must}, \textbf{S}: \textit{Should}, \textbf{C}: \textit{Could} y \textbf{W}: \textit{Won't}) \cite{alhenawi2024survey}. Las horas registradas en la Tabla~\ref{tab:moscow_p} corresponden a una estimación académica preliminar de esfuerzo activo de implementación y verificación (aprobada por el estudiante, sin representar mediciones experimentales ni tiempo calendario de observación) en correspondencia exacta con \path{datos/moscow.csv}.
 
 \begin{table*}[htbp]
 \centering
-\caption{Matriz de priorización MoSCoW para los 20 requisitos (M: Must; S: Should; C: Could; W: Won't)}
-\label{tab:moscow_matriz}
+\caption{Matriz de priorización MoSCoW para los 20 requisitos (\texttt{datos/moscow.csv})}
+\label{tab:moscow_p}
 \scriptsize
-\renewcommand{\arraystretch}{1.08}
-\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{1.05cm} >{\centering\arraybackslash}p{1.25cm} >{\centering\arraybackslash}p{1.45cm} >{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.02}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.9cm} >{\centering\arraybackslash}p{0.75cm} >{\centering\arraybackslash}p{0.9cm} >{\raggedright\arraybackslash}X}
 \toprule
-\textbf{ID} & \textbf{Categoría} & \textbf{Esfuerzo (h)} & \textbf{Justificación individual (propuesta preliminar)} \\
+\textbf{ID} & \textbf{Cat.} & \textbf{Esf. (h)} & \textbf{Justificación individual (apoyada con IA, sujeta a revisión final del estudiante)} \\
 \midrule
 RF-01 & M & 4 & Permite identificar a los clientes y asociar correctamente sus deudas. \\
 RF-02 & M & 8 & Constituye la operación principal del módulo de fiado. \\
@@ -377,15 +313,22 @@ RC-08 & M & 6 & La exactitud monetaria es indispensable para evitar errores en d
 \end{tabularx}
 \end{table*}
 
-\subsection{Resumen por categorías}
-Los totales calculados directamente desde \path{datos/moscow.csv} se sintetizan en la Tabla~\ref{tab:moscow_resumen}, diferenciando la proporción por cantidad de requisitos frente a la proporción por esfuerzo estimado.
+\subsection{Resumen cuantitativo, análisis del límite Must y dependencias}
+La Tabla~\ref{tab:moscow_res_p} resume los totales por categoría. El porcentaje de esfuerzo \textit{Must} respecto al esfuerzo total estimado de los 20 requisitos evaluados se verifica mediante~\eqref{eq:must_p}:
+\begin{equation}
+\label{eq:must_p}
+\%\text{Must} = \frac{E_{\text{Must}}}{E_{\text{total}}} \times 100 = \frac{83}{144} \times 100 \approx 57{,}64\% \le 60\%
+\end{equation}
+Se deja constancia transparente de que el cumplimiento del límite del 60\,\% se obtiene bajo la interpretación del esfuerzo total de los 20 requisitos evaluados (144~h). Si se excluyera del denominador el requisito \textit{Won't} (\texttt{RC-05}, 16~h), la proporción ascendería a $83/128 \approx 64{,}84\%$; asimismo, cualquier recorte posterior para la primera versión deberá reportar de manera explícita la razón \textit{Must} sobre su propio esfuerzo sin alterar las horas ni categorías aprobadas.
+
+En coherencia de dependencias técnicas: \texttt{RF-01} habilita \texttt{RF-02}, \texttt{RF-03} y \texttt{RF-04}; \texttt{RF-05} habilita \texttt{RF-06} y \texttt{RF-08} (que debe permitir seleccionar obligaciones individuales aun si \texttt{RF-07} se aplazara); \texttt{RF-09} habilita \texttt{RF-10}, \texttt{RF-11} y \texttt{RF-12}; el diferimiento de \texttt{RC-01}--\texttt{RC-05} y \texttt{RC-07} atañe a sus umbrales cuantificados o mecanismos automatizados; y \texttt{RC-06} (recuperabilidad $\le 30$~min sin pérdida de transacciones confirmadas) junto con \texttt{RC-08} (exactitud monetaria decimal de \$0,00) se mantienen en \textit{Must}.
 
 \begin{table}[htbp]
 \centering
 \caption{Resumen cuantitativo de la priorización MoSCoW}
-\label{tab:moscow_resumen}
+\label{tab:moscow_res_p}
 \scriptsize
-\renewcommand{\arraystretch}{1.12}
+\renewcommand{\arraystretch}{1.06}
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{lrrrr}
 \toprule
@@ -401,49 +344,22 @@ Won't (W)   &  1 &  5,00\,\% &  16 &  11,11\,\% \\
 \end{tabular}
 \end{table}
 
-\subsection{Verificación del límite Must y coherencia de dependencias}
-% NOTA PARA REVISIÓN DEL ESTUDIANTE: Revisar las interpretaciones sobre el
-% denominador (20 requisitos evaluados, incluido Won't) y las notas de
-% coherencia técnica antes de la entrega final.
-El porcentaje de esfuerzo asignado a la categoría \textit{Must} respecto al esfuerzo total estimado de los 20 requisitos evaluados se determina mediante~\eqref{eq:porcentaje_must}:
-\begin{equation}
-\label{eq:porcentaje_must}
-\%\text{Must} = \frac{E_{\text{Must}}}{E_{\text{total}}} \times 100 = \frac{83}{144} \times 100 \approx 57{,}64\% \le 60\%
-\end{equation}
-donde $E_{\text{Must}} = 83\text{ h}$ y $E_{\text{total}} = 144\text{ h}$. Debe distinguirse que, por cantidad de ítems, los 13 requisitos \textit{Must} representan el 65,00\,\% del catálogo, mientras que por esfuerzo estimado representan el 57,64\,\%, cumpliendo así el límite metodológico del 60\,\%. El denominador de 144~horas incluye la totalidad de los 20 requisitos evaluados (incorporando RC-05 clasificado como \textit{Won't}, con 16~horas) y no debe confundirse con el esfuerzo de implementación de la primera versión del sistema; como observación analítica para revisión del estudiante, si se excluyera la categoría \textit{Won't} del denominador ($128\text{ h}$), la proporción \textit{Must} ascendería a $83/128 \approx 64{,}84\%$.
-
-En términos de coherencia funcional y dependencias técnicas (interpretaciones académicas preliminares sujetas a revisión del estudiante y no validadas por participantes reales), se documentan seis precisiones clave: (i) aunque RF-07 (\textit{Should}) difiere la vista consolidada de obligaciones, RF-08 (\textit{Must}) deberá permitir seleccionar y consultar individualmente una obligación pendiente para liquidarla; (ii) clasificar RC-03 como \textit{Could} aplaza el objetivo cuantificado de 60~segundos tras capacitación, sin eliminar la usabilidad básica; (iii) clasificar RC-04 como \textit{Should} difiere el bloqueo temporal de 15~minutos tras cinco intentos fallidos, manteniendo la autenticación y autorización básicas desde el inicio; (iv) clasificar RC-05 como \textit{Won't} aplaza la garantía formal y el monitoreo de disponibilidad mensual del 99\,\%, sin prescindir de una disponibilidad operativa básica; (v) clasificar RC-07 como \textit{Should} permite postergar la automatización de respaldos cada 24~horas conservando una alternativa de respaldo manual; y (vi) RC-06 y RC-08 conservan la categoría \textit{Must} para proteger las transacciones financieras confirmadas y asegurar la exactitud monetaria (\$0,00).
-
 % ==============================================================================
-\section{Aplicación del modelo Kano}
+\section{Diseño metodológico del modelo Kano}
 % ==============================================================================
-% AVISO DE INTEGRIDAD Y REVISIÓN HUMANA (ETAPA 6):
-% Esta sección documenta únicamente el diseño metodológico y la aplicación
-% planificada del cuestionario Kano. La selección preliminar de las ocho
-% características y el diseño de las 16 preguntas recibieron asistencia de IA y
-% requieren revisión final del estudiante antes de la recolección de datos.
-% Todavía no existen respuestas recopiladas ni participantes encuestados.
-% Verificar directamente el texto completo de barriosipenza2024kano antes de
-% redactar la versión definitiva del marco teórico y el análisis empírico.
-
-\subsection{Fundamento y objetivo de la aplicación}
-El modelo Kano analiza la relación no lineal entre el cumplimiento de una característica y la satisfacción percibida por el usuario mediante pares de preguntas \textit{funcionales} (presencia de la característica) y \textit{disfuncionales} (ausencia de la característica), evaluadas sobre cinco opciones estandarizadas cuya combinación clasifica cada atributo en seis categorías: \textit{Básico} (\textbf{M}), \textit{Desempeño o unidimensional} (\textbf{O}), \textit{Atractivo} (\textbf{A}), \textit{Indiferente} (\textbf{I}), \textit{Inverso} (\textbf{R}) y \textit{Cuestionable} (\textbf{Q}) \cite{barriosipenza2024kano}.
-
-El objetivo previsto para el dominio N.\textsuperscript{o}~20 consiste en evaluar la satisfacción potencial de usuarios de tiendas de abarrotes ante la presencia o ausencia de ocho características propuestas para el sistema de gestión de fiado, proveedores y caja. La aplicación de campo se encuentra planificada y todavía no ha sido ejecutada.
-
 \subsection{Características seleccionadas y diseño del instrumento}
-La Tabla~\ref{tab:kano_caracteristicas} detalla las ocho características propuestas (\texttt{C01}--\texttt{C08}) y su trazabilidad exacta hacia \path{datos/requisitos.csv} (seis requisitos funcionales de los tres módulos y dos requisitos de calidad). Esta selección constituye una propuesta académica asistida por IA pendiente de revisión final por el estudiante antes de su aplicación.
+Se seleccionaron ocho características trazables a \path{datos/requisitos.csv} (\texttt{C01}--\texttt{C08}, Tabla~\ref{tab:kano_car_p}) y se elaboró el instrumento impreso A4 en \path{instrumentos/cuestionario_kano.pdf} con 16 preguntas pareadas (ocho funcionales y ocho disfuncionales), empleando exclusivamente las cinco opciones estándar Kano: (1)~\textit{Me gusta que sea así}; (2)~\textit{Espero que sea así}; (3)~\textit{Me resulta indiferente}; (4)~\textit{Puedo aceptarlo así}; y (5)~\textit{Me disgusta que sea así}, omitiendo categorías MoSCoW o Kano para evitar sesgos \cite{barriosipenza2024kano}.
 
 \begin{table}[htbp]
 \centering
-\caption{Características propuestas para el cuestionario Kano y trazabilidad a requisitos}
-\label{tab:kano_caracteristicas}
+\caption{Características seleccionadas para el cuestionario Kano y trazabilidad a requisitos}
+\label{tab:kano_car_p}
 \scriptsize
-\renewcommand{\arraystretch}{1.1}
-\setlength{\tabcolsep}{4pt}
-\begin{tabularx}{\columnwidth}{>{\centering\arraybackslash}p{0.65cm} >{\centering\arraybackslash}p{0.95cm} >{\raggedright\arraybackslash}X}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\columnwidth}{>{\centering\arraybackslash}p{0.6cm} >{\centering\arraybackslash}p{0.9cm} >{\raggedright\arraybackslash}X}
 \toprule
-\textbf{ID} & \textbf{Req.} & \textbf{Descripción de la característica} \\
+\textbf{ID} & \textbf{Req.} & \textbf{Descripción de la característica evaluada} \\
 \midrule
 C01 & RF-02 & Registro digital de compras a fiado. \\
 C02 & RF-03 & Registro de abonos de clientes. \\
@@ -451,24 +367,22 @@ C03 & RF-04 & Consulta del estado de cuenta de clientes. \\
 C04 & RF-07 & Consulta de deudas y vencimientos de proveedores. \\
 C05 & RF-10 & Registro detallado de ventas al contado. \\
 C06 & RF-12 & Cierre y cuadre de caja. \\
-C07 & RC-03 & Facilidad y rapidez para registrar ventas. \\
+C07 & RC-03 & Facilidad y rapidez para registrar ventas ($\le 60$~s). \\
 C08 & RC-07 & Copias de seguridad automáticas cada 24 horas. \\
 \bottomrule
 \end{tabularx}
 \end{table}
 
-El instrumento imprimible en formato A4 se preparó en \path{instrumentos/cuestionario_kano.tex} (compilado en \path{instrumentos/cuestionario_kano.pdf}) con 16 preguntas pareadas: una pregunta funcional y una disfuncional por cada característica, verificando simetría entre presencia y ausencia y omitiendo deliberadamente las prioridades MoSCoW y las categorías de Kano para evitar sesgar al participante. Todas las preguntas emplean exclusivamente las mismas cinco opciones Kano (selección única por pregunta, sin escalas genéricas del 1 al 5 ni respuestas dicotómicas Sí/No): (1)~\textit{Me gusta que sea así}; (2)~\textit{Espero que sea así}; (3)~\textit{Me resulta indiferente}; (4)~\textit{Puedo aceptarlo así}; y (5)~\textit{Me disgusta que sea así}.
-
-\subsection{Matriz de evaluación y procedimiento previsto}
-Cada par de respuestas (funcional en filas, disfuncional en columnas) se clasificará posteriormente aplicando la matriz estándar de evaluación Kano presentada en la Tabla~\ref{tab:kano_matriz} \cite{barriosipenza2024kano}.
+\subsection{Matriz de evaluación, criterio de desempate y estado}
+Cada par de respuestas se evalúa mediante la matriz estándar Kano de la Tabla~\ref{tab:kano_mat_p} \cite{barriosipenza2024kano}. En caso de empate exacto de frecuencias máximas en el conteo consolidado, el estudiante adopta el criterio metodológico $M > O > A > I$ (declarando explícitamente que no se presenta como regla universal ni atribuida al texto consultado de \cite{barriosipenza2024kano}, y manteniendo visibles los empates exactos). Los 12 requisitos no incluidos en el cuestionario deberán conservar la etiqueta \textit{No evaluado} (nunca \textit{Indiferente}).
 
 \begin{table}[htbp]
 \centering
-\caption{Matriz metodológica de evaluación del modelo Kano (Filas: funcional; Columnas: disfuncional)}
-\label{tab:kano_matriz}
+\caption{Matriz de evaluación del modelo Kano (Filas: funcional; Columnas: disfuncional)}
+\label{tab:kano_mat_p}
 \scriptsize
-\renewcommand{\arraystretch}{1.12}
-\setlength{\tabcolsep}{6pt}
+\renewcommand{\arraystretch}{1.05}
+\setlength{\tabcolsep}{5.5pt}
 \begin{tabular}{lccccc}
 \toprule
 \textbf{Funcional \textbackslash{} Disfuncional} & \textbf{1} & \textbf{2} & \textbf{3} & \textbf{4} & \textbf{5} \\
@@ -480,138 +394,58 @@ Cada par de respuestas (funcional en filas, disfuncional en columnas) se clasifi
 \textbf{5.} Me disgusta que sea así    & R & R & R & R & Q \\
 \bottomrule
 \end{tabular}
-\par\vspace{0.25em}
-\parbox{\columnwidth}{\scriptsize\textit{Categorías:} \textbf{M}: Básico; \textbf{O}: Desempeño o unidimensional; \textbf{A}: Atractivo; \textbf{I}: Indiferente; \textbf{R}: Inverso; \textbf{Q}: Cuestionable.}
+\par\vspace{0.2em}
+\parbox{\columnwidth}{\scriptsize\textit{Categorías:} \textbf{M}: Básico; \textbf{O}: Desempeño; \textbf{A}: Atractivo; \textbf{I}: Indiferente; \textbf{R}: Inverso; \textbf{Q}: Cuestionable \cite{barriosipenza2024kano}.}
 \end{table}
 
-El procedimiento planificado contempla aplicar el cuestionario a un mínimo de cinco participantes reales vinculados con tiendas de abarrotes (roles generales: propietario, vendedor u otro rol relacionado con la gestión del negocio), bajo participación estrictamente voluntaria y manteniendo cualquier constancia de consentimiento separada de las respuestas anonimizadas bajo custodia privada. Se reservan los códigos anónimos \texttt{K01} a \texttt{K05} únicamente como identificadores previstos, sin registrar participantes hasta que respondan realmente ni reutilizar automáticamente el identificador de la entrevista inicial. Una vez ejecutada la aplicación real, se esperan 40 registros de pares de respuestas (80 respuestas individuales codificadas del 1 al 5) en \path{datos/kano_respuestas.csv}, a partir de los cuales se tabularán las frecuencias por categoría y la categoría final en \path{datos/kano_resultados.csv}.
-
-\subsection{Resultados empíricos (pendiente de aplicación)}
-A la fecha de esta etapa el cuestionario aún no ha sido aplicado a participantes reales; por consiguiente, \path{datos/kano_respuestas.csv} y \path{datos/kano_resultados.csv} conservan únicamente sus encabezados y no se presentan respuestas simuladas ni conclusiones anticipadas.
-% PENDIENTE TRAS TRABAJO DE CAMPO REAL:
-% - Incorporar tabla consolidada desde datos/kano_resultados.csv (frecuencias
-%   M, O, A, I, R, Q y categoría final de C01 a C08).
-% - Analizar el comportamiento observado de cada característica y las posibles
-%   divergencias entre participantes reales.
+\textbf{Estado de resultados Kano:} en esta versión pública parcial no se publican tabulaciones ni frecuencias de campo mientras permanezca pendiente la acreditación documental de los consentimientos informados.
 
 % ==============================================================================
-\section{Votación ponderada}
+\section{Diseño metodológico de la votación ponderada}
 % ==============================================================================
-% AVISO DE INTEGRIDAD Y REVISIÓN HUMANA (ETAPA 7):
-% Esta sección documenta exclusivamente la metodología y el procedimiento
-% planificado para aplicar la votación ponderada de 100 puntos. La preparación
-% técnica del instrumento y la adaptación de las 20 descripciones recibieron
-% asistencia de IA y requieren revisión final del estudiante antes del trabajo
-% de campo. Todavía no se ha aplicado el formulario ni existen respuestas reales.
+\subsection{Fundamento e instrumento de 100 puntos}
+La votación ponderada o método de los 100 puntos es una técnica de priorización exacta sobre escala de razón, adecuada para un catálogo moderado de 20 requisitos al obligar a establecer compromisos explícitos entre funcionalidades y atributos de calidad \cite{alhenawi2024survey}. Se preparó el formulario impreso A4 en \path{instrumentos/formato_votacion.pdf} (2 páginas) con descripciones adaptadas que preservan el alcance y condiciones de carga de \path{datos/requisitos.csv}, sin exponer prioridades MoSCoW ni puntajes predefinidos.
 
-\subsection{Fundamento, objetivo y justificación de los 100 puntos}
-La votación ponderada ---conocida también como votación acumulativa (\textit{cumulative voting}, CV) o método de los 100 puntos--- es una técnica de priorización exacta sobre escala de razón (\textit{ratio scale}), de baja complejidad y alta usabilidad, en la que cada participante distribuye 100 puntos entre los requisitos según su importancia percibida \cite{alhenawi2024survey}. Su aplicación persigue conocer la importancia relativa asignada por usuarios vinculados con tiendas de abarrotes a los 20 requisitos especificados en la Sección~IV (\texttt{RF-01}--\texttt{RF-12} y \texttt{RC-01}--\texttt{RC-08}), sin repetir en esta sección sus enunciados completos.
-
-La elección de un presupuesto cerrado de 100 puntos se justifica por tres motivos: (i) para un catálogo moderado de 20 requisitos conserva alta manejabilidad, evitando el problema de escalabilidad advertido para conjuntos muy extensos \cite{alhenawi2024survey}; (ii) obliga a establecer compromisos explícitos al impedir otorgar máxima prioridad a todos los elementos simultáneamente; y (iii) produce magnitudes proporcionales que complementan las categorías ordinales de MoSCoW y permiten distinguir prioridades relativas con mayor granularidad.
-
-\subsection{Procedimiento previsto y validación de suma}
-El instrumento impreso en formato A4 se elaboró en \path{instrumentos/formato_votacion.tex} (compilado en \path{instrumentos/formato_votacion.pdf}) con descripciones adaptadas a lenguaje cotidiano que preservan el significado y las condiciones de carga de \path{datos/requisitos.csv}, sin exponer prioridades MoSCoW, resultados Kano ni puntajes predeterminados.
-
-Se prevé aplicar el formulario a tres participantes reales vinculados con la gestión de tiendas de abarrotes (roles generales: propietario, vendedor u otro rol relacionado con la gestión), bajo participación voluntaria y con autorizaciones reales resguardadas en documentos separados bajo custodia privada. Se reservan los códigos anónimos \texttt{V01}, \texttt{V02} y \texttt{V03} únicamente como identificadores previstos, sin reutilizar automáticamente los participantes de Kano ni el código de la entrevista inicial ni registrar participantes antes de contar con respuestas efectivas.
-
-Cada participante $j \in \{\text{V01}, \text{V02}, \text{V03}\}$ asignará valores enteros no negativos $p_{i,j} \in \{0, 1, \dots, 100\}$ a cada requisito $i \in \{1, \dots, 20\}$, sin puntaje mínimo obligatorio ni obligación de reparto equitativo, sujeto a la regla estricta de validación individual:
+\subsection{Reglas de validación matemática y estado}
+Para un conjunto previsto de tres participantes ($j \in \{1, 2, 3\}$), los puntajes enteros no negativos $p_{i,j}$ asignados a cada requisito $i \in \{1, \dots, 20\}$ deben satisfacer~\eqref{eq:val100_p}, acumulándose mediante~\eqref{eq:acum_p}:
 \begin{equation}
-\label{eq:validacion_100}
+\label{eq:val100_p}
 \sum_{i=1}^{20} p_{i,j} = 100, \qquad p_{i,j} \in \mathbb{Z}_{\ge 0}
 \end{equation}
-Una vez ejecutada la recolección real, se esperan 60 registros ($3 \times 20$) y una suma acumulada global de 300 puntos en \path{datos/votacion_respuestas.csv}.
-
-\subsection{Cálculo de puntajes, ordenamiento y empates}
-Con las respuestas reales validadas, el puntaje total de cada requisito $i$ se calculará sumando los puntos otorgados por los tres participantes:
 \begin{equation}
-\label{eq:puntaje_votacion}
-P_i = p_{i,\text{V01}} + p_{i,\text{V02}} + p_{i,\text{V03}}
+\label{eq:acum_p}
+P_i = \sum_{j=1}^{3} p_{i,j}, \qquad \sum_{i=1}^{20} P_i = 300
 \end{equation}
-Los 20 requisitos se ordenarán de mayor a menor según $P_i$, asignando el rango~1 al requisito de mayor prioridad. Cuando dos o más requisitos obtengan el mismo puntaje total, a todos los empatados se les asignará el promedio aritmético de las posiciones consecutivas correspondientes (\textit{rango promedio} o \textit{midrank}). Los valores resultantes se registrarán en \path{datos/votacion_resultados.csv} (\texttt{id\_requisito}, \texttt{puntaje\_total} y \texttt{rango\_promedio}) para su posterior comparación y cálculo de correlación de Spearman en la Sección~VIII.
-
-\subsection{Resultados empíricos (pendiente de aplicación)}
-A la fecha de esta etapa la votación ponderada aún no ha sido aplicada a participantes reales; en consecuencia, \path{datos/votacion_respuestas.csv} y \path{datos/votacion_resultados.csv} mantienen únicamente sus encabezados y no se reportan resultados ni cálculos anticipados.
-% PENDIENTE TRAS TRABAJO DE CAMPO REAL:
-% - Verificar explícitamente la suma exacta de 100 puntos por cada participante
-%   (V01, V02 y V03) desde datos/votacion_respuestas.csv.
-% - Incorporar tabla consolidada desde datos/votacion_resultados.csv y figura
-%   comparativa en img/ generada a partir de los datos reales.
+Los requisitos se ordenarán de mayor a menor según $P_i$ asignando rangos promedio (\textit{midranks}) ante puntajes empatados. \textbf{Estado:} los resultados numéricos de campo no se incluyen en esta versión pública parcial mientras no se confirme su autorización documental.
 
 % ==============================================================================
-\section{Comparación de técnicas y correlación de Spearman}
+\section{Metodología prevista de comparación, Spearman y primera versión}
 % ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE:
-% - Contrastar de forma crítica los resultados obtenidos con MoSCoW, Kano y
-%   votación ponderada (coincidencias, conflictos y valor complementario).
-% - Presentar el cálculo reproducible del coeficiente de correlación de rangos
-%   de Spearman entre MoSCoW y votación ponderada, aplicando tratamiento formal
-%   de empates (rangos medios y fórmula ajustada o correlación de Pearson sobre rangos).
-% - Mantener trazabilidad exacta con datos/spearman.csv.
+\subsection{Correlación de rangos de Spearman con empates}
+Para contrastar la jerarquía ordinal de MoSCoW (\textit{Must}~$=4$, \textit{Should}~$=3$, \textit{Could}~$=2$, \textit{Won't}~$=1$) con el ordenamiento de la votación ponderada sobre $n=20$ requisitos, se prevé calcular el coeficiente $\rho$ mediante la correlación de Pearson sobre los vectores de rangos medios $(R_X, R_Y)$ \cite{scipy_spearmanr}:
+\begin{equation}
+\label{eq:spearman_p}
+\rho = \frac{\sum_{i=1}^{20}(R_{X,i}-\bar{R}_X)(R_{Y,i}-\bar{R}_Y)}{\sqrt{\sum(R_{X,i}-\bar{R}_X)^2}\sqrt{\sum(R_{Y,i}-\bar{R}_Y)^2}}
+\end{equation}
+Este tratamiento evita el sesgo de la fórmula simplificada sin corrección ante bloques extensos de empates en MoSCoW. La significación bilateral se evaluará mediante la aproximación basada en la distribución $t$ de Student ($gl = 18$) implementada en \texttt{scipy.stats.spearmanr} (aclarando que no equivale a una prueba exacta de permutación) \cite{scipy_spearmanr}. El cálculo empírico permanece pendiente de publicación autorizada.
+
+\subsection{Consentimiento informado y criterios previstos para V1}
+Se diseñó la plantilla única institucional UTEQ de consentimiento informado en \path{instrumentos/consentimiento_informado.pdf} (código \texttt{TA-IND-02-CI-01}, v1.0, 2 páginas A4), que especifica propósito académico, voluntariedad, anonimización estricta en GitHub, custodia privada en Google Drive institucional y tabla de cinco autorizaciones específicas (Sí/No). Para definir definitivamente la primera versión (Versión~1.0) una vez acreditadas las evidencias, se integrarán tres criterios: preservación de dependencias técnicas y requisitos \textit{Must}, análisis convergente de MoSCoW, Kano y votación ponderada, y justificación individual de cada requisito aplazado.
 
 % ==============================================================================
-\section{Propuesta de primera versión del sistema}
+\section{Conclusiones parciales y actividades pendientes}
 % ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE:
-% - Definir el alcance concreto de la primera versión (MVP / Versión 1.0) del
-%   Sistema de gestión de fiado, proveedores y caja para tiendas de abarrotes.
-% - Integrar la evidencia de las tres técnicas de priorización y la restricción
-%   de esfuerzo para sustentar los requisitos incluidos.
-% - Justificar explícitamente cada requisito excluido o diferido para versiones posteriores.
+Esta versión pública parcial acredita el avance técnico autorizado correspondiente a las Etapas 1 a 8 de TA-IND-02: fundamentación conceptual, delimitación del dominio N.\textsuperscript{o}~20, 20 requisitos verificables, priorización MoSCoW ($57{,}64\% \le 60\%$ sobre el catálogo completo de 144~h; $64{,}84\%$ sin \textit{Won't}) e instrumentos imprimibles verificados. Conforme al principio de integridad académica, este trabajo parcial \textbf{no se presenta como cumplimiento completo} de la actividad.
 
-% ==============================================================================
-\section{Conclusiones y limitaciones}
-% ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE:
-% - Sintetizar hallazgos clave sobre el dominio N.º 20 y la eficacia comparativa
-%   de MoSCoW, Kano y votación ponderada.
-% - Documentar limitaciones metodológicas, tamaño de muestra, sesgos potenciales
-%   y amenazas a la validez encontradas durante el trabajo real.
+Quedan expresamente pendientes para el cierre definitivo en el repositorio público: (i)~la acreditación documental y autorización de los consentimientos informados custodiados en Google Drive institucional (los ejemplares sin firma no se clasifican como firmados ni censurados); (ii)~la publicación definitiva de los resultados de Kano, votación ponderada, correlación de Spearman, gráficos y propuesta aprobada de Versión~1.0; y (iii)~la consulta directa del texto completo de \cite{iso29148_2018}, \cite{barriosipenza2024kano} y \cite{egan2025thp} por el estudiante.
 
 % ==============================================================================
 \section{Declaración de uso de inteligencia artificial}
 % ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE (redactar de forma veraz y transparente):
-% Declarar explícitamente la asistencia recibida de ChatGPT y Antigravity en:
-%   1. Preparación inicial de estructura, plantillas técnicas y verificación
-%      bibliográfica y documental (Etapas 1 y 2).
-%   2. Revisión y corrección de los borradores de requisitos redactados por
-%      el estudiante, organización de reglas de negocio, cuantificación y
-%      criterios de verificación para requisitos de calidad (Etapa 4).
-%   3. Etapa 5 (MoSCoW) — aspectos pendientes de revisión final por el estudiante:
-%      a) Asistencia en la propuesta inicial de prioridades MoSCoW.
-%      b) Sugerencias de estimaciones preliminares de esfuerzo en horas.
-%      c) Apoyo en la redacción de las justificaciones individuales.
-%      d) Cálculo y comprobación de totales y porcentajes de esfuerzo.
-%      e) Organización técnica de datos/moscow.csv y de la sección V en LaTeX.
-%   4. Etapa 6 (Cuestionario Kano) — pendiente de revisión del estudiante antes
-%      de su aplicación en campo:
-%      a) Asistencia en la selección preliminar de ocho características (C01-C08)
-%         trazables a datos/requisitos.csv.
-%      b) Apoyo en la redacción de las 16 preguntas pareadas (funcionales y
-%         disfuncionales) y maquetación A4 de instrumentos/cuestionario_kano.tex.
-%      c) Organización técnica de la sección VI (trazabilidad, matriz de
-%         evaluación Kano y procedimiento previsto) en main.tex.
-%   5. Etapa 7 (Votación ponderada) — pendiente de revisión del estudiante antes
-%      de su aplicación en campo:
-%      a) Asistencia en la adaptación simplificada de las 20 descripciones
-%         conservando el alcance y condiciones de carga de datos/requisitos.csv.
-%      b) Maquetación A4 de instrumentos/formato_votacion.tex y redacción
-%         metodológica de la sección VII en main.tex.
-%   6. Revisión humana, aprobación expresa por el estudiante de la clasificación
-%      MoSCoW y de las horas estimadas, revisión previa a la aplicación real de
-%      los instrumentos, decisiones finales y validación de responsabilidad por
-%      parte del estudiante.
-% AVISO: No afirmar que toda la redacción o todas las justificaciones se
-% realizaron sin asistencia de IA, ni inventar versiones de las herramientas
-% utilizadas ni verificaciones no ejecutadas.
+En cumplimiento de las normas de integridad académica, se declara la asistencia recibida de las herramientas \textbf{ChatGPT} y \textbf{Antigravity} (sin especificar números de compilación o versión exactos al no haber sido registrados documentalmente durante las sesiones de trabajo). La asistencia se empleó con los siguientes propósitos concretos: (i)~preparación inicial de estructura, plantillas LaTeX/CSV y verificación bibliográfica preliminar; (ii)~revisión de redacción, consistencia y criterios de verificación sobre los borradores de requisitos elaborados por el estudiante; (iii)~apoyo en la propuesta inicial de clasificación MoSCoW, estimación preliminar de horas y redacción de justificaciones; (iv)~diseño y maquetación LaTeX de los instrumentos en blanco (cuestionario Kano, votación ponderada y consentimiento informado); y (v)~integración editorial y comprobación técnica de compilación LaTeX/BibTeX.
 
-% ==============================================================================
-% Referencias (formato IEEE)
-% ==============================================================================
-% PENDIENTE POR EL ESTUDIANTE:
-% - Incorporar al menos 3 referencias reales y verificadas en referencias.bib
-%   (al menos 2 de los últimos cinco años) y citarlas en el texto mediante \cite{...}.
-% - Compilar con: pdflatex -> bibtex -> pdflatex -> pdflatex.
+Los procedimientos de verificación efectuados por el estudiante incluyeron la revisión directa de los 20 requisitos en \path{datos/requisitos.csv}, la aprobación de categorías y horas en \path{datos/moscow.csv}, la comprobación aritmética independiente de totales y porcentajes \textit{Must} (57,64\,\% sobre 144~h y 64,84\,\% sobre 128~h), la inspección directa de las páginas compiladas de los PDF y la verificación de las huellas SHA-256 de las evidencias complementarias. Se deja constancia transparente de que la lectura directa del texto completo de \cite{iso29148_2018}, \cite{barriosipenza2024kano} y \cite{egan2025thp} permanece pendiente y de que no se utilizaron herramientas de IA para fabricar participantes, respuestas, firmas ni evidencias.
+
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
 

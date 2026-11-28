@@ -1,0 +1,230 @@
+\documentclass[10pt,a4paper]{article}
+
+% ==============================================================================
+% consentimiento_informado.tex - Formulario de consentimiento informado (Etapa 8)
+% Código del documento: TA-IND-02-CI-01 | Versión: 1.0
+% Actividad: TA-IND-02 (SGA: TA-TAR-02) - Ingeniería de Requerimientos (ISR-401)
+% Dominio N.º 20: Tienda de abarrotes: fiado, proveedores y caja
+% Estudiante: Luis Alberto Paca Pilataza (lpacap@uteq.edu.ec)
+%
+% NOTA DE USO E INTEGRIDAD:
+% - Plantilla única en blanco aplicable al Cuestionario Kano (5 participantes,
+%   8 características, 16 preguntas) o a la Votación ponderada (3 participantes,
+%   20 requisitos, 100 puntos).
+% - No prellenar campos del participante ni publicar ejemplares firmados en
+%   GitHub; los originales firmados se resguardan en Drive institucional privado.
+% - Si logo_uteq.png está disponible en el directorio de compilación, se incrusta
+%   el encabezado gráfico institucional oficial de la UTEQ; en su ausencia se
+%   renderiza un encabezado tipográfico institucional equivalente.
+% ==============================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{helvet}
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[a4paper, top=3.05cm, bottom=1.85cm, left=1.75cm, right=1.75cm, headheight=60pt, headsep=10pt, footskip=22pt]{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{colortbl}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage[hidelinks]{hyperref}
+\urlstyle{same}
+
+% Colores institucionales UTEQ (verde y dorado) y tonos suaves aptos para B/N
+\definecolor{uteqdarkgreen}{RGB}{46, 107, 52}
+\definecolor{uteqblue}{RGB}{31, 78, 121}
+\definecolor{uteqgold}{RGB}{184, 134, 45}
+\definecolor{infobg}{RGB}{242, 247, 242}
+\definecolor{infoborder}{RGB}{120, 158, 122}
+\definecolor{rowalt}{RGB}{245, 249, 245}
+\definecolor{warnbg}{RGB}{254, 249, 231}
+\definecolor{warnborder}{RGB}{226, 178, 86}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{C}[1]{>{\centering\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Casilla clara y visible para marcado manual con bolígrafo
+\newcommand{\cbox}{\tikz[baseline=-0.2ex]\draw[solid, sharp corners, thick, black!85] (0,0) rectangle (0.31cm,0.31cm);}
+
+% Encabezado de sección con línea dorada institucional
+\newcommand{\secHeading}[1]{%
+    \vspace{5pt}%
+    {\normalsize\bfseries\color{uteqdarkgreen} #1}\\[-5pt]%
+    {\color{uteqgold}\rule{\textwidth}{0.95pt}}\\[2pt]%
+}
+
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{3.5pt}
+
+% Encabezado institucional UTEQ y pie de página con numeración
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[C]{%
+    \IfFileExists{logo_uteq.png}{%
+        \includegraphics[width=0.92\textwidth]{logo_uteq.png}%
+    }{%
+        \begin{minipage}{0.96\textwidth}
+            \centering
+            {\Large\bfseries\color{uteqdarkgreen} UTEQ --- Universidad Técnica Estatal de Quevedo}\\[2pt]
+            {\color{uteqgold}\rule{\linewidth}{1.6pt}}
+        \end{minipage}%
+    }%
+}
+\fancyfoot[L]{\footnotesize\color{black!70} ISR-401 Ingeniería de Requerimientos $\cdot$ Consentimiento informado $\cdot$ TA-IND-02-CI-01 (v1.0)}
+\fancyfoot[R]{\footnotesize\color{black!70} Página \thepage\ de 2}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.8pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{uteqgold}\leaders\hrule height \footrulewidth\hfill}}
+
+\begin{document}
+
+% ==============================================================================
+% PÁGINA 1: ENCABEZADO, DATOS GENERALES Y DEL PARTICIPANTE, SECCIONES 1 A 3
+% ==============================================================================
+\begin{center}
+    {\footnotesize\bfseries\color{uteqblue} FACULTAD DE CIENCIAS DE LA COMPUTACIÓN $\cdot$ CARRERA DE INGENIERÍA DE SOFTWARE}\\[3pt]
+    {\Large\bfseries\color{uteqdarkgreen} FORMULARIO DE CONSENTIMIENTO INFORMADO}\\[2pt]
+    {\small\color{black!85} Participación voluntaria en la priorización de requisitos de un sistema de gestión de tiendas de abarrotes}
+\end{center}
+
+\vspace{1pt}
+
+% Recuadro institucional verde con información académica y campos vacíos del participante
+\begin{center}
+\begin{tikzpicture}
+\node[
+    draw=infoborder,
+    fill=infobg,
+    thick,
+    rounded corners=5pt,
+    inner sep=6.5pt,
+    text width=\dimexpr\textwidth-15pt\relax
+] {
+    \footnotesize
+    \renewcommand{\arraystretch}{1.22}
+    \begin{tabularx}{\linewidth}{@{}L{3.85cm}Y@{}}
+        \textbf{\color{uteqdarkgreen}Código del documento} & \textbf{TA-IND-02-CI-01} \quad|\quad Versión: \textbf{1.0} \quad|\quad Modalidad: Individual \\
+        \textbf{\color{uteqdarkgreen}Asignatura y período} & Ingeniería de Requerimientos (ISR-401) $\cdot$ 4.\textsuperscript{o} nivel, paralelo B $\cdot$ Período 2026--2027 SPA \\
+        \textbf{\color{uteqdarkgreen}Actividad y tema} & TA-IND-02 (SGA: TA-TAR-02) --- Priorización de requisitos mediante MoSCoW, Kano y votación ponderada \\
+        \textbf{\color{uteqdarkgreen}Dominio asignado} & Dominio N.\textsuperscript{o}~20 --- Tienda de abarrotes: fiado, proveedores y caja \\
+        \textbf{\color{uteqdarkgreen}Docente responsable} & Ing. Gleiston Cicerón Guerrero Ulloa, PhD. \\
+        \textbf{\color{uteqdarkgreen}Estudiante responsable} & Luis Alberto Paca Pilataza $\cdot$ \url{lpacap@uteq.edu.ec} \\
+        \textbf{\color{uteqdarkgreen}Repositorio académico} & \url{https://github.com/Luis-paca/ISR401-PacaLuis} \\
+    \end{tabularx}
+
+    \vspace{3pt}
+    {\color{infoborder}\rule{\linewidth}{0.55pt}}
+    \vspace{3pt}
+
+    \renewcommand{\arraystretch}{1.35}
+    \begin{tabularx}{\linewidth}{@{}L{3.85cm}Y@{}}
+        \textbf{\color{uteqdarkgreen}Código anónimo} & \rule{3.85cm}{0.55pt} \hfill \textbf{\color{uteqdarkgreen}Fecha de aplicación:} \rule{3.25cm}{0.55pt} \\
+        \textbf{\color{uteqdarkgreen}Rol general} & \cbox~Propietario \quad \cbox~Vendedor \quad \cbox~Otro (caja, compras u otro): \rule{3.2cm}{0.55pt} \\
+        \textbf{\color{uteqdarkgreen}Instrumento aplicado} & \cbox~Cuestionario Kano \qquad \cbox~Votación ponderada \\
+    \end{tabularx}
+};
+\end{tikzpicture}
+\end{center}
+
+{\small
+Usted ha sido invitado o invitada a participar en una actividad académica individual de la Universidad Técnica Estatal de Quevedo (UTEQ), dirigida exclusivamente a \textbf{personas adultas (18 años o más)} vinculadas con la gestión de tiendas de abarrotes (propietarios, vendedores y encargados de caja o compras). Lea con calma este documento o pida que se lo lean en voz alta y realice todas las preguntas que desee antes de decidir.
+
+\secHeading{1. Propósito académico}
+Esta actividad tiene como objetivo conocer qué características consideran importantes los propietarios y trabajadores de tiendas de abarrotes para un sistema informático orientado a gestionar las \textbf{compras a fiado, proveedores y caja}. Se aclara expresamente que se trata de una \textbf{propuesta académica} con fines formativos y de evaluación universitaria, y \textbf{no} de un producto comercial ni de un sistema ya implementado; su participación no implica compra, contratación, registro comercial ni entrega de software terminado.
+
+\secHeading{2. Actividades que realizará el participante}
+Según el instrumento marcado en el recuadro superior, se le solicitará realizar \textbf{una} de las siguientes actividades (con una \textbf{duración aproximada de 10 a 20 minutos}):
+\begin{itemize}[leftmargin=1.4em, itemsep=2pt, topsep=2pt]
+    \item \textbf{Cuestionario Kano:} responder \textbf{16 preguntas} sobre cómo se sentiría ante la presencia o ausencia de \textbf{ocho características} propuestas del sistema (instrumento previsto para cinco participantes).
+    \item \textbf{Votación ponderada:} distribuir \textbf{100 puntos} entre los \textbf{20 requisitos} propuestos según la importancia que considere para la gestión diaria de una tienda de abarrotes (instrumento previsto para tres participantes).
+\end{itemize}
+\textbf{No se le solicitará} información financiera privada del negocio, montos reales de ventas o deudas, contraseñas, datos personales de clientes ni datos de proveedores.
+
+\secHeading{3. Participación voluntaria y derecho a retirarse}
+Su participación es completamente \textbf{libre y voluntaria}, no conlleva pago económico ni riesgos físicos. Puede rechazar participar, omitir cualquier pregunta o retirarse en cualquier momento sin dar explicaciones y sin consecuencia alguna. Además, tiene derecho a solicitar la \textbf{eliminación de sus datos} comunicándose con el estudiante responsable mediante el correo institucional indicado, siempre que sea posible identificarlos mediante su código y no se hayan integrado de forma irreversible en resultados agregados.
+}
+
+\newpage
+
+% ==============================================================================
+% PÁGINA 2: CONFIDENCIALIDAD, AUTORIZACIONES ESPECÍFICAS, DECLARACIÓN Y FIRMAS
+% ==============================================================================
+{\small
+\secHeading{4. Confidencialidad y protección de datos}
+Para resguardar su privacidad e identidad durante toda la actividad académica se aplicarán las siguientes medidas:
+\begin{itemize}[leftmargin=1.4em, itemsep=2.5pt, topsep=2pt]
+    \item \textbf{Identificación mediante códigos:} los cuestionarios y formularios de respuestas se identificarán únicamente mediante códigos anónimos y un rol general, sin registrar datos que permitan identificarlo directamente.
+    \item \textbf{Custodia privada restringida:} los nombres y firmas \textbf{no se publicarán en GitHub}. Los documentos originales firmados se conservarán en el \textbf{Drive institucional privado}, con acceso restringido exclusivamente al estudiante responsable y al docente autorizado.
+    \item \textbf{Resultados públicos desidentificados:} los informes y archivos públicos del repositorio académico no incluirán datos que permitan identificar a los participantes ni a sus establecimientos.
+    \item \textbf{Censura de copias públicas:} cualquier copia de evidencia que deba compartirse públicamente estará correctamente censurada, ocultando nombres, firmas, números de identificación y demás datos personales.
+\end{itemize}
+
+\secHeading{5. Autorizaciones específicas}
+Marque con una \textbf{X} o visto \textbf{Sí} o \textbf{No} en cada fila. Puede aceptar unas autorizaciones y rechazar otras; únicamente la primera es necesaria para participar. No se realizarán grabaciones de audio, video ni fotografías del participante.
+
+\vspace{3pt}
+\setlength{\arrayrulewidth}{0.55pt}
+\renewcommand{\arraystretch}{1.48}
+\begin{tabularx}{\textwidth}{|Y|C{1.35cm}|C{1.35cm}|}
+\hline
+\rowcolor{uteqdarkgreen}
+\textbf{\color{white}Autorización} & \textbf{\color{white}Sí} & \textbf{\color{white}No} \\
+\hline
+a) Acepto participar voluntariamente en la actividad académica. & \cbox & \cbox \\
+\hline
+\rowcolor{rowalt}
+b) Autorizo el registro escrito de mis respuestas. & \cbox & \cbox \\
+\hline
+c) Autorizo el uso de mis respuestas desidentificadas para la evaluación académica de la asignatura. & \cbox & \cbox \\
+\hline
+\rowcolor{rowalt}
+d) Autorizo la digitalización y custodia privada del cuestionario y consentimiento. & \cbox & \cbox \\
+\hline
+e) Autorizo la publicación de mis respuestas desidentificadas en el repositorio académico. & \cbox & \cbox \\
+\hline
+\end{tabularx}
+
+\vspace{2pt}
+{\footnotesize\color{black!75} Ninguna de estas autorizaciones permite publicar su nombre, firma ni información que lo identifique personalmente.}
+
+\secHeading{6. Declaración y firmas}
+Declaro que \textbf{tengo 18 años o más}; que \textbf{comprendo el propósito} y las condiciones de la actividad académica explicadas en este documento; que \textbf{he podido realizar preguntas} y recibir aclaraciones; que \textbf{participo de forma libre y voluntaria}; y que \textbf{acepto únicamente las autorizaciones que he seleccionado} en la Sección~5.
+
+\vspace{26pt}
+
+\renewcommand{\arraystretch}{1.2}
+\noindent\begin{tabular}{@{}C{0.46\textwidth}@{\hspace{0.08\textwidth}}C{0.46\textwidth}@{}}
+    \rule{0.44\textwidth}{0.75pt} & \rule{0.44\textwidth}{0.75pt} \\
+    {\footnotesize Nombres y apellidos del participante} & {\footnotesize Firma del participante} \\[28pt]
+    \rule{0.44\textwidth}{0.75pt} & \rule{0.44\textwidth}{0.75pt} \\
+    {\footnotesize Lugar y fecha (dd/mm/aaaa)} & {\footnotesize Nombre y firma del estudiante responsable} \\
+    & {\scriptsize Luis Alberto Paca Pilataza}
+\end{tabular}
+
+\vspace{16pt}
+
+% Recuadro institucional dorado de contacto para consultas o retiro
+\begin{center}
+\begin{tikzpicture}
+\node[
+    draw=warnborder,
+    fill=warnbg,
+    thick,
+    rounded corners=4pt,
+    inner sep=7.5pt,
+    text width=\dimexpr\textwidth-16pt\relax,
+    font=\footnotesize
+] {
+    \textbf{\color{uteqdarkgreen}Contacto institucional para consultas o solicitudes de retiro:} Si tiene preguntas sobre la actividad o desea solicitar el retiro y eliminación de sus datos (indicando su código anónimo), puede comunicarse con el estudiante responsable: \textbf{Luis Alberto Paca Pilataza} --- Correo institucional: \url{lpacap@uteq.edu.ec} --- Facultad de Ciencias de la Computación, Carrera de Ingeniería de Software, Universidad Técnica Estatal de Quevedo (UTEQ) --- Actividad \textbf{TA-IND-02} (ISR-401).
+};
+\end{tikzpicture}
+\end{center}
+}
+
+\end{document}
