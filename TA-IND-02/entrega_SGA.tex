@@ -1,12 +1,12 @@
 \documentclass[11pt,a4paper]{article}
 
 % ==============================================================================
-% ENTREGA SGA - VERSIÓN PÚBLICA PARCIAL AUTORIZADA (FUERA DEL REPOSITORIO)
+% ENTREGA SGA - PAQUETE COMPLETO PREPARADO EXTERNAMENTE (28 NOV 2026)
 % Actividad: TA-IND-02 (código en SGA: TA-TAR-02)
-% Corresponde EXACTAMENTE a los archivos autorizados para publicación pública
-% en el único commit manual del estudiante (avances Etapas 1-8 + MANIFIESTO
-% únicamente con evidencias autorizadas de preparación, sin resultados de campo
-% pendientes ni datos privados).
+% Corresponde a la versión completa (9 páginas) preparada externamente para
+% revisión; solo sustituirá la versión pública parcial del repositorio si se
+% confirma la aceptación del consentimiento verbal y la publicación de los
+% resultados anonimizados.
 % ==============================================================================
 
 \usepackage[utf8]{inputenc}
@@ -22,7 +22,7 @@
 \pagestyle{empty}
 
 \hypersetup{
-    pdftitle={Entrega SGA - TA-IND-02 (TA-TAR-02) - Luis Alberto Paca Pilataza},
+    pdftitle={Entrega SGA (Paquete Completo) - TA-IND-02 (TA-TAR-02) - Luis Alberto Paca Pilataza},
     pdfauthor={Luis Alberto Paca Pilataza},
     pdfsubject={Ingeniería de Requerimientos (ISR-401) - TA-IND-02}
 }
@@ -41,7 +41,7 @@
 
 \section*{1. Datos de identificación académica}
 
-\renewcommand{\arraystretch}{1.15}
+\renewcommand{\arraystretch}{1.14}
 \noindent\begin{tabularx}{\textwidth}{>{\bfseries}p{4.4cm} X}
 \toprule
 Universidad & Universidad Técnica Estatal de Quevedo (UTEQ) \\
@@ -57,31 +57,27 @@ Fechas oficiales SGA & Inicio: 4 de noviembre de 2026, 11:25 \;\textbar\; Vencim
 \bottomrule
 \end{tabularx}
 
-\vspace{0.3cm}
+\vspace{0.28cm}
 
 \section*{2. Enlace al repositorio oficial en GitHub}
 
 \noindent Repositorio personal en rama \texttt{main} (carpeta de la actividad: \texttt{TA-IND-02/}):
 
-\vspace{0.18cm}
+\vspace{0.16cm}
 \noindent\fbox{\parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
 \centering\normalsize\url{https://github.com/Luis-paca/ISR401-PacaLuis}%
 }}
 
-\vspace{0.3cm}
+\vspace{0.28cm}
 
-\section*{3. Contenido publicado en el repositorio y declaración de alcance}
+\section*{3. Resumen de entregables publicados en el repositorio y nota documental}
 
 {\small
-\noindent\textbf{Archivos autorizados incluidos en \texttt{TA-IND-02/} (y \texttt{MANIFIESTO.md} en raíz):}
 \begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
-    \item \texttt{main.tex}, \texttt{main.pdf} (\textit{versión pública parcial} en \texttt{IEEEtran}, 7 páginas: fundamentación conceptual, dominio, 20 requisitos, MoSCoW y diseño metodológico) y \texttt{referencias.bib} (5 fuentes verificadas).
-    \item \texttt{datos/requisitos.csv} (12 funcionales y 8 de calidad cuantificados), \texttt{datos/moscow.csv} (13~\textit{Must} = 83/144~h = 57,64\,\% $\le 60\%$ sobre el catálogo completo; 64,84\,\% excluyendo \textit{Won't}) y plantillas vacías de \texttt{kano\_*.csv}, \texttt{votacion\_*.csv} y \texttt{spearman.csv}.
-    \item Instrumentos en blanco en \texttt{instrumentos/} (\texttt{.tex} y \texttt{.pdf}): cuestionario Kano, votación ponderada y consentimiento informado, junto con \texttt{README.md}, \texttt{entrega\_SGA} y \texttt{MANIFIESTO.md} (solo evidencias complementarias autorizadas de preparación de instrumentos, sin \texttt{E01}).
+    \item \textbf{Informe IEEE (\texttt{main.tex}, \texttt{main.pdf}, 9 páginas) y \texttt{referencias.bib}:} 20 requisitos, MoSCoW (13~\textit{Must} = 83/144~h = 57,64\,\% $\le 60\%$ sobre catálogo completo; 64,84\,\% sin \textit{Won't}; 81,37\,\% en Alternativa~C), Kano ($n=5$, 40 pares, criterio adoptado $M>O>A>I$ con empates \texttt{C01}/\texttt{C02}), votación ($n=3$, 300~pts), Spearman ($\rho = 0{,}2467$, $p \approx 0{,}2944$) y propuesta V1 Alternativa~C (16 reqs, 102~h, 87,67\,\% de votos).
+    \item \textbf{Datos anonimizados, figuras e instrumentos:} CSV de requisitos, MoSCoW, Kano, votación, Spearman, comparación y \texttt{participantes.csv} (\texttt{AB-01}--\texttt{AB-05}, \texttt{BA-01}--\texttt{BA-03}, sin \texttt{E01}/\texttt{P01}); 3 gráficos vectoriales en \texttt{img/}; plantillas en blanco en \texttt{instrumentos/}; \texttt{README.md} y \texttt{MANIFIESTO.md} con 44 huellas SHA-256.
+    \item \textbf{Custodia privada y modalidad de consentimiento:} respaldos originales en Google Drive institucional con acceso general restringido (enlace en \texttt{MANIFIESTO.md}, sin datos personales en GitHub). Los ocho participantes autorizaron verbalmente el uso académico y publicación anonimizada según confirmación del estudiante, sin nombres ni firmas; no se dispone de confirmación docente sobre la aceptación de esta modalidad.
 \end{itemize}
-
-\vspace{0.12cm}
-\noindent\textbf{Declaración transparente:} los resultados provisionales de campo (Kano, votación ponderada, Spearman, gráficos y propuesta de primera versión) permanecen fuera del repositorio público mientras no se confirme la acreditación documental de los consentimientos informados, custodiados en Google Drive institucional privado. Este entregable corresponde con exactitud al avance parcial autorizado y no se presenta como cumplimiento completo de las evidencias de campo.
 }
 
 \end{document}

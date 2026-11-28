@@ -1,15 +1,17 @@
 \documentclass[conference,10pt]{IEEEtran}
 
 % ==============================================================================
-% VERSIÓN PÚBLICA PARCIAL - PREPARACIÓN DE CIERRE TA-IND-02 (FUERA DEL REPO)
-% Actividad: TA-IND-02 (SGA: TA-TAR-02) - Avances académicos autorizados (Etapas 1-8)
-% AVISO IMPORTANTE: Este documento contiene EXCLUSIVAMENTE los avances académicos
-% autorizados (fundamentación, dominio, 20 requisitos, MoSCoW y diseño metodológico
-% de Kano, votación ponderada, consentimiento informado y Spearman).
-% Declara honestamente que los resultados de campo y la selección definitiva de
-% la primera versión permanecen fuera del repositorio público mientras no se
-% confirme su autorización y respaldo documental. NO presenta el trabajo parcial
-% como cumplimiento completo.
+% VERSIÓN COMPLETA PARA REVISIÓN DE CIERRE - 28 DE NOVIEMBRE DE 2026
+% (PREPARADA EXTERNAMENTE, FUERA DEL REPOSITORIO PÚBLICO)
+% TA-IND-02 (SGA: TA-TAR-02) - Informe técnico completo
+% Dominio N.º 20: Tienda de abarrotes: fiado, proveedores y caja
+% FECHAS OFICIALES PUBLICADAS EN EL SGA:
+%   - Inicio: miércoles 4 de noviembre de 2026, 11:25.
+%   - Vencimiento: sábado 28 de noviembre de 2026, 23:59.
+% AVISO: Según declaración personal del estudiante, los ocho participantes
+% (AB-01..AB-05 y BA-01..BA-03) otorgaron consentimiento verbal sin aportar
+% nombres ni firmas. Esta modalidad no equivale a consentimiento firmado ni
+% documentalmente verificado y permanece pendiente de confirmación docente.
 % ==============================================================================
 
 \usepackage[utf8]{inputenc}
@@ -17,6 +19,7 @@
 \usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
 \usepackage{amsmath}
 \usepackage{amssymb}
+\usepackage{graphicx}
 \usepackage{booktabs}
 \usepackage{tabularx}
 \usepackage{array}
@@ -28,16 +31,15 @@
 \renewcommand{\IEEEkeywordsname}{Palabras clave}
 
 \hypersetup{
-    pdftitle={VERSIÓN PÚBLICA PARCIAL - TA-IND-02: Avances autorizados (sin resultados de campo)},
+    pdftitle={TA-IND-02: Priorización de requisitos para tiendas de abarrotes (Revisión de cierre)},
     pdfauthor={Luis Alberto Paca Pilataza},
-    pdfsubject={Ingeniería de Requerimientos (ISR-401) - Avance parcial autorizado}
+    pdfsubject={Ingeniería de Requerimientos (ISR-401) - Priorización de requisitos}
 }
 
 \begin{document}
 
 \title{Sistema de gestión de fiado, proveedores y caja para tiendas de abarrotes:\\
-Especificación de requisitos, priorización MoSCoW y diseño metodológico\\
-{\large\textit{[VERSIÓN PÚBLICA PARCIAL --- AVANCES AUTORIZADOS; RESULTADOS DE CAMPO PENDIENTES]}}}
+Priorización de requisitos mediante MoSCoW, Kano y votación ponderada}
 
 \author{\IEEEauthorblockN{Luis Alberto Paca Pilataza}
 \IEEEauthorblockA{Facultad de Ciencias de la Computación --- Carrera de Ingeniería de Software\\
@@ -49,46 +51,46 @@ Actividad: TA-IND-02 (SGA: TA-TAR-02) --- Dominio N.\textsuperscript{o}~20: Tien
 \maketitle
 
 \begin{abstract}
-Esta \textbf{versión pública parcial} consolida exclusivamente los avances académicos autorizados de la actividad individual TA-IND-02 (SGA: TA-TAR-02) para el dominio N.\textsuperscript{o}~20 (\textit{Tienda de abarrotes: fiado, proveedores y caja}). El documento integra la fundamentación conceptual de la ingeniería de requisitos y sus técnicas de priorización, la delimitación del dominio con dos actores y diez reglas de negocio, la especificación verificable de 20 requisitos (12 funcionales y 8 de calidad cuantificados), la priorización técnica MoSCoW (13 requisitos \textit{Must}, 83 de 144 horas estimadas, 57,64\,\% $\le$ 60\,\% sobre el catálogo completo; 64,84\,\% excluyendo \textit{Won't}) y el diseño metodológico completo de los instrumentos imprimibles de Kano, votación ponderada de 100 puntos, consentimiento informado institucional y correlación de rangos de Spearman con tratamiento formal de empates. \textbf{Declaración de alcance parcial:} los resultados de aplicación en campo, las tablas empíricas, la correlación calculada y la aprobación definitiva de la primera versión permanecen fuera del repositorio público mientras no se confirme su autorización y respaldo documental; este trabajo parcial no se presenta como cumplimiento completo de la actividad.
+La priorización de requisitos permite seleccionar las capacidades más valiosas de un sistema cuando existen restricciones de tiempo y esfuerzo. Este informe documenta la especificación y priorización de 20 requisitos (12 funcionales y 8 de calidad cuantificados) para una aplicación web orientada a la gestión de fiado, proveedores y caja en tiendas pequeñas de abarrotes (dominio N.\textsuperscript{o}~20), integrando las técnicas MoSCoW, modelo Kano y votación ponderada de 100 puntos. En MoSCoW, los 13 requisitos \textit{Must} acumulan 83 de 144 horas estimadas (57,64\,\% $\le$ 60\,\% sobre el catálogo completo; 64,84\,\% excluyendo \textit{Won't}). Con datos recolectados bajo consentimiento verbal declarado por el estudiante para uso académico y publicación anonimizada (cinco cuestionarios Kano \texttt{AB-01}--\texttt{AB-05} y tres formularios de votación \texttt{BA-01}--\texttt{BA-03}, sin nombres ni firmas y sin confirmación docente sobre la aceptación de esta modalidad), cinco requisitos funcionales (\texttt{RF-02}, \texttt{RF-12}, \texttt{RF-04}, \texttt{RF-10} y \texttt{RF-03}) coinciden en el núcleo superior, mientras \texttt{RF-07} y \texttt{RC-03} divergen al alza frente a MoSCoW. La correlación de Spearman con tratamiento formal de empates resulta positiva débil y no significativa ($\rho = 0{,}2467$, $p \approx 0{,}2944$). Como propuesta de primera versión se adopta la Alternativa~C (16 requisitos, 102~h, 87,67\,\% de cobertura de votos).
 \end{abstract}
 
 \begin{IEEEkeywords}
-ingeniería de requisitos, requisitos funcionales y de calidad, priorización MoSCoW, modelo Kano, votación ponderada, correlación de Spearman.
+ingeniería de requisitos, priorización de requisitos, MoSCoW, modelo Kano, votación ponderada, correlación de Spearman.
 \end{IEEEkeywords}
 
 % ==============================================================================
 \section{Introducción}
 % ==============================================================================
-La ingeniería de requisitos proporciona los fundamentos técnicos para especificar de manera singular, clara, consistente y verificable qué capacidades debe ofrecer un sistema de software \cite{iso29148_2018}. Cuando el conjunto de requisitos supera el esfuerzo disponible para una primera entrega, la priorización resulta indispensable para ordenar decisiones técnicas y de negocio frente a restricciones de tiempo, costo, complejidad y posibles discrepancias entre interesados \cite{alhenawi2024survey,egan2025thp}. Sin embargo, los estudios recientes subrayan que ningún método aislado resuelve simultáneamente los problemas de escala, dependencia técnica y valoración subjetiva \cite{egan2025thp}.
+La ingeniería de requisitos establece las bases técnicas para especificar qué debe cumplir un sistema de software de forma clara, consistente y verificable \cite{iso29148_2018}. Cuando el catálogo de necesidades supera la capacidad disponible para una primera entrega, la priorización de requisitos resulta indispensable para ordenar decisiones técnicas y de negocio frente a restricciones de costo, tiempo y desacuerdo entre partes interesadas \cite{alhenawi2024survey,egan2025thp}. No obstante, ninguna técnica convencional resuelve por sí sola todas las dimensiones de escala, complejidad y divergencia de preferencias \cite{egan2025thp}.
 
-En el marco de la actividad individual TA-IND-02 (código SGA: TA-TAR-02) de la asignatura Ingeniería de Requerimientos (ISR-401), se aborda el dominio N.\textsuperscript{o}~20: \textit{Tienda de abarrotes: fiado, proveedores y caja}. Esta \textbf{versión pública parcial} reúne únicamente los componentes académicos cuya publicación en el repositorio público está autorizada: (i)~fundamentación conceptual; (ii)~descripción del dominio, actores, alcance y reglas de negocio; (iii)~especificación verificable de 20 requisitos; (iv)~priorización técnica MoSCoW y análisis de dependencias; (v)~diseño metodológico e instrumentos imprimibles del modelo Kano y de la votación ponderada; y (vi)~metodología prevista para la correlación de Spearman, el consentimiento informado y la definición de la primera versión. Se declara expresamente que los resultados de campo no se incorporan en esta edición pública parcial mientras siga pendiente su acreditación documental.
+En el marco de la actividad académica individual TA-IND-02 (código SGA: TA-TAR-02) de la asignatura Ingeniería de Requerimientos (ISR-401), se aborda el dominio N.\textsuperscript{o}~20: \textit{Tienda de abarrotes: fiado, proveedores y caja}. Este documento integra: (i)~la fundamentación conceptual; (ii)~la descripción del dominio, actores, alcance y reglas de negocio; (iii)~la especificación verificable de 20 requisitos; (iv)~la priorización técnica MoSCoW; (v)~la aplicación y tabulación del modelo Kano y de la votación ponderada de 100 puntos; (vi)~la comparación crítica y correlación de rangos de Spearman; (vii)~la propuesta de primera versión (Alternativa~C); y (viii)~conclusiones, limitaciones documentales y declaración de uso de inteligencia artificial. Se advierte expresamente que, según confirmación personal del estudiante, los ocho participantes otorgaron consentimiento verbal para uso académico y publicación anonimizada en GitHub sin aportar nombres ni firmas; por ello, los resultados no se respaldan en consentimientos firmados y no se dispone de confirmación del docente sobre la aceptación de esta modalidad.
 
 % ==============================================================================
 \section{Fundamentación conceptual}
 % ==============================================================================
-La ingeniería de requisitos comprende las actividades orientadas a elicitar, analizar, especificar, validar y gestionar las necesidades de un sistema de software. Conforme a la orientación general de la norma ISO/IEC/IEEE 29148:2018, cada requisito debe redactarse como un enunciado singular, claro, consistente, factible y verificable mediante un criterio objetivo que permita comprobar su cumplimiento en una eventual implementación \cite{iso29148_2018}. En una especificación técnica rigurosa se distinguen dos clases complementarias: los \textbf{requisitos funcionales}, que definen las operaciones, servicios y comportamientos que el sistema debe proveer a los actores del dominio, y los \textbf{requisitos de calidad} (o no funcionales), que establecen atributos medibles ---como rendimiento, usabilidad, seguridad, disponibilidad, recuperabilidad e integridad--- cuya verificación requiere umbrales cuantificados y condiciones explícitas de prueba \cite{iso29148_2018}.
+La ingeniería de requisitos constituye la disciplina encargada de elicitar, analizar, especificar, validar y gestionar las necesidades que un sistema de software debe satisfacer. De acuerdo con la orientación general de la norma ISO/IEC/IEEE 29148:2018, los requisitos deben redactarse como enunciados singulares, claros, consistentes, factibles y verificables, acompañados de criterios objetivos que permitan comprobar su cumplimiento en una eventual implementación \cite{iso29148_2018}. Dentro de una especificación técnica se distinguen dos clases complementarias: los \textbf{requisitos funcionales}, que definen las operaciones, servicios y comportamientos que el sistema debe proveer a los actores del dominio, y los \textbf{requisitos de calidad} (o no funcionales), que establecen atributos medibles ---como rendimiento, usabilidad, seguridad, disponibilidad, recuperabilidad e integridad--- cuya verificación exige umbrales cuantificados y condiciones explícitas \cite{iso29148_2018}.
 
-Sobre un catálogo especificado y verificable, la priorización ordena los requisitos para determinar qué implementar en entregas tempranas y qué aplazar \cite{alhenawi2024survey}. Alhenawi \textit{et al.} \cite{alhenawi2024survey} agrupan los métodos de priorización en dos familias: la \textit{priorización relativa} (que asigna posiciones o grupos ordinales implícitos) y la \textit{priorización exacta} (que asigna valores numéricos explícitos). El marco metodológico de TA-IND-02 integra tres técnicas complementarias y un estadístico de concordancia:
+Cuando el esfuerzo necesario para construir todos los requisitos excede la capacidad de una primera entrega, la priorización de requisitos permite ordenar el catálogo para decidir qué capacidades incorporar primero y cuáles aplazar \cite{alhenawi2024survey}. Alhenawi \textit{et al.} \cite{alhenawi2024survey} agrupan los métodos de priorización en dos clases principales según asignen una posición implícita (\textit{priorización relativa}) o un valor numérico explícito (\textit{priorización exacta}). En este trabajo se combinan tres técnicas complementarias y una medida estadística de concordancia:
 
-\begin{itemize}\setlength{\itemsep}{1.5pt}\setlength{\parsep}{0pt}
-    \item \textbf{MoSCoW:} técnica relativa basada en agrupamiento ordinal en cuatro categorías mutuamente excluyentes (\textit{Must}, \textit{Should}, \textit{Could} y \textit{Won't}); ofrece baja complejidad y buena escalabilidad, pero produce empates internos al no discriminar rangos dentro de una misma categoría \cite{alhenawi2024survey}. En esta actividad se acompaña de la regla académica de controlar el esfuerzo acumulado de los requisitos \textit{Must} respecto a un tope del 60\,\%, cuyo análisis de denominadores se detalla en la Sección~\ref{sec:moscow_p}.
-    \item \textbf{Modelo Kano:} clasifica características según su impacto no lineal sobre la satisfacción percibida mediante pares de preguntas funcionales (presencia) y disfuncionales (ausencia) evaluadas sobre cinco opciones estandarizadas, cuyo cruce tabula seis categorías: Básico (\textit{M}), Desempeño (\textit{O}), Atractivo (\textit{A}), Indiferente (\textit{I}), Inverso (\textit{R}) y Cuestionable (\textit{Q}) \cite{barriosipenza2024kano}.
-    \item \textbf{Votación ponderada (método de los 100 puntos):} técnica exacta o de votación acumulativa (\textit{cumulative voting}, CV) sobre escala de razón, de baja complejidad y alta usabilidad para catálogos moderados, en la que cada participante distribuye un presupuesto cerrado de 100 puntos según su importancia percibida \cite{alhenawi2024survey}.
-    \item \textbf{Correlación de rangos de Spearman ($\rho$):} evalúa el grado de asociación monótona entre dos ordenamientos; en presencia de empates, se calcula formalmente como la correlación de Pearson sobre los vectores de rangos promedio (\textit{midranks}), evitando la fórmula simplificada sin corrección \cite{scipy_spearmanr}.
+\begin{itemize}\setlength{\itemsep}{1pt}\setlength{\parsep}{0pt}
+    \item \textbf{MoSCoW:} técnica relativa basada en agrupamiento ordinal que clasifica los requisitos en cuatro categorías mutuamente excluyentes (\textit{Must}, \textit{Should}, \textit{Could} y \textit{Won't}); presenta baja complejidad y alta escalabilidad, pero genera empates internos al no asignar rangos individuales \cite{alhenawi2024survey}. En esta actividad se añade la regla metodológica de restringir el esfuerzo acumulado de los requisitos \textit{Must} a un máximo del 60\,\%, cuyo cumplimiento se analiza en las Secciones~\ref{sec:moscow} y~\ref{sec:propuesta_v1} bajo tres denominadores posibles.
+    \item \textbf{Modelo Kano:} clasifica características según su impacto no lineal en la satisfacción del usuario mediante pares de preguntas funcionales (presencia) y disfuncionales (ausencia) evaluadas sobre cinco opciones estandarizadas, cuyo cruce tabula seis categorías: Básico (\textit{M}), Desempeño (\textit{O}), Atractivo (\textit{A}), Indiferente (\textit{I}), Inverso (\textit{R}) y Cuestionable (\textit{Q}) \cite{barriosipenza2024kano}.
+    \item \textbf{Votación ponderada (método de los 100 puntos):} técnica exacta o de votación acumulativa (\textit{cumulative voting}, CV) sobre escala de razón, de baja complejidad y alta usabilidad, donde cada participante reparte un presupuesto fijo de 100 puntos entre los requisitos según su importancia percibida \cite{alhenawi2024survey}.
+    \item \textbf{Correlación de rangos de Spearman ($\rho$):} evalúa la asociación monótona entre dos ordenamientos; en presencia de empates, se calcula formalmente como la correlación de Pearson sobre los vectores de rangos promedio (\textit{midranks}), evitando la fórmula simplificada sin corrección \cite{scipy_spearmanr}.
 \end{itemize}
 
 % ==============================================================================
 \section{Descripción del dominio}
 % ==============================================================================
-El sistema propuesto corresponde a una aplicación web orientada a la gestión operativa de una tienda pequeña de abarrotes (dominio N.\textsuperscript{o}~20), operando en dólares estadounidenses (USD) mediante tres módulos integrados: \textit{fiado}, \textit{proveedores} y \textit{caja}. Todas las definiciones de actores, alcance y reglas de negocio constituyen una propuesta académica independiente elaborada para fines de especificación y priorización, sin atribuirse a validaciones empíricas ni a registros privados sin autorización de publicación.
+El sistema propuesto corresponde a una aplicación web orientada a la gestión operativa de una tienda pequeña de abarrotes (dominio N.\textsuperscript{o}~20), con operación en dólares estadounidenses (USD) y organizada en tres módulos: \textit{fiado}, \textit{proveedores} y \textit{caja}. Las decisiones de alcance, actores y reglas de negocio que se describen a continuación constituyen una propuesta académica para fines de especificación y priorización, sin atribuirse a validaciones empíricas previas ni a la entrevista exploratoria inicial mantenida en custodia privada.
 
-\subsection{Actores y alcance académico propuesto}
-La operación se distribuye entre dos actores principales con responsabilidades diferenciadas (Tabla~\ref{tab:actores_p}): el \textbf{propietario} y el \textbf{vendedor}. La Tabla~\ref{tab:alcance_p} delimita lo incluido y lo excluido en el alcance inicial del sistema.
+\subsection{Contexto, actores y alcance del sistema}
+La operación se distribuye entre dos actores principales con responsabilidades diferenciadas (Tabla~\ref{tab:actores}): el \textbf{propietario} (gestión administrativa y de proveedores) y el \textbf{vendedor} (atención al cliente, fiado y caja). La Tabla~\ref{tab:alcance} delimita las capacidades incluidas y excluidas de la propuesta inicial, contemplando códigos internos únicos para clientes y proveedores, una sola sesión de caja activa simultáneamente e información básica de productos, dejando fuera el inventario avanzado, la facturación electrónica y las integraciones externas.
 
 \begin{table*}[htbp]
 \centering
 \caption{Actores propuestos del sistema (fuente: propuesta académica del dominio N.\textsuperscript{o}~20)}
-\label{tab:actores_p}
+\label{tab:actores}
 \scriptsize
 \renewcommand{\arraystretch}{1.08}
 \setlength{\tabcolsep}{4pt}
@@ -105,7 +107,7 @@ Vendedor & Atención al cliente y caja & Registra clientes, compras a crédito y
 \begin{table*}[htbp]
 \centering
 \caption{Alcance académico propuesto del sistema}
-\label{tab:alcance_p}
+\label{tab:alcance}
 \scriptsize
 \renewcommand{\arraystretch}{1.08}
 \setlength{\tabcolsep}{4pt}
@@ -121,16 +123,16 @@ Datos y moneda & Información básica de productos para compras y ventas; cálcu
 \end{tabularx}
 \end{table*}
 
-\subsection{Reglas de negocio transversales y cierre de caja}
-Con el fin de asegurar coherencia contable entre fiado, proveedores y caja sin crear requisitos redundantes, se formulan diez reglas de negocio transversales (Tabla~\ref{tab:rn_p}). El cierre y cuadre diario de una sesión de caja activa (\texttt{RF-12}) se expresa mediante~\eqref{eq:eesp_p} y~\eqref{eq:dif_p}:
+\subsection{Reglas de negocio transversales y fórmula de cierre de caja}
+Para garantizar consistencia contable y operativa sin añadir requisitos adicionales, se establecen diez reglas de negocio transversales (Tabla~\ref{tab:reglas_negocio}). El cierre y cuadre diario de una sesión de caja activa (\texttt{RF-12}) se rige por las ecuaciones~\eqref{eq:efectivo_esperado} y~\eqref{eq:diferencia_caja}:
 \begin{multline}
-\label{eq:eesp_p}
+\label{eq:efectivo_esperado}
 E_{\text{esp}} = F_{\text{ini}} + V_{\text{ef}} + A_{\text{ef}} + I_{\text{otr}} \\
 - C_{\text{caja}} - P_{\text{prov}} - E_{\text{otr}}
 \end{multline}
-donde $E_{\text{esp}}$ es el efectivo esperado, $F_{\text{ini}}$ el fondo inicial, $V_{\text{ef}}$ las ventas en efectivo, $A_{\text{ef}}$ los abonos en efectivo, $I_{\text{otr}}$ los ingresos adicionales, $C_{\text{caja}}$ las compras al contado pagadas desde caja, $P_{\text{prov}}$ los pagos a proveedores realizados desde caja y $E_{\text{otr}}$ los demás egresos. La diferencia de cuadre es:
+donde $E_{\text{esp}}$ es el efectivo esperado, $F_{\text{ini}}$ el fondo inicial, $V_{\text{ef}}$ ventas en efectivo, $A_{\text{ef}}$ abonos en efectivo, $I_{\text{otr}}$ otros ingresos, $C_{\text{caja}}$ compras al contado pagadas desde caja, $P_{\text{prov}}$ pagos a proveedores desde caja y $E_{\text{otr}}$ otros egresos. La diferencia de cuadre es:
 \begin{equation}
-\label{eq:dif_p}
+\label{eq:diferencia_caja}
 D = E_{\text{cont}} - E_{\text{esp}}
 \end{equation}
 donde $E_{\text{cont}}$ es el efectivo contado físicamente: $D > 0$ indica \textit{sobrante}, $D < 0$ \textit{faltante} y $D = 0$ \textit{cuadre exacto}.
@@ -138,7 +140,7 @@ donde $E_{\text{cont}}$ es el efectivo contado físicamente: $D > 0$ indica \tex
 \begin{table*}[htbp]
 \centering
 \caption{Reglas de negocio transversales (propuesta académica del dominio N.\textsuperscript{o}~20)}
-\label{tab:rn_p}
+\label{tab:reglas_negocio}
 \scriptsize
 \renewcommand{\arraystretch}{1.06}
 \setlength{\tabcolsep}{3.5pt}
@@ -158,15 +160,15 @@ RN-05 & Los abonos y pagos no podrán superar deudas pendientes. & RN-10 & Opera
 % ==============================================================================
 \section{Especificación de requisitos}
 % ==============================================================================
-Se especifican 20 requisitos individuales trazables exactamente a \path{datos/requisitos.csv}: 12 requisitos funcionales (\texttt{RF-01} a \texttt{RF-12}) distribuidos equitativamente entre los tres módulos, y 8 requisitos de calidad cuantificados transversales (\texttt{RC-01} a \texttt{RC-08}). Todos los valores monetarios y escenarios de prueba constituyen criterios hipotéticos de verificación y no representan pruebas ejecutadas ni mediciones experimentales.
+Se especifican 20 requisitos individuales correspondientes a una propuesta académica del dominio N.\textsuperscript{o}~20: 12 requisitos funcionales (\texttt{RF-01} a \texttt{RF-12}) distribuidos equitativamente entre Fiado, Proveedores y Caja, y 8 requisitos de calidad cuantificados transversales (\texttt{RC-01} a \texttt{RC-08}), con correspondencia exacta con \path{datos/requisitos.csv}. Todos los ejemplos monetarios y escenarios descritos constituyen criterios hipotéticos de verificación y no representan pruebas ejecutadas ni métricas validadas con usuarios reales.
 
 \subsection{Requisitos funcionales}
-Las Tablas~\ref{tab:rf1_p} y~\ref{tab:rf2_p} recogen los 12 requisitos funcionales y sus criterios objetivos de verificación.
+Las Tablas~\ref{tab:rf_parte1} y~\ref{tab:rf_parte2} presentan íntegros los 12 requisitos funcionales y sus criterios objetivos de verificación.
 
 \begin{table*}[htbp]
 \centering
-\caption{Requisitos funcionales --- Fiado y Proveedores (\texttt{RF-01} a \texttt{RF-06}; \texttt{datos/requisitos.csv})}
-\label{tab:rf1_p}
+\caption{Requisitos funcionales --- Fiado y Proveedores (\texttt{RF-01} a \texttt{RF-06}). Fuente de todos los registros: propuesta académica del dominio N.\textsuperscript{o}~20 (\texttt{datos/requisitos.csv})}
+\label{tab:rf_parte1}
 \scriptsize
 \renewcommand{\arraystretch}{1.04}
 \setlength{\tabcolsep}{3.5pt}
@@ -175,15 +177,15 @@ Las Tablas~\ref{tab:rf1_p} y~\ref{tab:rf2_p} recogen los 12 requisitos funcional
 \textbf{ID} & \textbf{Módulo} & \textbf{Descripción del requisito} & \textbf{Criterio de verificación} \\
 \midrule
 RF-01 & Fiado & El sistema deberá permitir al vendedor registrar clientes mediante un código interno único y su nombre, considerando el teléfono como dato opcional y rechazando códigos previamente registrados. & Registrar un cliente sin número telefónico y comprobar que se almacene correctamente. Intentar registrar otro cliente con el mismo código y verificar que el sistema rechace el registro. \\
-\addlinespace[0.14em]
+\addlinespace[0.15em]
 RF-02 & Fiado & El sistema deberá permitir al vendedor registrar compras a crédito asociadas a un cliente previamente registrado, incluyendo la fecha, los productos, las cantidades, los precios unitarios y el total calculado, sin incrementar el efectivo disponible en caja. & Registrar una compra a crédito de \$20 y comprobar que el saldo pendiente del cliente aumente en \$20, mientras que el efectivo disponible en caja permanezca sin cambios. \\
-\addlinespace[0.14em]
+\addlinespace[0.15em]
 RF-03 & Fiado & El sistema deberá permitir al vendedor registrar abonos sobre el saldo pendiente de un cliente, identificando la fecha, el monto y el medio de pago, siempre que el monto sea positivo y no supere la deuda pendiente. El abono deberá disminuir el saldo adeudado y, cuando sea en efectivo, registrarse una sola vez como ingreso de la caja activa. & Registrar un abono en efectivo de \$15 para un cliente con una deuda de \$50 y comprobar que su saldo disminuya a \$35 y que la caja aumente en \$15 una sola vez. Verificar que se rechacen abonos iguales a cero, negativos o superiores al saldo pendiente. \\
-\addlinespace[0.14em]
+\addlinespace[0.15em]
 RF-04 & Fiado & El sistema deberá permitir al vendedor consultar el estado de cuenta de un cliente, mostrando su saldo pendiente actual y el historial completo de compras a crédito y abonos, ordenados cronológicamente por fecha. & Consultar el estado de cuenta de un cliente con compras a crédito acumuladas de \$50 y abonos de \$15, verificando que se muestre un saldo pendiente de \$35 y que los movimientos aparezcan ordenados cronológicamente. \\
-\addlinespace[0.14em]
+\addlinespace[0.15em]
 RF-05 & Prov. & El sistema deberá permitir al propietario registrar proveedores mediante un código interno único, el nombre del proveedor y su información de contacto, considerando el RUC como dato opcional y rechazando códigos previamente registrados. & Registrar un proveedor sin RUC y comprobar que se almacene correctamente. Intentar registrar otro proveedor con el mismo código y verificar que el sistema rechace el registro. \\
-\addlinespace[0.14em]
+\addlinespace[0.15em]
 RF-06 & Prov. & El sistema deberá permitir al propietario registrar compras de mercadería asociadas a un proveedor previamente registrado, incluyendo la fecha, los productos, las cantidades, los costos unitarios, el total calculado, la condición de pago y el origen del dinero cuando corresponda. Para las compras a crédito será obligatorio registrar la fecha de vencimiento. Las compras al contado pagadas con efectivo de caja deberán descontarse una sola vez de la caja activa. & Registrar una compra a crédito de \$100 y comprobar que se genere una obligación por dicho valor sin afectar el efectivo disponible. Registrar una compra al contado de \$30 pagada desde la caja activa y verificar que el efectivo disminuya en \$30 sin generar una deuda pendiente. \\
 \bottomrule
 \end{tabularx}
@@ -191,8 +193,8 @@ RF-06 & Prov. & El sistema deberá permitir al propietario registrar compras de 
 
 \begin{table*}[htbp]
 \centering
-\caption{Requisitos funcionales --- Proveedores y Caja (\texttt{RF-07} a \texttt{RF-12}; \texttt{datos/requisitos.csv})}
-\label{tab:rf2_p}
+\caption{Requisitos funcionales --- Proveedores y Caja (\texttt{RF-07} a \texttt{RF-12}). Fuente de todos los registros: propuesta académica del dominio N.\textsuperscript{o}~20 (\texttt{datos/requisitos.csv})}
+\label{tab:rf_parte2}
 \scriptsize
 \renewcommand{\arraystretch}{1.04}
 \setlength{\tabcolsep}{3.5pt}
@@ -201,27 +203,27 @@ RF-06 & Prov. & El sistema deberá permitir al propietario registrar compras de 
 \textbf{ID} & \textbf{Módulo} & \textbf{Descripción del requisito} & \textbf{Criterio de verificación} \\
 \midrule
 RF-07 & Prov. & El sistema deberá permitir al propietario consultar las obligaciones pendientes con los proveedores, mostrando el saldo adeudado a cada proveedor, las fechas de vencimiento de las deudas y su estado de vencimiento. & Consultar un proveedor con dos obligaciones pendientes de \$100 y \$50, comprobando que el saldo total sea de \$150 y que cada obligación se identifique correctamente como vencida o pendiente de vencimiento según la fecha de consulta. \\
-\addlinespace[0.14em]
+\addlinespace[0.15em]
 RF-08 & Prov. & El sistema deberá permitir al propietario registrar pagos parciales o totales asociados a una obligación pendiente de un proveedor, identificando la fecha, el monto y el origen del dinero. El monto deberá ser positivo y no superar el saldo de la obligación. Cada pago deberá disminuir la deuda correspondiente y, cuando se realice con efectivo de caja, descontarse una sola vez de la caja activa. & Registrar un pago parcial de \$40 desde la caja activa para una obligación de \$100 y comprobar que la deuda disminuya a \$60 y el efectivo disponible se reduzca en \$40 una sola vez. Verificar que se rechacen pagos iguales a cero, negativos o superiores al saldo pendiente. \\
-\addlinespace[0.14em]
+\addlinespace[0.15em]
 RF-09 & Caja & El sistema deberá permitir al vendedor realizar la apertura de caja registrando el usuario responsable, la fecha, la hora y el fondo inicial, cuyo valor deberá ser mayor o igual a cero. El sistema deberá rechazar una nueva apertura cuando exista una caja activa. & Realizar una apertura de caja con un fondo inicial de \$50 y comprobar que se registre correctamente. Intentar realizar una segunda apertura simultánea y verificar que sea rechazada. Comprobar también que no se permitan fondos iniciales negativos. \\
-\addlinespace[0.14em]
+\addlinespace[0.15em]
 RF-10 & Caja & El sistema deberá permitir al vendedor registrar ventas al contado durante una sesión de caja activa, incluyendo la fecha, los productos, las cantidades, los precios unitarios, el total calculado automáticamente y el medio de pago. Las ventas en efectivo deberán incrementar el saldo de caja una sola vez, evitando registros duplicados por reenvío de la misma transacción. & Registrar una venta en efectivo de tres unidades de un producto con precio unitario de \$5 y comprobar que el total sea de \$15 y que el saldo de caja aumente en dicho valor. Reenviar la misma transacción y verificar que no se registre nuevamente. Comprobar que una venta pagada mediante transferencia no incremente el efectivo físico de caja. \\
-\addlinespace[0.14em]
+\addlinespace[0.15em]
 RF-11 & Caja & El sistema deberá permitir al vendedor registrar movimientos adicionales de efectivo durante una sesión de caja activa, clasificándolos como ingresos adicionales, gastos operativos o retiros, e incluyendo la fecha, el motivo y un monto positivo. Se deberán excluir de este registro las operaciones de fiado y proveedores que ya hayan sido contabilizadas automáticamente. & Registrar un ingreso adicional de \$20 y un gasto operativo de \$5, comprobando que el efectivo disponible aumente en \$15. Verificar que se rechacen movimientos con montos iguales a cero o negativos y que no se dupliquen movimientos previamente contabilizados. \\
-\addlinespace[0.14em]
+\addlinespace[0.15em]
 RF-12 & Caja & El sistema deberá permitir al vendedor realizar el cierre de una caja activa mediante el cálculo del efectivo esperado, considerando el fondo inicial, las ventas en efectivo, los abonos recibidos en efectivo, los ingresos adicionales, las compras al contado pagadas desde caja, los pagos a proveedores realizados desde caja y los demás egresos. El sistema deberá comparar el efectivo esperado con el efectivo contado, registrar la diferencia como sobrante, faltante o cuadre exacto y finalizar la sesión de caja. & Realizar el cierre de una caja cuyo efectivo esperado sea de \$200 y cuyo efectivo contado sea de \$195, comprobando que se registre un faltante de \$5 y que la sesión de caja cambie a estado cerrado. Verificar igualmente los casos de sobrante y cuadre exacto. \\
 \bottomrule
 \end{tabularx}
 \end{table*}
 
 \subsection{Requisitos de calidad cuantificados}
-La Tabla~\ref{tab:rc_p} presenta los 8 requisitos de calidad cuantificados y la Tabla~\ref{tab:rc_just_p} resume las justificaciones preliminares de sus umbrales. El horario comercial propuesto de 08:00 a 20:00 en \texttt{RC-05} constituye una condición académica de referencia.
+La Tabla~\ref{tab:rc_todos} detalla los 8 requisitos de calidad transversales, y la Tabla~\ref{tab:rc_justificaciones} sintetiza las justificaciones académicas preliminares de sus umbrales. El horario comercial de 08:00 a 20:00 definido en \texttt{RC-05} constituye una condición académica propuesta y no un horario confirmado por participantes reales.
 
 \begin{table*}[htbp]
 \centering
-\caption{Requisitos de calidad cuantificados (\texttt{RC-01} a \texttt{RC-08}; \texttt{datos/requisitos.csv})}
-\label{tab:rc_p}
+\caption{Requisitos de calidad cuantificados (\texttt{RC-01} a \texttt{RC-08}). Fuente: propuesta académica del dominio N.\textsuperscript{o}~20 (\texttt{datos/requisitos.csv})}
+\label{tab:rc_todos}
 \scriptsize
 \renewcommand{\arraystretch}{1.04}
 \setlength{\tabcolsep}{3.5pt}
@@ -251,7 +253,7 @@ RC-08 & Integridad monetaria & El sistema deberá realizar los cálculos monetar
 \begin{table}[htbp]
 \centering
 \caption{Justificaciones preliminares de umbrales de calidad}
-\label{tab:rc_just_p}
+\label{tab:rc_justificaciones}
 \scriptsize
 \renewcommand{\arraystretch}{1.04}
 \setlength{\tabcolsep}{3pt}
@@ -273,15 +275,15 @@ RC-08 & Evitar discrepancias aritméticas y errores acumulados en saldos. \\
 
 % ==============================================================================
 \section{Priorización mediante MoSCoW}
-\label{sec:moscow_p}
+\label{sec:moscow}
 % ==============================================================================
 \subsection{Criterios de clasificación y estimación de esfuerzo}
-La clasificación MoSCoW agrupa los 20 requisitos en cuatro categorías ordinales (\textbf{M}: \textit{Must}, \textbf{S}: \textit{Should}, \textbf{C}: \textit{Could} y \textbf{W}: \textit{Won't}) \cite{alhenawi2024survey}. Las horas registradas en la Tabla~\ref{tab:moscow_p} corresponden a una estimación académica preliminar de esfuerzo activo de implementación y verificación (aprobada por el estudiante, sin representar mediciones experimentales ni tiempo calendario de observación) en correspondencia exacta con \path{datos/moscow.csv}.
+La clasificación MoSCoW ordena los 20 requisitos en cuatro grupos ordinales (\textbf{M}: \textit{Must}, \textbf{S}: \textit{Should}, \textbf{C}: \textit{Could} y \textbf{W}: \textit{Won't}) \cite{alhenawi2024survey}, aplicando además la regla metodológica que restringe el esfuerzo acumulado de los requisitos \textit{Must} a un máximo del 60\,\%. Las horas registradas en la Tabla~\ref{tab:moscow_matriz} constituyen una estimación académica preliminar del esfuerzo activo de implementación y verificación (complejidad de interfaces, persistencia, validaciones, integración entre módulos y pruebas de aceptación), revisada y aprobada por el estudiante. Estas horas no corresponden a mediciones experimentales ni a tiempo calendario de observación prolongada (como el mes de monitoreo en \texttt{RC-05} o los siete días de \texttt{RC-07}), ni se alteraron artificialmente para cumplir el tope del 60\,\%.
 
 \begin{table*}[htbp]
 \centering
-\caption{Matriz de priorización MoSCoW para los 20 requisitos (\texttt{datos/moscow.csv})}
-\label{tab:moscow_p}
+\caption{Matriz de priorización MoSCoW para los 20 requisitos (M: Must; S: Should; C: Could; W: Won't; \texttt{datos/moscow.csv})}
+\label{tab:moscow_matriz}
 \scriptsize
 \renewcommand{\arraystretch}{1.02}
 \setlength{\tabcolsep}{3.5pt}
@@ -313,22 +315,20 @@ RC-08 & M & 6 & La exactitud monetaria es indispensable para evitar errores en d
 \end{tabularx}
 \end{table*}
 
-\subsection{Resumen cuantitativo, análisis del límite Must y dependencias}
-La Tabla~\ref{tab:moscow_res_p} resume los totales por categoría. El porcentaje de esfuerzo \textit{Must} respecto al esfuerzo total estimado de los 20 requisitos evaluados se verifica mediante~\eqref{eq:must_p}:
+\subsection{Resumen por categorías, verificación del límite Must y coherencia}
+La Tabla~\ref{tab:moscow_resumen} resume los resultados calculados directamente desde \path{datos/moscow.csv}. El porcentaje de esfuerzo \textit{Must} respecto al esfuerzo total estimado de los 20 requisitos evaluados se verifica mediante~\eqref{eq:porcentaje_must}:
 \begin{equation}
-\label{eq:must_p}
+\label{eq:porcentaje_must}
 \%\text{Must} = \frac{E_{\text{Must}}}{E_{\text{total}}} \times 100 = \frac{83}{144} \times 100 \approx 57{,}64\% \le 60\%
 \end{equation}
-Se deja constancia transparente de que el cumplimiento del límite del 60\,\% se obtiene bajo la interpretación del esfuerzo total de los 20 requisitos evaluados (144~h). Si se excluyera del denominador el requisito \textit{Won't} (\texttt{RC-05}, 16~h), la proporción ascendería a $83/128 \approx 64{,}84\%$; asimismo, cualquier recorte posterior para la primera versión deberá reportar de manera explícita la razón \textit{Must} sobre su propio esfuerzo sin alterar las horas ni categorías aprobadas.
-
-En coherencia de dependencias técnicas: \texttt{RF-01} habilita \texttt{RF-02}, \texttt{RF-03} y \texttt{RF-04}; \texttt{RF-05} habilita \texttt{RF-06} y \texttt{RF-08} (que debe permitir seleccionar obligaciones individuales aun si \texttt{RF-07} se aplazara); \texttt{RF-09} habilita \texttt{RF-10}, \texttt{RF-11} y \texttt{RF-12}; el diferimiento de \texttt{RC-01}--\texttt{RC-05} y \texttt{RC-07} atañe a sus umbrales cuantificados o mecanismos automatizados; y \texttt{RC-06} (recuperabilidad $\le 30$~min sin pérdida de transacciones confirmadas) junto con \texttt{RC-08} (exactitud monetaria decimal de \$0,00) se mantienen en \textit{Must}.
+Aunque por cantidad de ítems los 13 requisitos \textit{Must} representan el 65,00\,\% del catálogo, por esfuerzo estimado representan el 57,64\,\%, cumpliendo el límite del 60\,\% bajo la interpretación del esfuerzo total de los 20 requisitos evaluados (144~h). A fin de ofrecer transparencia metodológica, se documentan también dos denominadores alternativos sin alterar horas ni categorías: excluyendo el requisito \textit{Won't} (\texttt{RC-05}, 16~h), la razón es $83/128 \approx 64{,}84\%$; y sobre la primera versión propuesta en la Sección~\ref{sec:propuesta_v1} (Alternativa~C, 102~h), la razón es $83/102 \approx 81{,}37\%$. En coherencia de dependencias: \texttt{RF-08} (\textit{Must}) deberá permitir seleccionar obligaciones individuales aun si \texttt{RF-07} (\textit{Should}) se aplazara; el diferimiento de \texttt{RC-01}, \texttt{RC-02}, \texttt{RC-03}, \texttt{RC-04}, \texttt{RC-05} o \texttt{RC-07} aplica a sus umbrales cuantificados o mecanismos automatizados específicos, mientras \texttt{RC-06} (recuperabilidad $\le 30$~min sin pérdida de transacciones confirmadas) y \texttt{RC-08} (exactitud monetaria decimal con diferencia de \$0,00) permanecen en \textit{Must}.
 
 \begin{table}[htbp]
 \centering
 \caption{Resumen cuantitativo de la priorización MoSCoW}
-\label{tab:moscow_res_p}
+\label{tab:moscow_resumen}
 \scriptsize
-\renewcommand{\arraystretch}{1.06}
+\renewcommand{\arraystretch}{1.08}
 \setlength{\tabcolsep}{4.5pt}
 \begin{tabular}{lrrrr}
 \toprule
@@ -345,43 +345,17 @@ Won't (W)   &  1 &  5,00\,\% &  16 &  11,11\,\% \\
 \end{table}
 
 % ==============================================================================
-\section{Diseño metodológico del modelo Kano}
+\section{Aplicación del modelo Kano}
 % ==============================================================================
-\subsection{Características seleccionadas y diseño del instrumento}
-Se seleccionaron ocho características trazables a \path{datos/requisitos.csv} (\texttt{C01}--\texttt{C08}, Tabla~\ref{tab:kano_car_p}) y se elaboró el instrumento impreso A4 en \path{instrumentos/cuestionario_kano.pdf} con 16 preguntas pareadas (ocho funcionales y ocho disfuncionales), empleando exclusivamente las cinco opciones estándar Kano: (1)~\textit{Me gusta que sea así}; (2)~\textit{Espero que sea así}; (3)~\textit{Me resulta indiferente}; (4)~\textit{Puedo aceptarlo así}; y (5)~\textit{Me disgusta que sea así}, omitiendo categorías MoSCoW o Kano para evitar sesgos \cite{barriosipenza2024kano}.
+\subsection{Características evaluadas, instrumento y matriz de evaluación}
+Se seleccionaron ocho características trazables a \path{datos/requisitos.csv} (\texttt{C01}--\texttt{C08}, Tabla~\ref{tab:kano_resultados}) y se diseñó el instrumento impreso A4 (\path{instrumentos/cuestionario_kano.pdf}) con 16 preguntas pareadas (8 funcionales y 8 disfuncionales), empleando exclusivamente las cinco opciones estándar Kano: (1)~\textit{Me gusta que sea así}; (2)~\textit{Espero que sea así}; (3)~\textit{Me resulta indiferente}; (4)~\textit{Puedo aceptarlo así}; y (5)~\textit{Me disgusta que sea así}, sin mostrar prioridades MoSCoW ni categorías Kano \cite{barriosipenza2024kano}. La Tabla~\ref{tab:kano_matriz} presenta la matriz de evaluación aplicada a cada par de respuestas.
 
 \begin{table}[htbp]
 \centering
-\caption{Características seleccionadas para el cuestionario Kano y trazabilidad a requisitos}
-\label{tab:kano_car_p}
+\caption{Matriz metodológica de evaluación del modelo Kano (Filas: funcional; Columnas: disfuncional)}
+\label{tab:kano_matriz}
 \scriptsize
-\renewcommand{\arraystretch}{1.05}
-\setlength{\tabcolsep}{3.5pt}
-\begin{tabularx}{\columnwidth}{>{\centering\arraybackslash}p{0.6cm} >{\centering\arraybackslash}p{0.9cm} >{\raggedright\arraybackslash}X}
-\toprule
-\textbf{ID} & \textbf{Req.} & \textbf{Descripción de la característica evaluada} \\
-\midrule
-C01 & RF-02 & Registro digital de compras a fiado. \\
-C02 & RF-03 & Registro de abonos de clientes. \\
-C03 & RF-04 & Consulta del estado de cuenta de clientes. \\
-C04 & RF-07 & Consulta de deudas y vencimientos de proveedores. \\
-C05 & RF-10 & Registro detallado de ventas al contado. \\
-C06 & RF-12 & Cierre y cuadre de caja. \\
-C07 & RC-03 & Facilidad y rapidez para registrar ventas ($\le 60$~s). \\
-C08 & RC-07 & Copias de seguridad automáticas cada 24 horas. \\
-\bottomrule
-\end{tabularx}
-\end{table}
-
-\subsection{Matriz de evaluación, criterio de desempate y estado}
-Cada par de respuestas se evalúa mediante la matriz estándar Kano de la Tabla~\ref{tab:kano_mat_p} \cite{barriosipenza2024kano}. En caso de empate exacto de frecuencias máximas en el conteo consolidado, el estudiante adopta el criterio metodológico $M > O > A > I$ (declarando explícitamente que no se presenta como regla universal ni atribuida al texto consultado de \cite{barriosipenza2024kano}, y manteniendo visibles los empates exactos). Los 12 requisitos no incluidos en el cuestionario deberán conservar la etiqueta \textit{No evaluado} (nunca \textit{Indiferente}).
-
-\begin{table}[htbp]
-\centering
-\caption{Matriz de evaluación del modelo Kano (Filas: funcional; Columnas: disfuncional)}
-\label{tab:kano_mat_p}
-\scriptsize
-\renewcommand{\arraystretch}{1.05}
+\renewcommand{\arraystretch}{1.06}
 \setlength{\tabcolsep}{5.5pt}
 \begin{tabular}{lccccc}
 \toprule
@@ -398,54 +372,228 @@ Cada par de respuestas se evalúa mediante la matriz estándar Kano de la Tabla~
 \parbox{\columnwidth}{\scriptsize\textit{Categorías:} \textbf{M}: Básico; \textbf{O}: Desempeño; \textbf{A}: Atractivo; \textbf{I}: Indiferente; \textbf{R}: Inverso; \textbf{Q}: Cuestionable \cite{barriosipenza2024kano}.}
 \end{table}
 
-\textbf{Estado de resultados Kano:} en esta versión pública parcial no se publican tabulaciones ni frecuencias de campo mientras permanezca pendiente la acreditación documental de los consentimientos informados.
+\subsection{Resultados provisionales del modelo Kano}
+Se transcribieron cinco cuestionarios identificados con los códigos \texttt{AB-01} (propietario), \texttt{AB-02} (vendedor), \texttt{AB-03} (propietario), \texttt{AB-04} (vendedor) y \texttt{AB-05} (encargado de caja), sumando 40 pares (80 respuestas individuales legibles, sin omisiones, con cero casos \textit{R} y cero casos \textit{Q}). \textbf{Modalidad de consentimiento:} según declaración personal del estudiante, los cinco participantes autorizaron verbalmente el uso académico de sus respuestas sin proporcionar nombres ni firmas; los formularios adjuntos no constituyen consentimientos firmados ni documentalmente verificados y la aceptación de esta modalidad queda pendiente de confirmación docente (Sección~\ref{sec:conclusiones}).
+
+La Tabla~\ref{tab:kano_resultados} y la Fig.~\ref{fig:kano_dist} consolidan las frecuencias de las ocho características evaluadas. Los 12 requisitos restantes no fueron evaluados con Kano y permanecen explícitamente como \textit{No evaluado} (nunca como indiferentes).
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados provisionales consolidados del modelo Kano ($n = 5$: \texttt{AB-01}--\texttt{AB-05})}
+\label{tab:kano_resultados}
+\scriptsize
+\renewcommand{\arraystretch}{1.06}
+\setlength{\tabcolsep}{3.0pt}
+\begin{tabular}{>{\centering\arraybackslash}p{0.6cm} >{\centering\arraybackslash}p{0.85cm} rrrrrr >{\centering\arraybackslash}p{0.9cm}}
+\toprule
+\textbf{ID} & \textbf{Req.} & \textbf{M} & \textbf{O} & \textbf{A} & \textbf{I} & \textbf{R} & \textbf{Q} & \textbf{Final} \\
+\midrule
+C01 & RF-02 & 1 & 2 & 2 & 0 & 0 & 0 & O* \\
+C02 & RF-03 & 1 & 2 & 2 & 0 & 0 & 0 & O* \\
+C03 & RF-04 & 0 & 4 & 1 & 0 & 0 & 0 & O  \\
+C04 & RF-07 & 0 & 2 & 0 & 3 & 0 & 0 & I  \\
+C05 & RF-10 & 2 & 3 & 0 & 0 & 0 & 0 & O  \\
+C06 & RF-12 & 2 & 3 & 0 & 0 & 0 & 0 & O  \\
+C07 & RC-03 & 0 & 4 & 1 & 0 & 0 & 0 & O  \\
+C08 & RC-07 & 1 & 1 & 2 & 1 & 0 & 0 & A  \\
+\bottomrule
+\end{tabular}
+\par\vspace{0.2em}
+\parbox{\columnwidth}{\scriptsize *~Empate exacto 2--2 entre \textit{O} y \textit{A} (más 1 voto en \textit{M}), resuelto mediante el criterio metodológico adoptado $M > O > A > I$ (no regla universal; empates declarados explícitamente).}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\columnwidth]{img/grafico_kano_distribucion.pdf}
+\caption{Distribución provisional de frecuencias Kano por característica ($n = 5$, \texttt{AB-01}--\texttt{AB-05}).}
+\label{fig:kano_dist}
+\end{figure}
+
+En \texttt{C01} (\texttt{RF-02}) y \texttt{C02} (\texttt{RF-03}) se produjo un empate exacto 2--2 entre Desempeño (\textit{O}) y Atractivo (\textit{A}), acompañado de un voto en Básico (\textit{M}). Ante la ausencia de respaldo directo en el texto consultado de \cite{barriosipenza2024kano} para una regla única de desempate, se emplea de forma explícita $M > O > A > I$ como \textit{criterio metodológico adoptado} ---y no como regla universal---, dejando visibles ambos empates para revisión y trazabilidad. Destaca además la segmentación por rol observada en \texttt{C04} (\texttt{RF-07}): los dos propietarios (\texttt{AB-01}, \texttt{AB-03}) la clasificaron como \textit{O}, mientras los tres participantes de ventas/caja (\texttt{AB-02}, \texttt{AB-04}, \texttt{AB-05}) la clasificaron como \textit{I}.
 
 % ==============================================================================
-\section{Diseño metodológico de la votación ponderada}
+\section{Votación ponderada}
 % ==============================================================================
-\subsection{Fundamento e instrumento de 100 puntos}
-La votación ponderada o método de los 100 puntos es una técnica de priorización exacta sobre escala de razón, adecuada para un catálogo moderado de 20 requisitos al obligar a establecer compromisos explícitos entre funcionalidades y atributos de calidad \cite{alhenawi2024survey}. Se preparó el formulario impreso A4 en \path{instrumentos/formato_votacion.pdf} (2 páginas) con descripciones adaptadas que preservan el alcance y condiciones de carga de \path{datos/requisitos.csv}, sin exponer prioridades MoSCoW ni puntajes predefinidos.
-
-\subsection{Reglas de validación matemática y estado}
-Para un conjunto previsto de tres participantes ($j \in \{1, 2, 3\}$), los puntajes enteros no negativos $p_{i,j}$ asignados a cada requisito $i \in \{1, \dots, 20\}$ deben satisfacer~\eqref{eq:val100_p}, acumulándose mediante~\eqref{eq:acum_p}:
+\subsection{Diseño, validación y procedimiento de cálculo}
+La votación ponderada o método de los 100 puntos es una técnica exacta sobre escala de razón en la que cada participante distribuye un presupuesto cerrado de 100 puntos entre los 20 requisitos \cite{alhenawi2024survey}. Se preparó el formulario A4 (\path{instrumentos/formato_votacion.pdf}) con descripciones adaptadas que preservan el alcance y condiciones de carga de \path{datos/requisitos.csv}. Se transcribieron provisionalmente tres formularios (\texttt{BA-01}: propietario; \texttt{BA-02}: vendedor; \texttt{BA-03}: propietario; 60 registros enteros no negativos), verificando para cada participante $j \in \{\text{BA-01}, \text{BA-02}, \text{BA-03}\}$ la restricción individual~\eqref{eq:validacion_100} y el puntaje acumulado~\eqref{eq:puntaje_votacion}:
 \begin{equation}
-\label{eq:val100_p}
+\label{eq:validacion_100}
 \sum_{i=1}^{20} p_{i,j} = 100, \qquad p_{i,j} \in \mathbb{Z}_{\ge 0}
 \end{equation}
 \begin{equation}
-\label{eq:acum_p}
-P_i = \sum_{j=1}^{3} p_{i,j}, \qquad \sum_{i=1}^{20} P_i = 300
+\label{eq:puntaje_votacion}
+P_i = p_{i,\text{BA-01}} + p_{i,\text{BA-02}} + p_{i,\text{BA-03}}
 \end{equation}
-Los requisitos se ordenarán de mayor a menor según $P_i$ asignando rangos promedio (\textit{midranks}) ante puntajes empatados. \textbf{Estado:} los resultados numéricos de campo no se incluyen en esta versión pública parcial mientras no se confirme su autorización documental.
+Los tres formularios cumplieron la suma exacta: \texttt{BA-01} ($74 + 26 = 100$), \texttt{BA-02} ($68 + 32 = 100$) y \texttt{BA-03} ($73 + 27 = 100$), totalizando 300 puntos. Según declaración del estudiante, los tres participantes otorgaron autorización verbal sin proporcionar nombres ni firmas; estos datos no se respaldan en consentimientos firmados y conservan las observaciones documentales detalladas en la Sección~\ref{sec:conclusiones}, pendientes de confirmación docente.
+
+\subsection{Resultados provisionales de votación ponderada}
+La Tabla~\ref{tab:votacion_resultados} y la Fig.~\ref{fig:votacion_barras} muestran los puntajes acumulados ordenados de mayor a menor prioridad, con rangos promedio (\textit{midranks}) en los cuatro grupos de empates (12, 11, 10 y 8 puntos; suma de rangos $= 210{,}0$).
+
+\begin{table}[htbp]
+\centering
+\caption{Resultados provisionales de votación ponderada ($n = 3$; total $= 300$ puntos; \texttt{datos/votacion\_resultados.csv})}
+\label{tab:votacion_resultados}
+\scriptsize
+\renewcommand{\arraystretch}{1.01}
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{>{\centering\arraybackslash}p{0.9cm} rrrrr}
+\toprule
+\textbf{Req.} & \textbf{BA-01} & \textbf{BA-02} & \textbf{BA-03} & \textbf{Total} & \textbf{Rango} \\
+\midrule
+RF-02 & 10 &  8 &  8 & 26 &  1,0 \\
+RF-12 &  8 & 10 &  7 & 25 &  2,0 \\
+RF-04 &  9 &  8 &  7 & 24 &  3,0 \\
+RF-10 &  6 & 12 &  5 & 23 &  4,0 \\
+RF-03 &  8 &  7 &  7 & 22 &  5,0 \\
+RF-07 &  8 &  3 & 10 & 21 &  6,0 \\
+RF-06 &  7 &  3 &  9 & 19 &  7,0 \\
+RC-03 &  4 &  8 &  3 & 15 &  8,0 \\
+RF-08 &  5 &  2 &  7 & 14 &  9,0 \\
+RC-08 &  4 &  5 &  4 & 13 & 10,0 \\
+RF-09 &  3 &  6 &  3 & 12 & 12,0 \\
+RC-05 &  4 &  4 &  4 & 12 & 12,0 \\
+RC-07 &  4 &  3 &  5 & 12 & 12,0 \\
+RF-11 &  3 &  5 &  3 & 11 & 14,5 \\
+RC-02 &  3 &  5 &  3 & 11 & 14,5 \\
+RF-01 &  4 &  3 &  3 & 10 & 16,5 \\
+RC-01 &  3 &  4 &  3 & 10 & 16,5 \\
+RF-05 &  3 &  1 &  4 &  8 & 18,5 \\
+RC-06 &  3 &  2 &  3 &  8 & 18,5 \\
+RC-04 &  1 &  1 &  2 &  4 & 20,0 \\
+\midrule
+\textbf{Total} & \textbf{100} & \textbf{100} & \textbf{100} & \textbf{300} & \textbf{210,0} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.86\columnwidth]{img/grafico_votacion_20_requisitos.pdf}
+\caption{Puntajes acumulados provisionales por requisito coloreados según categoría MoSCoW ($n = 3$, 300 puntos).}
+\label{fig:votacion_barras}
+\end{figure}
 
 % ==============================================================================
-\section{Metodología prevista de comparación, Spearman y primera versión}
+\section{Comparación de técnicas y correlación de Spearman}
 % ==============================================================================
-\subsection{Correlación de rangos de Spearman con empates}
-Para contrastar la jerarquía ordinal de MoSCoW (\textit{Must}~$=4$, \textit{Should}~$=3$, \textit{Could}~$=2$, \textit{Won't}~$=1$) con el ordenamiento de la votación ponderada sobre $n=20$ requisitos, se prevé calcular el coeficiente $\rho$ mediante la correlación de Pearson sobre los vectores de rangos medios $(R_X, R_Y)$ \cite{scipy_spearmanr}:
+\subsection{Síntesis comparativa: coincidencias y divergencias}
+La Tabla~\ref{tab:comparacion_tecnicas} integra los resultados de las tres técnicas para los 20 requisitos (manteniendo como \textit{No evaluado} los 12 requisitos ausentes en Kano).
+
+\begin{table*}[htbp]
+\centering
+\caption{Matriz comparativa provisional de MoSCoW, modelo Kano y votación ponderada para los 20 requisitos}
+\label{tab:comparacion_tecnicas}
+\scriptsize
+\renewcommand{\arraystretch}{0.96}
+\setlength{\tabcolsep}{3.3pt}
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash}p{0.85cm} >{\raggedright\arraybackslash}p{3.45cm} >{\centering\arraybackslash}p{0.75cm} >{\centering\arraybackslash}p{0.65cm} >{\centering\arraybackslash}p{1.55cm} >{\centering\arraybackslash}p{0.7cm} >{\centering\arraybackslash}p{0.8cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{ID} & \textbf{Descripción abreviada} & \textbf{MoSC.} & \textbf{Esf.} & \textbf{Kano (prov.)} & \textbf{Vot.} & \textbf{Rango} & \textbf{Coincidencia / Divergencia observada} \\
+\midrule
+RF-01 & Registro de clientes (código único)         & M &  4 & No evaluado  & 10 & 16,5 & Divergencia moderada (Must vs. rango bajo) \\
+RF-02 & Compras a crédito (fiado)                   & M &  8 & O* (C01)     & 26 &  1,0 & Coincidencia fuerte (1.er lugar en votación) \\
+RF-03 & Abonos de clientes                          & M &  6 & O* (C02)     & 22 &  5,0 & Coincidencia fuerte (Top 5 en votación) \\
+RF-04 & Estado de cuenta de clientes                & M &  5 & O (C03, 4/5) & 24 &  3,0 & Coincidencia fuerte (3.er lugar en votación) \\
+RF-05 & Registro de proveedores (código)            & M &  4 & No evaluado  &  8 & 18,5 & Divergencia marcada (Must vs. penúltimo bloque) \\
+RF-06 & Compras de mercadería                       & M &  9 & No evaluado  & 19 &  7,0 & Coincidencia exacta de rango (7,0) \\
+RF-07 & Obligaciones y vencimientos prov.           & S &  5 & I (C04, 3/5) & 21 &  6,0 & Divergencia tripartita (2 prop. O/18 pts) \\
+RF-08 & Pagos parciales/totales a prov.             & M &  6 & No evaluado  & 14 &  9,0 & Coincidencia general (mitad superior) \\
+RF-09 & Apertura de caja y fondo inicial            & M &  4 & No evaluado  & 12 & 12,0 & Divergencia leve (Must vs. zona media) \\
+RF-10 & Registro de ventas al contado               & M &  8 & O (C05, 3/5) & 23 &  4,0 & Coincidencia fuerte (4.o lugar; 2 votos M) \\
+RF-11 & Movimientos adicionales de efectivo         & M &  5 & No evaluado  & 11 & 14,5 & Divergencia moderada (zona media-baja) \\
+RF-12 & Cierre y cuadre diario de caja              & M &  8 & O (C06, 3/5) & 25 &  2,0 & Coincidencia fuerte (2.o lugar; 2 votos M) \\
+RC-01 & Rendimiento consultas ($\le 2\text{ s}$)    & S & 10 & No evaluado  & 10 & 16,5 & Coincidencia consistente (16,0 vs. 16,5) \\
+RC-02 & Rendimiento transacciones ($\le 3\text{ s}$)& S & 10 & No evaluado  & 11 & 14,5 & Coincidencia consistente (16,0 vs. 14,5) \\
+RC-03 & Usabilidad venta ($\le 60\text{ s}$)        & C &  8 & O (C07, 4/5) & 15 &  8,0 & Divergencia fuerte al alza (Could vs. O y rango 8,0) \\
+RC-04 & Bloqueo cuenta (15 min / 5 fallos)          & S &  6 & No evaluado  &  4 & 20,0 & Coincidencia en baja prioridad relativa \\
+RC-05 & Disponibilidad mensual ($\ge 99\%$)         & W & 16 & No evaluado  & 12 & 12,0 & Divergencia al alza (Won't vs. rango 12,0) \\
+RC-06 & Recuperabilidad ($\le 30\text{ min}$)       & M & 10 & No evaluado  &  8 & 18,5 & Divergencia marcada (Must vs. penúltimo bloque) \\
+RC-07 & Copias automáticas cada 24 h                & S &  6 & A (C08, 2/5) & 12 & 12,0 & Divergencia parcial (dispersión en Kano) \\
+RC-08 & Exactitud monetaria (\$0,00)                & M &  6 & No evaluado  & 13 & 10,0 & Coincidencia general (Top 10) \\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+\textbf{Observaciones derivadas de los datos:} (i)~los cinco requisitos con mayor puntaje acumulado (\texttt{RF-02} con 26~pts, \texttt{RF-12} con 25, \texttt{RF-04} con 24, \texttt{RF-10} con 23 y \texttt{RF-03} con 22) concentran 120 de los 300 puntos (40,00\,\%), son todos \textit{Must} en MoSCoW y se ubican en \textit{O} en Kano; (ii)~\texttt{RF-07} (\textit{Should}, \textit{I} global en Kano, 21~pts / rango 6,0) presenta polarización por rol: los propietarios aportaron los dos votos \textit{O} en Kano y 18 de sus 21 puntos en votación; (iii)~\texttt{RC-03} (\textit{Could}) asciende a \textit{O} (4/5) en Kano y 15~pts (rango 8,0); (iv)~\texttt{RC-07} (\textit{Should}) resulta \textit{A} con alta dispersión y 12~pts; y (v)~\texttt{RF-01} (10~pts), \texttt{RF-05} (8~pts) y \texttt{RC-06} (8~pts), siendo \textit{Must}, quedan en el tercio inferior de la votación.
+
+\textbf{Interpretaciones analíticas preliminares (sin atribuir motivaciones no registradas):} la polarización en \texttt{RF-07} concuerda con la distinta composición de roles entre muestras (3 roles de ventas/caja en Kano frente a 2 propietarios en votación) y la asignación del módulo de proveedores al propietario. Asimismo, la baja puntuación de \texttt{RF-01}, \texttt{RF-05} y \texttt{RC-06} es compatible con el carácter estructural o habilitador de estos requisitos frente a operaciones diarias más visibles, lo cual subraya por qué el alcance técnico no puede depender de una sola técnica.
+
+\subsection{Correlación de rangos de Spearman}
+Se codificó MoSCoW ordinalmente (\textit{Must}~$=4$, \textit{Should}~$=3$, \textit{Could}~$=2$, \textit{Won't}~$=1$) y se calcularon rangos medios descendentes para los $n=20$ requisitos (\textit{Must}: 7,0; \textit{Should}: 16,0; \textit{Could}: 19,0; \textit{Won't}: 20,0; \path{datos/spearman.csv}). Debido a los empates extensos en MoSCoW ($T_X = 192{,}0$, $S_X^2 = 473{,}0$) y menores en votación ($T_Y = 3{,}5$, $S_Y^2 = 661{,}5$, $\sum d_i^2 = 858{,}5$), se aplicó la correlación de Pearson sobre los rangos medios (equivalente a la fórmula con corrección por empates y verificada con \texttt{scipy.stats.spearmanr} \cite{scipy_spearmanr}):
 \begin{equation}
-\label{eq:spearman_p}
-\rho = \frac{\sum_{i=1}^{20}(R_{X,i}-\bar{R}_X)(R_{Y,i}-\bar{R}_Y)}{\sqrt{\sum(R_{X,i}-\bar{R}_X)^2}\sqrt{\sum(R_{Y,i}-\bar{R}_Y)^2}}
+\label{eq:spearman_resultado}
+\rho = \frac{\sum_{i=1}^{20}(R_{X,i}-\bar{R}_X)(R_{Y,i}-\bar{R}_Y)}{\sqrt{\sum(R_{X,i}-\bar{R}_X)^2}\sqrt{\sum(R_{Y,i}-\bar{R}_Y)^2}} \approx 0{,}246708
 \end{equation}
-Este tratamiento evita el sesgo de la fórmula simplificada sin corrección ante bloques extensos de empates en MoSCoW. La significación bilateral se evaluará mediante la aproximación basada en la distribución $t$ de Student ($gl = 18$) implementada en \texttt{scipy.stats.spearmanr} (aclarando que no equivale a una prueba exacta de permutación) \cite{scipy_spearmanr}. El cálculo empírico permanece pendiente de publicación autorizada.
+El estadístico asociado resulta $t = \rho\sqrt{18/(1-\rho^2)} \approx 1{,}0801$ ($gl = 18$), arrojando un \textbf{valor $p$ bilateral aproximado de $0{,}294367$} basado en la distribución $t$ de Student (se aclara expresamente que esta aproximación asintótica \textit{no} equivale a una prueba exacta de permutación \cite{scipy_spearmanr}). De haberse usado la fórmula simplificada sin corrección por empates se habría obtenido un valor sesgado ($0{,}354511$).
 
-\subsection{Consentimiento informado y criterios previstos para V1}
-Se diseñó la plantilla única institucional UTEQ de consentimiento informado en \path{instrumentos/consentimiento_informado.pdf} (código \texttt{TA-IND-02-CI-01}, v1.0, 2 páginas A4), que especifica propósito académico, voluntariedad, anonimización estricta en GitHub, custodia privada en Google Drive institucional y tabla de cinco autorizaciones específicas (Sí/No). Para definir definitivamente la primera versión (Versión~1.0) una vez acreditadas las evidencias, se integrarán tres criterios: preservación de dependencias técnicas y requisitos \textit{Must}, análisis convergente de MoSCoW, Kano y votación ponderada, y justificación individual de cada requisito aplazado.
+El resultado evidencia una \textbf{asociación positiva débil y no estadísticamente significativa al nivel del 5\,\%} ($p \approx 0{,}2944 > 0{,}05$), como ilustra la Fig.~\ref{fig:spearman_disp}. Este hallazgo no demuestra causalidad ni invalida las técnicas; refleja la combinación de muestra pequeña ($n=20$, tres votantes), fuertes bloques de empates en MoSCoW y perspectivas complementarias entre dependencias técnicas y preferencias de usuarios, bajo datos aún provisionales.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.78\columnwidth]{img/grafico_spearman_rangos.pdf}
+\caption{Dispersión de rangos medios MoSCoW vs. votación ponderada ($n=20$, $\rho = 0{,}2467$, $p \approx 0{,}2944$).}
+\label{fig:spearman_disp}
+\end{figure}
 
 % ==============================================================================
-\section{Conclusiones parciales y actividades pendientes}
+\section{Propuesta de primera versión del sistema}
+\label{sec:propuesta_v1}
 % ==============================================================================
-Esta versión pública parcial acredita el avance técnico autorizado correspondiente a las Etapas 1 a 8 de TA-IND-02: fundamentación conceptual, delimitación del dominio N.\textsuperscript{o}~20, 20 requisitos verificables, priorización MoSCoW ($57{,}64\% \le 60\%$ sobre el catálogo completo de 144~h; $64{,}84\%$ sin \textit{Won't}) e instrumentos imprimibles verificados. Conforme al principio de integridad académica, este trabajo parcial \textbf{no se presenta como cumplimiento completo} de la actividad.
+Para la primera versión (\textbf{Versión~1.0}) se adopta como propuesta académica la \textbf{Alternativa~C}, que integra los 13 requisitos \textit{Must} (83~h) junto con tres requisitos priorizados por la evidencia combinada: \texttt{RF-07} (5~h), \texttt{RC-03} (8~h) y \texttt{RC-07} (6~h). La Tabla~\ref{tab:propuesta_v1} sintetiza las métricas verificadas de esta alternativa sin alterar las horas ni las prioridades MoSCoW aprobadas. Todas las decisiones aquí descritas corresponden a una propuesta de planificación y no afirman que las funciones hayan sido implementadas ni que los beneficios esperados hayan sido comprobados experimentalmente.
 
-Quedan expresamente pendientes para el cierre definitivo en el repositorio público: (i)~la acreditación documental y autorización de los consentimientos informados custodiados en Google Drive institucional (los ejemplares sin firma no se clasifican como firmados ni censurados); (ii)~la publicación definitiva de los resultados de Kano, votación ponderada, correlación de Spearman, gráficos y propuesta aprobada de Versión~1.0; y (iii)~la consulta directa del texto completo de \cite{iso29148_2018}, \cite{barriosipenza2024kano} y \cite{egan2025thp} por el estudiante.
+\begin{table}[htbp]
+\centering
+\caption{Resumen de la propuesta de Versión 1.0 (Alternativa C)}
+\label{tab:propuesta_v1}
+\scriptsize
+\renewcommand{\arraystretch}{1.00}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabularx}{\columnwidth}{>{\raggedright\arraybackslash}p{4.4cm} >{\raggedright\arraybackslash}X}
+\toprule
+\textbf{Indicador de alcance (Alternativa C)} & \textbf{Valor verificado (provisional)} \\
+\midrule
+Requisitos incluidos en V1 & \textbf{16} (\texttt{RF-01}--\texttt{RF-12}, \texttt{RC-03}, \texttt{RC-06}, \texttt{RC-07}, \texttt{RC-08}) \\
+Requisitos aplazados & \textbf{4} (\texttt{RC-01}, \texttt{RC-02}, \texttt{RC-04}, \texttt{RC-05}) \\
+Esfuerzo estimado V1 / aplazado & \textbf{102 h} (70,83\,\%) / \textbf{42 h} (29,17\,\%) \\
+Cobertura de votación / aplazado & \textbf{263 / 300 pts} (\textbf{87,67\,\%}) / 37 pts (12,33\,\%) \\
+\% \textit{Must} sobre catálogo completo (144~h) & \textbf{57,64\,\%} (83/144; $\le 60\%$ bajo total) \\
+\% \textit{Must} excluyendo \textit{Won't} (128~h) & \textbf{64,84\,\%} (83/128; sin \texttt{RC-05}) \\
+\% \textit{Must} sobre Alternativa C (102~h) & \textbf{81,37\,\%} (83/102; sobre alcance V1) \\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Sustento de inclusión y lectura del límite \textit{Must}:} los 13 requisitos \textit{Must} (83~h) cubren las operaciones base de fiado (\texttt{RF-01}--\texttt{RF-04}), proveedores (\texttt{RF-05}, \texttt{RF-06}, \texttt{RF-08}) y caja (\texttt{RF-09}--\texttt{RF-12}, incluyendo \texttt{RF-11} para movimientos adicionales de efectivo), junto con la recuperabilidad en un máximo de 30~min sin pérdida de transacciones confirmadas con almacenamiento persistente disponible (\texttt{RC-06}) y la exactitud de cálculos monetarios con dos decimales y diferencia de \$0,00 (\texttt{RC-08}). La incorporación de \texttt{RF-07} (+5~h, consulta de obligaciones, saldos y vencimientos de proveedores) atiende el 6.\textsuperscript{o} requisito más votado (21~pts, 18~pts de propietarios); \texttt{RC-03} (+8~h, usabilidad de venta de tres productos en $\le 60$~s tras capacitación de 15~min) responde al consenso \textit{O} (4/5) en Kano y 15~pts en votación; y \texttt{RC-07} (+6~h, copias de seguridad automáticas cada 24~h en ubicación secundaria restringida) contempla la categoría \textit{A} en Kano y 12~pts con el propósito esperado de no depender exclusivamente de respaldos manuales. Respecto al límite del 60\,\%, su cumplimiento (57,64\,\%) se obtiene bajo la interpretación del esfuerzo total estimado de los 20 requisitos evaluados (144~h), dejando documentados de manera transparente los escenarios sin \textit{Won't} (64,84\,\%) y sobre la Alternativa~C (81,37\,\%) sin alterar horas ni categorías.
+
+\textbf{Justificación individual de los cuatro requisitos aplazados (42~h y 37~pts):}
+\begin{itemize}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}
+    \item \texttt{RC-01} (10~h, \textit{Should}, 10~pts, rango 16,5): rendimiento de consultas de estados de cuenta de clientes y obligaciones pendientes de proveedores en $\le 2\text{ s}$ (hasta 1.000 movimientos por módulo y 5 usuarios concurrentes). Se aplaza la optimización y verificación formal bajo ese límite temporal y de concurrencia, manteniendo funcionales las consultas (\texttt{RF-04} y \texttt{RF-07}) en V1.
+    \item \texttt{RC-02} (10~h, \textit{Should}, 11~pts, rango 14,5): rendimiento de confirmación de ventas, compras a crédito, abonos y pagos a proveedores en $\le 3\text{ s}$ con hasta 5 usuarios concurrentes y el entorno de \texttt{RC-01}. Se aplaza el ajuste estricto de ese umbral de respuesta, conservando el registro operativo funcional en V1.
+    \item \texttt{RC-04} (6~h, \textit{Should}, 4~pts, rango 20,0): bloqueo temporal de una cuenta durante 15~min tras cinco intentos consecutivos de autenticación fallidos. Al registrar el menor puntaje de votación (4~pts), se aplaza esta regla específica, manteniendo la premisa preliminar de \texttt{moscow.csv} de contar con controles básicos de autenticación desde el inicio.
+    \item \texttt{RC-05} (16~h, \textit{Won't}, 12~pts, rango 12,0): disponibilidad mensual mínima del 99\,\% durante el horario comercial propuesto de 08:00 a 20:00, todos los días del mes. Concentra el mayor esfuerzo individual del catálogo por el monitoreo e infraestructura asociados para garantizar formalmente el indicador mensual; se mantiene aplazado conforme a MoSCoW sin prescindir de la operación habitual del sistema en V1.
+\end{itemize}
+
+% ==============================================================================
+\section{Conclusiones y limitaciones}
+\label{sec:conclusiones}
+% ==============================================================================
+La aplicación conjunta de MoSCoW, Kano y votación ponderada sobre los 20 requisitos del dominio N.\textsuperscript{o}~20 muestra un alto grado de complementariedad: mientras MoSCoW resguarda dependencias estructurales y control de esfuerzo (\textit{Must} $= 57{,}64\% \le 60\%$ sobre el catálogo total de 144~h), los resultados provisionales de Kano y votación ponderada confirman el núcleo crítico de fiado y caja (\texttt{RF-02}, \texttt{RF-12}, \texttt{RF-04}, \texttt{RF-10}, \texttt{RF-03}) y visibilizan necesidades relevantes como \texttt{RF-07}, \texttt{RC-03} y \texttt{RC-07}. La correlación de Spearman positiva débil y no significativa ($\rho = 0{,}2467$, $p \approx 0{,}2944$) ilustra que ambos enfoques capturan dimensiones distintas del valor del software.
+
+\textbf{Limitaciones metodológicas y documentales pendientes:}
+\begin{enumerate}\setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}\setlength{\topsep}{2pt}
+    \item \textit{Tamaño muestral e inferencia:} las muestras reducidas ($n_{\text{Kano}}=5$, $n_{\text{Vot}}=3$, $n=20$ requisitos) y los empates de MoSCoW restringen la potencia estadística y la generalización.
+    \item \textit{Consentimiento verbal y observaciones documentales:} según confirmación personal del estudiante, los ocho participantes (\texttt{AB-01}--\texttt{AB-05} y \texttt{BA-01}--\texttt{BA-03}) autorizaron verbalmente el uso académico y la publicación anonimizada de sus respuestas en GitHub, sin proporcionar nombres ni firmas. Los ocho formularios adjuntos no se clasifican como consentimientos firmados ni documentalmente verificados, ningún campo nunca llenado se presenta como dato censurado, y se conservan las observaciones visuales (similitudes en páginas 2 pese a hashes SHA-256 distintos ---que no prueban autenticidad por sí solos---, artefacto tipográfico en \texttt{BA-01\_2.png}--\texttt{BA-03\_2.png} y difuminado en observaciones de votación). No se dispone de confirmación del docente sobre la aceptación del consentimiento verbal.
+    \item \textit{Custodia privada y fuentes:} los respaldos de campo y las fotografías de preparación previa (\texttt{Entrevista\_AB}) se resguardan en la carpeta privada de \href{https://drive.google.com/drive/folders/1lvmYfGjnwEYbHDu_gp1N-0viU2Y8OBXd?usp=sharing}{Google Drive institucional} con acceso general restringido declarado por el estudiante (enlace en \texttt{MANIFIESTO.md}, sin verificación directa desde este entorno); \texttt{E01}/\texttt{P01} permanecen excluidos y sigue pendiente la lectura directa del texto completo de \cite{iso29148_2018}, \cite{barriosipenza2024kano} y \cite{egan2025thp}.
+\end{enumerate}
 
 % ==============================================================================
 \section{Declaración de uso de inteligencia artificial}
 % ==============================================================================
-En cumplimiento de las normas de integridad académica, se declara la asistencia recibida de las herramientas \textbf{ChatGPT} y \textbf{Antigravity} (sin especificar números de compilación o versión exactos al no haber sido registrados documentalmente durante las sesiones de trabajo). La asistencia se empleó con los siguientes propósitos concretos: (i)~preparación inicial de estructura, plantillas LaTeX/CSV y verificación bibliográfica preliminar; (ii)~revisión de redacción, consistencia y criterios de verificación sobre los borradores de requisitos elaborados por el estudiante; (iii)~apoyo en la propuesta inicial de clasificación MoSCoW, estimación preliminar de horas y redacción de justificaciones; (iv)~diseño y maquetación LaTeX de los instrumentos en blanco (cuestionario Kano, votación ponderada y consentimiento informado); y (v)~integración editorial y comprobación técnica de compilación LaTeX/BibTeX.
+En cumplimiento de las normas de integridad académica, se declara la asistencia recibida de las herramientas \textbf{ChatGPT} y \textbf{Antigravity} (sin especificar números de versión no registrados documentalmente) con los siguientes propósitos: (i)~revisión y refinamiento de los borradores de requisitos, reglas de negocio y criterios de verificación; (ii)~apoyo en propuestas de priorización MoSCoW, justificaciones y análisis comparativo; (iii)~diseño y maquetación LaTeX de los instrumentos de campo; (iv)~apoyo en transcripción visual, verificación de totales, frecuencias y correlación de Spearman; (v)~preparación de tablas comparativas y gráficos vectoriales; y (vi)~organización editorial y compilación LaTeX/BibTeX.
 
-Los procedimientos de verificación efectuados por el estudiante incluyeron la revisión directa de los 20 requisitos en \path{datos/requisitos.csv}, la aprobación de categorías y horas en \path{datos/moscow.csv}, la comprobación aritmética independiente de totales y porcentajes \textit{Must} (57,64\,\% sobre 144~h y 64,84\,\% sobre 128~h), la inspección directa de las páginas compiladas de los PDF y la verificación de las huellas SHA-256 de las evidencias complementarias. Se deja constancia transparente de que la lectura directa del texto completo de \cite{iso29148_2018}, \cite{barriosipenza2024kano} y \cite{egan2025thp} permanece pendiente y de que no se utilizaron herramientas de IA para fabricar participantes, respuestas, firmas ni evidencias.
+El estudiante revisó directamente los 20 requisitos, aprobó MoSCoW, la Alternativa~C y el criterio $M > O > A > I$, comprobó independientemente los cálculos de Spearman en Python y SciPy, revisó visualmente los PDF y verificó las 44 huellas SHA-256 de las evidencias. No se empleó IA para fabricar participantes, respuestas, firmas ni evidencias.
 
+\vspace{-0.5em}
 \bibliographystyle{IEEEtran}
 \bibliography{referencias}
 
