@@ -1,0 +1,106 @@
+\documentclass[10pt,a4paper]{article}
+
+% ==============================================================================
+% GA-EXP-02 - FORM - Informe de la coevaluación de la exposición de compañeros
+% Asignatura: Ingeniería de Requisitos (ISR-401) — UTEQ (4.º nivel, paralelo B)
+% Evaluador: Luis Alberto Paca Pilataza | Docente: Gleiston C. Guerrero Ulloa, PhD.
+% Exposición evaluada: GA-SUM-02 (EXP-1) — Fecha: 02/12/2026
+% Compilación (2 pasadas): pdflatex -interaction=nonstopmode -halt-on-error main.tex
+% ==============================================================================
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[spanish,es-tabla,es-nodecimaldot]{babel}
+\usepackage{lmodern}
+\usepackage[a4paper,top=1.7cm,bottom=1.6cm,left=1.7cm,right=1.7cm,headheight=20pt,headsep=0.35cm,footskip=0.65cm]{geometry}
+\usepackage{array}
+\usepackage{tabularx}
+\usepackage{booktabs}
+\usepackage[table]{xcolor}
+\usepackage{amsmath}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% --- Paleta institucional discreta (referencia: página 7 de la guía-rúbrica) ---
+\definecolor{uteqBlue}{HTML}{1F4E79}
+\definecolor{uteqGreen}{HTML}{1B5E20}
+\definecolor{uteqTint}{HTML}{F2F6FA}
+\definecolor{uteqBorder}{HTML}{C6D4E1}
+\definecolor{uteqMuted}{HTML}{4B5563}
+
+% --- Metadatos PDF ---
+\hypersetup{
+    pdftitle={GA-EXP-02 - Informes de Evaluacion de Pares - ISR-401},
+    pdfauthor={Luis Alberto Paca Pilataza},
+    pdfsubject={Coevaluacion de exposicion GA-SUM-02 (EXP-1) - Ingenieria de Requisitos}
+}
+
+% --- Encabezado y pie de página institucional ---
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\footnotesize\color{uteqMuted}UTEQ $\cdot$ Ingeniería de Software $\cdot$ Ingeniería de Requisitos (ISR-401)}
+\fancyhead[R]{\footnotesize\color{uteqMuted}GA-EXP-02 $\cdot$ Evaluación de Pares}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{uteqBorder}\leaders\hrule height \headrulewidth\hfill}}
+\fancyfoot[L]{\footnotesize\color{uteqMuted}Evaluador: Luis Alberto Paca Pilataza $\cdot$ Exposición GA-SUM-02 (EXP-1) $\cdot$ 02/12/2026}
+\fancyfoot[R]{\footnotesize\color{uteqMuted}Página \thepage\ de \pageref{ultimapagina}}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{uteqBorder}\leaders\hrule height \footrulewidth\hfill}}
+
+% --- Ajustes tipográficos y espaciado ---
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{2pt}
+\renewcommand{\arraystretch}{1.12}
+\setlength{\tabcolsep}{4pt}
+
+% --- Macros de presentación reutilizables por los informes modulares ---
+\newcommand{\hdr}[1]{\textcolor{white}{\textbf{#1}}}
+\newcommand{\lbl}[1]{\textbf{\color{uteqBlue}#1}}
+
+\newcommand{\informeBanner}[2]{%
+    \noindent\colorbox{uteqBlue}{%
+        \parbox{\dimexpr\textwidth-2\fboxsep\relax}{%
+            \vspace{2.5pt}%
+            \hspace{4pt}{\large\bfseries\color{white}#1}\\[1.5pt]%
+            \hspace{4pt}{\small\color{uteqTint}#2}\hfill%
+            {\footnotesize\color{uteqTint}UTEQ $\cdot$ FCC $\cdot$ Ingeniería de Software\hspace{4pt}}%
+            \vspace{2.5pt}%
+        }%
+    }\\[-2pt]%
+    {\color{uteqGreen}\rule{\textwidth}{1.5pt}}\par\vspace{3pt}%
+}
+
+\newcommand{\seccionInforme}[1]{%
+    \vspace{4pt}%
+    \noindent{\normalsize\bfseries\color{uteqBlue}#1}\par\nopagebreak\vspace{2pt}%
+}
+
+\newsavebox{\retroBox}
+\newenvironment{cajaRetro}{%
+    \begin{lrbox}{\retroBox}%
+    \begin{minipage}{\dimexpr\textwidth-2\fboxsep-2\fboxrule-4pt\relax}%
+    \small\vspace{1.5pt}%
+}{%
+    \vspace{1.5pt}%
+    \end{minipage}%
+    \end{lrbox}%
+    \par\noindent\setlength{\fboxsep}{5pt}%
+    \fcolorbox{uteqBorder}{uteqTint}{\usebox{\retroBox}}\par%
+}
+
+% ==============================================================================
+\begin{document}
+
+% Informe 1: Claude + Taiga (SGMC)
+\input{informes/claude_taiga}
+\clearpage
+
+% Informe 2: Jira + ChatGPT (CNRV — NEXORA)
+\input{informes/jira_chatgpt}
+\clearpage
+
+% Informe 3: ReqView + Gemini (Grupo 4 — GNV — PVIA)
+\input{informes/reqview_gemini}
+\label{ultimapagina}
+
+\end{document}

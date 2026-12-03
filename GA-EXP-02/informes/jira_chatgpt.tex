@@ -1,0 +1,56 @@
+% ==============================================================================
+% Informe 2 de 3 — Evaluación de pares: Equipo CNRV (Jira + ChatGPT, NEXORA)
+% Contenido modular incluido por main.tex mediante \input{informes/jira_chatgpt}
+% ==============================================================================
+
+\informeBanner{Informe de Evaluación de Pares --- Exposición ISR-401}{Informe 2 de 3: Equipo CNRV --- Jira + ChatGPT (NEXORA)}
+
+\seccionInforme{S1. Identificación}
+{\small\renewcommand{\arraystretch}{1.08}%
+\begin{tabularx}{\textwidth}{>{\raggedright\arraybackslash}p{4.6cm} X}
+\toprule
+\lbl{Nombre completo del evaluador} & Luis Alberto Paca Pilataza \\
+\lbl{Equipo del evaluador} & Visual Paradigm + Figma Make (Danela Arteaga, Luis Paca y Roselyn Sánchez) \\
+\lbl{Equipo evaluado} & CNRV (Jira + ChatGPT) \\
+\lbl{Integrantes del equipo evaluado} & Winston Cedeño, Anthony Naranjo, Freddy Rochina y Jostin Vélez \\
+\lbl{Tema de exposición} & Herramientas automatizadas de apoyo a la Ingeniería de Requisitos (Jira + ChatGPT). Aplicación al PFC NEXORA. \\
+\lbl{Actividad y fecha} & GA-SUM-02 (EXP-1) --- Exposición del primer corte \hfill \lbl{Fecha:} 02/12/2026 \\
+\bottomrule
+\end{tabularx}}
+
+\seccionInforme{S2. Registro de indicadores}
+{\small\renewcommand{\arraystretch}{1.08}%
+\begin{tabularx}{\textwidth}{>{\centering\arraybackslash\bfseries}p{0.85cm} >{\raggedright\arraybackslash}p{2.75cm} >{\centering\arraybackslash}p{1.0cm} >{\centering\arraybackslash\bfseries}p{1.15cm} >{\raggedright\arraybackslash}X}
+\toprule
+\rowcolor{uteqBlue}
+\hdr{Dim.} & \hdr{Criterio} & \hdr{Peso} & \hdr{Nivel*} & \hdr{Evidencia concreta observada} \\
+\midrule
+D1 & Cumplimiento de la guía & 10\,\% & 3 & Se presentó el apoyo de ChatGPT y Jira a la ingeniería de requisitos, se realizó una demostración con requisitos del PFC y se explicó su comparación y cuándo conviene utilizarlas. Sin embargo, el material disponible no permite confirmar el desarrollo de dos técnicas de elicitación. \\
+\midrule
+D2 & Fundamentación conceptual & 20\,\% & 3 & Se distinguió la obtención de requisitos con apoyo de IA de su gestión en Jira, explicando la comprobación contra la fuente, la trazabilidad y la priorización. En los apuntes no quedó registrada la referencia normativa concreta empleada durante la explicación. \\
+\midrule
+D3 & Desarrollo técnico & 15\,\% & 4 & Se comprobó que la herramienta de IA podía fallar al generar requisitos. Según el informe de apoyo del equipo, Naranjo cotejó \texttt{RC-13} con \texttt{P18} y Rochina registró \texttt{RC-11} en Jira; el material enumera seis criterios de comparación, restando confirmar sus citas visibles en las láminas. \\
+\midrule
+D4 & Análisis crítico y recomendación & 20\,\% & 4 & Se explicó cuándo conviene emplear Jira y su aporte a la gestión. Como apoyo documental, el informe del equipo precisa la recomendación de ChatGPT revisado junto con una hoja de cálculo para NEXORA debido a su tamaño (dos personas y diez requisitos) y al esfuerzo de configuración de Jira; queda por confirmar el grado de detalle expuesto en clase. \\
+\midrule
+D5 & Comunicación oral y visual & 25\,\% & 4 & La explicación de los errores de la IA y del seguimiento de requisitos en Jira fue comprensible, acompañada de demostración práctica y participación de los integrantes. Nivel 4 sugerido, pendiente de confirmar tiempo exacto, pregunta técnica específica y legibilidad desde el fondo del aula. \\
+\midrule
+D6 & Fuentes y créditos & 10\,\% & 3 & El informe del equipo menciona una revisión de 238 estudios y resultados de sus corridas; no se anotó si cada estadística y captura presentó fuente visible en la diapositiva. Nivel 3 sugerido, sujeto a confirmación de créditos visibles. \\
+\bottomrule
+\end{tabularx}}
+
+\seccionInforme{S3. Nota sugerida calculada}
+{\small\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}%
+\begin{equation*}
+\begin{aligned}
+\text{Nota} &= \frac{10\,n_1 + 20\,n_2 + 15\,n_3 + 20\,n_4 + 25\,n_5 + 10\,n_6}{4} \times \frac{10}{100} \\
+            &= \frac{10(3) + 20(3) + 15(4) + 20(4) + 25(4) + 10(3)}{4} \times \frac{10}{100} = \frac{360}{40} = \mathbf{9{,}00 / 10}
+\end{aligned}
+\end{equation*}}
+{\footnotesize\textit{*Nota metodológica:} Los niveles y la calificación calculada son sugeridos por el evaluador par; la nota definitiva corresponde al docente. Los detalles provenientes del informe del equipo son apoyo documental; resta confirmar indicadores no registrados en apuntes (tiempo, pregunta técnica, legibilidad y créditos visibles).}
+
+\seccionInforme{S4. Retroalimentación constructiva}
+\begin{cajaRetro}
+\textbf{Punto fuerte:} La comprobación de requisitos generados por ChatGPT frente a la entrevista original, antes de introducirlos en Jira, demostró de forma concreta que el apoyo de la IA requiere supervisión humana.\\[3pt]
+\textbf{Aspecto a mejorar:} Mostrar en una tabla explícita la correspondencia entre el identificador del requisito generado por ChatGPT y el identificador registrado en Jira (por ejemplo, \texttt{RC-13} y \texttt{RC-11}), junto con su pregunta fuente, para evitar confusiones al dar seguimiento a los cambios.
+\end{cajaRetro}
